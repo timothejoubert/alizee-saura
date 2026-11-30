@@ -51,9 +51,9 @@ export default defineNuxtConfig({
             version,
             // Overridden by NUXT_PUBLIC_SITE_* env variables (see .env.sample)
             site: {
-                name: '',
-                url: '',
-                env: '',
+                name: 'Alizée Saura',
+                url: 'https://alizeesaura.netlify.app/',
+                env: 'staging',
             },
         },
     },

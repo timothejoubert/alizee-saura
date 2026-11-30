@@ -16,3 +16,7 @@ body {
 .visually-hidden {
     @include visually-hidden;
 }
+
+a {
+    color: inherit;
+}

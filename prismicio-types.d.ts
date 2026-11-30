@@ -309,26 +309,26 @@ export type ProjectPageDocument<Lang extends string = string> = prismic.PrismicD
  */
 interface SettingsDocumentData {
 	/**
-	 * Email field in *settings*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.email
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	email: prismic.KeyTextField;
-	
-	/**
 	 * Availability field in *settings*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: e.g. Available — leave empty to hide
 	 * - **API ID Path**: settings.availability
-	 * - **Tab**: Main
+	 * - **Tab**: Footer
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	availability: prismic.KeyTextField;
+	
+	/**
+	 * Email field in *settings*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.email
+	 * - **Tab**: Footer
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	email: prismic.KeyTextField;
 	
 	/**
 	 * Instagram field in *settings*
@@ -336,10 +336,19 @@ interface SettingsDocumentData {
 	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: settings.instagram_url
-	 * - **Tab**: Main
+	 * - **Tab**: Footer
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
-	instagram_url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	instagram_url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;/**
+	 * Label field in *settings*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Digital Art Director
+	 * - **API ID Path**: settings.label
+	 * - **Tab**: Header
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
 }
 
 /**

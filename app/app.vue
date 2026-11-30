@@ -4,11 +4,13 @@
 <template>
     <NuxtRouteAnnouncer />
     <VSkipLink />
+
     <header role="banner">
         <VNav />
     </header>
     <NuxtPage />
     <VFooter />
+
     <DevOnly>
         <VGridVisualizer />
     </DevOnly>

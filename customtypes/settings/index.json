@@ -2,18 +2,18 @@
   "format": "custom",
   "id": "settings",
   "json": {
-    "Main": {
-      "email": {
-        "config": {
-          "label": "Email",
-          "placeholder": ""
-        },
-        "type": "Text"
-      },
+    "Footer": {
       "availability": {
         "config": {
           "label": "Availability",
           "placeholder": "e.g. Available — leave empty to hide"
+        },
+        "type": "Text"
+      },
+      "email": {
+        "config": {
+          "label": "Email",
+          "placeholder": ""
         },
         "type": "Text"
       },
@@ -25,6 +25,15 @@
           "select": "web"
         },
         "type": "Link"
+      }
+    },
+    "Header": {
+      "label": {
+        "config": {
+          "label": "Label",
+          "placeholder": "Digital Art Director"
+        },
+        "type": "Text"
       }
     }
   },

@@ -51,6 +51,8 @@ const IMAGE_SIZES = { xs: '100vw', md: '589px' }
 <style lang="scss" module>
 .root {
     position: relative;
+    max-width: min(90%, 1180px);
+    margin-inline: auto;
 }
 
 .tags {

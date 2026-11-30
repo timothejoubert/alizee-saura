@@ -1,5 +1,9 @@
 <script lang="ts" setup>
-import { prismicRouteByName } from '~~/shared/prismic-schema'
+import { prismicRouteByName, prismicDocumentType } from '~~/shared/prismic-schema'
+
+const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SETTINGS)
+
+const label = computed(() => settings.value?.data?.label || '')
 </script>
 
 <template>
@@ -8,9 +12,12 @@ import { prismicRouteByName } from '~~/shared/prismic-schema'
         role="navigation"
         :class="$style.root"
     >
-        <p :class="$style.role">
-            {{ $t('nav.role') }}
-        </p>
+        <VPrismicLink
+            :class="$style.role"
+            :to="prismicRouteByName.index"
+        >
+            {{ label || $t('nav.role') }}
+        </VPrismicLink>
         <VPrismicLink
             :to="prismicRouteByName.about"
             :class="$style.link"
