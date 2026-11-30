@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { components } from '~/slices'
 import type { AboutPageDocument } from '~~/prismicio-types'
 
 const props = defineProps<{
@@ -10,14 +9,10 @@ const page = computed(() => props.document.data)
 </script>
 
 <template>
-    <VPageHeader
-        :title="page.title"
-        :content="page.content"
-        :image="page.image"
-    />
-    <SliceZone
-        v-if="document.data.slices.length"
-        :slices="document.data.slices"
-        :components="components"
-    />
+    <div class="grid-container">
+        <VText
+            v-if="page.bio"
+            :content="page.bio"
+        />
+    </div>
 </template>

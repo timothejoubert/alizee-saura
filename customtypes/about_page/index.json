@@ -3,43 +3,19 @@
   "id": "about_page",
   "json": {
     "Main": {
-      "title": {
+      "bio": {
         "config": {
-          "label": "Title",
-          "placeholder": ""
-        },
-        "type": "Text"
-      },
-      "content": {
-        "config": {
-          "allowTargetBlank": true,
-          "label": "Content",
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-          "placeholder": ""
+          "label": "Bio",
+          "multi": "paragraph,strong,em,hyperlink"
         },
         "type": "StructuredText"
       },
-      "image": {
+      "legal_notice": {
         "config": {
-          "constraint": {},
-          "label": "Image",
-          "thumbnails": []
+          "label": "Legal notice",
+          "multi": "heading2,heading3,paragraph,strong,em,hyperlink,list-item"
         },
-        "type": "Image"
-      },
-      "slices": {
-        "config": {
-          "choices": {
-            "contact_slice": {
-              "type": "SharedSlice"
-            },
-            "simple_text_slice": {
-              "type": "SharedSlice"
-            }
-          }
-        },
-        "fieldset": "Slice Zone",
-        "type": "Slices"
+        "type": "StructuredText"
       }
     },
     "SEO & Metadata": {

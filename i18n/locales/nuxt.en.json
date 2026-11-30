@@ -3,7 +3,6 @@
   "skip_to_content": "Skip to content",
   "main_nav": "Main menu",
   "link.new_window": "new window",
-  "project_page.back_to_listing": "Back to projects",
   "error_page.status": "Error {code}",
   "error_page.not_found_title": "Page not found",
   "error_page.not_found_content": "The requested page doesn't exist or has moved.",
@@ -19,5 +18,9 @@
   "media.play_background": "Play the background video",
   "media.pause_background": "Pause the background video",
   "media.play_title": "Play the video: {title}",
-  "media.copyright": "© {copyright}"
+  "media.copyright": "© {copyright}",
+  "nav.about": "About",
+  "nav.role": "Digital Art Director",
+  "footer.contact": "Contact",
+  "footer.instagram": "Instagram"
 }

@@ -12,6 +12,6 @@ export async function getPrismicSitemapUrls(repositoryName: string) {
     return projects.map(doc => ({
         loc: getRoutePath('project', { uid: doc.uid }),
         lastmod: new Date(doc.last_publication_date).toISOString(),
-        images: isFilled.image(doc.data.image) ? [{ loc: doc.data.image.url }] : undefined,
+        images: isFilled.image(doc.data.cover) ? [{ loc: doc.data.cover.url }] : undefined,
     }))
 }

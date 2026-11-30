@@ -1,45 +1,35 @@
 <script lang="ts" setup>
-import { prismicDocumentType } from '~~/shared/prismic-schema'
-
-const { data } = await usePrismicFetchDocument(prismicDocumentType.MENU)
-const links = computed(() => data.value?.data.links || [])
+import { prismicRouteByName } from '~~/shared/prismic-schema'
 </script>
 
 <template>
-    <nav :aria-label="$t('main_nav')" role="navigation">
-        <ul
-            v-if="links?.length"
-            :class="$style.list"
+    <nav
+        :aria-label="$t('main_nav')"
+        role="navigation"
+        :class="$style.root"
+    >
+        <p :class="$style.role">
+            {{ $t('nav.role') }}
+        </p>
+        <VPrismicLink
+            :to="prismicRouteByName.about"
+            :class="$style.link"
         >
-            <li
-                v-for="(link, index) in links"
-                :key="index"
-                :class="$style.item"
-            >
-                <PrismicLink
-                    :field="link"
-                    :class="$style.link"
-                />
-            </li>
-        </ul>
+            {{ $t('nav.about') }}
+        </VPrismicLink>
     </nav>
 </template>
 
 <style lang="scss" module>
 .root {
-    display: contents;
-}
-
-.list {
     display: flex;
-    justify-content: center;
-    padding: initial;
-    margin: initial;
-    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 24px;
 }
 
-.item {
-    display: contents;
+.role {
+    margin: 0;
 }
 
 .link {

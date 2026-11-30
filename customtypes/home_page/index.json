@@ -3,68 +3,29 @@
   "id": "home_page",
   "json": {
     "Main": {
-      "title": {
-        "config": {
-          "label": "Title",
-          "placeholder": ""
-        },
-        "type": "Text"
-      },
-      "content": {
-        "config": {
-          "allowTargetBlank": true,
-          "label": "Content",
-          "multi": "strong,em,hyperlink",
-          "placeholder": ""
-        },
-        "type": "StructuredText"
-      },
-      "media": {
+      "projects": {
         "config": {
           "fields": {
-            "image": {
+            "project": {
               "config": {
-                "constraint": {},
-                "label": "image",
-                "thumbnails": []
+                "customtypes": [
+                  {
+                    "fields": [
+                      "title",
+                      "cover"
+                    ],
+                    "id": "project_page"
+                  }
+                ],
+                "label": "Project",
+                "select": "document"
               },
-              "type": "Image"
-            },
-            "video_embed": {
-              "config": {
-                "label": "video embed",
-                "placeholder": ""
-              },
-              "type": "Embed"
+              "type": "Link"
             }
           },
-          "label": "media",
-          "repeat": false
+          "label": "Projects (strip order)"
         },
         "type": "Group"
-      },
-      "slices": {
-        "config": {
-          "choices": {
-            "all_fields_test": {
-              "type": "SharedSlice"
-            },
-            "simple_text_slice": {
-              "type": "SharedSlice"
-            },
-            "media_slice": {
-              "type": "SharedSlice"
-            },
-            "project_feed_slice": {
-              "type": "SharedSlice"
-            },
-            "contact_slice": {
-              "type": "SharedSlice"
-            }
-          }
-        },
-        "fieldset": "Slice Zone",
-        "type": "Slices"
       }
     },
     "SEO & Metadata": {

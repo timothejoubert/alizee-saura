@@ -24,11 +24,8 @@ type PrismicDocumentType = AllDocumentTypes['type']
 export const prismicDocumentType = {
     HOME_PAGE: 'home_page',
     ABOUT_PAGE: 'about_page',
-    ARCHIVE_PAGE: 'archive_page',
-    PROJECT_LISTING_PAGE: 'project_listing_page',
     PROJECT_PAGE: 'project_page',
     SETTINGS: 'settings',
-    MENU: 'menu',
 } as const satisfies Record<string, PrismicDocumentType>
 
 export const prismicDocumentRoutes = [
@@ -40,23 +37,12 @@ export const prismicDocumentRoutes = [
     {
         name: 'about',
         type: prismicDocumentType.ABOUT_PAGE,
-        path: '/:lang?/a-propos',
-    },
-    {
-        name: 'archive',
-        type: prismicDocumentType.ARCHIVE_PAGE,
-        path: '/:lang?/archive',
-    },
-    {
-        name: 'projects',
-        type: prismicDocumentType.PROJECT_LISTING_PAGE,
-        path: '/:lang?/projets',
-        alias: ['/:lang?/projects'],
+        path: '/:lang?/about',
     },
     {
         name: 'project',
         type: prismicDocumentType.PROJECT_PAGE,
-        path: '/:lang?/projets/:uid',
+        path: '/:lang?/projects/:uid',
     },
 ] as const
 
@@ -72,8 +58,8 @@ export const prismicRouteByName = prismicDocumentRoutes.reduce((acc, route) => {
 
 /**
  * Resolved path of a Prismic route, derived from prismicDocumentRoutes (single source of truth).
- * @example getRoutePath('archive')                 // '/archive'
- * @example getRoutePath('project', { uid: 'foo' }) // '/projets/foo'
+ * @example getRoutePath('about')                   // '/about'
+ * @example getRoutePath('project', { uid: 'foo' }) // '/projects/foo'
  */
 export function getRoutePath(name: PrismicRouteName, params?: Record<string, string>): string {
     const route = prismicRouteByName[name]
@@ -114,10 +100,12 @@ export function getPrismicAliasRedirects(): Record<string, { redirect: string }>
     const rules: Record<string, { redirect: string }> = {}
 
     for (const route of prismicDocumentRoutes) {
-        if (!('alias' in route) || !route.alias?.length) continue
+        // No route declares an alias today: widen the type so one can be added without touching this code
+        const aliases = (route as { alias?: readonly string[] }).alias
+        if (!aliases?.length) continue
 
         const target = getRoutePath(route.name)
-        for (const alias of route.alias) {
+        for (const alias of aliases) {
             const literalAlias = alias.replace('/:lang?', '') || '/'
             rules[literalAlias] = { redirect: target }
         }

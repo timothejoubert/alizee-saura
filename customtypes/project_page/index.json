@@ -16,93 +16,41 @@
         },
         "type": "Text"
       },
-      "content": {
+      "cover": {
         "config": {
-          "allowTargetBlank": true,
-          "label": "Content",
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-          "placeholder": ""
-        },
-        "type": "StructuredText"
-      },
-      "image": {
-        "config": {
-          "constraint": {},
-          "label": "Image",
-          "thumbnails": []
+          "label": "Cover"
         },
         "type": "Image"
       },
-      "client": {
-        "config": {
-          "label": "Client",
-          "placeholder": ""
-        },
-        "type": "Text"
-      },
-      "archived": {
-        "config": {
-          "default_value": true,
-          "label": "Archived",
-          "placeholder_false": "false",
-          "placeholder_true": "true"
-        },
-        "type": "Boolean"
-      },
-      "publication_date": {
-        "config": {
-          "label": "Publication date",
-          "placeholder": "Date utilisée pour l'ordre d'affichage "
-        },
-        "type": "Date"
-      },
-      "creation_date": {
-        "config": {
-          "label": "Creation date",
-          "placeholder": ""
-        },
-        "type": "Date"
-      },
-      "credits": {
-        "config": {
-          "allowTargetBlank": true,
-          "label": "Credits",
-          "multi": "paragraph,strong,em,hyperlink",
-          "placeholder": ""
-        },
-        "type": "StructuredText"
-      },
-      "links": {
+      "link": {
         "config": {
           "allowTargetBlank": true,
           "allowText": true,
-          "label": "links",
-          "placeholder": "",
-          "repeat": true,
-          "select": null,
-          "variants": [
-            "Primary",
-            "Secondary"
-          ]
+          "label": "External link",
+          "select": "web"
         },
         "type": "Link"
       },
-      "slices": {
+      "gallery": {
         "config": {
-          "choices": {
-            "media_slice": {
-              "type": "SharedSlice"
+          "fields": {
+            "image": {
+              "config": {
+                "label": "Image"
+              },
+              "type": "Image"
             },
-            "simple_text_slice": {
-              "type": "SharedSlice"
-            },
-            "all_fields_test": {
-              "type": "SharedSlice"
+            "video": {
+              "config": {
+                "label": "Video (Vimeo or YouTube URL)",
+                "placeholder": "Leave empty if the item is an image"
+              },
+              "type": "Embed"
             }
-          }
+          },
+          "label": "Gallery"
         },
-        "fieldset": "Slice Zone",
-        "type": "Slices"
+        "type": "Group"
       }
     },
     "SEO & Metadata": {

@@ -10,19 +10,11 @@
     },
     {
       "type": "about_page",
-      "path": "/:lang?/a-propos"
-    },
-    {
-      "type": "archive_page",
-      "path": "/:lang?/archive"
-    },
-    {
-      "type": "project_listing_page",
-      "path": "/:lang?/projets"
+      "path": "/:lang?/about"
     },
     {
       "type": "project_page",
-      "path": "/:lang?/projets/:uid"
+      "path": "/:lang?/projects/:uid"
     }
   ]
 }

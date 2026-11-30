@@ -1,7 +1,5 @@
 <script lang="ts" setup>
-import { components } from '~/slices'
 import type { ProjectPageDocument } from '~~/prismicio-types'
-import { prismicRouteByName } from '~~/shared/prismic-schema'
 
 const props = defineProps<{
     document: ProjectPageDocument
@@ -10,15 +8,12 @@ const props = defineProps<{
 const project = computed(() => props.document.data)
 const tags = computed(() => props.document.tags)
 
-const IMAGE_SIZES = { xs: '100vw', lg: '80vw' }
+const IMAGE_SIZES = { xs: '100vw', md: '589px' }
 </script>
 
 <template>
     <article :class="$style.root">
         <h1>{{ project.title }}</h1>
-        <VPrismicLink :to="prismicRouteByName.projects">
-            {{ $t('project_page.back_to_listing') }}
-        </VPrismicLink>
         <ul
             v-if="tags.length"
             :class="$style.tags"
@@ -30,28 +25,26 @@ const IMAGE_SIZES = { xs: '100vw', lg: '80vw' }
                 {{ tag }}
             </li>
         </ul>
-        <VTime
-            :date="project.creation_date"
-            format="full"
-        />
-        <VText
-            v-if="project.content"
-            :content="project.content"
-        />
-        <VText
-            v-if="project.credits"
-            :content="project.credits"
+        <PrismicLink
+            v-if="project.link"
+            :field="project.link"
         />
         <VPrismicImage
-            v-if="project.image"
-            :field="project.image"
+            v-if="project.cover"
+            :field="project.cover"
             :sizes="IMAGE_SIZES"
+            loading="eager"
+            fetchpriority="high"
         />
-        <SliceZone
-            v-if="project.slices.length"
-            :slices="project.slices"
-            :components="components"
-        />
+        <template
+            v-for="(item, index) in project.gallery"
+            :key="index"
+        >
+            <VPrismicMedia
+                :field="item.video?.html ? item.video : item.image"
+                :sizes="IMAGE_SIZES"
+            />
+        </template>
     </article>
 </template>
 
@@ -61,11 +54,8 @@ const IMAGE_SIZES = { xs: '100vw', lg: '80vw' }
 }
 
 .tags {
-    display: flex;
-    flex-wrap: wrap;
     padding: initial;
     margin: initial;
-    gap: 6px;
     list-style: none;
 }
 </style>

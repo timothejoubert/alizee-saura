@@ -3,13 +3,6 @@
   "id": "settings",
   "json": {
     "Main": {
-      "site_name": {
-        "config": {
-          "label": "Site name",
-          "placeholder": "Mon site"
-        },
-        "type": "Text"
-      },
       "email": {
         "config": {
           "label": "Email",
@@ -17,56 +10,19 @@
         },
         "type": "Text"
       },
-      "socials": {
+      "availability": {
         "config": {
-          "fields": {
-            "label": {
-              "config": {
-                "label": "Label",
-                "placeholder": ""
-              },
-              "type": "Text"
-            },
-            "external_url": {
-              "config": {
-                "label": "External url",
-                "placeholder": ""
-              },
-              "type": "Text"
-            },
-            "icon": {
-              "config": {
-                "label": "Icon",
-                "options": [
-                  "instagram",
-                  "facebook",
-                  "x",
-                  "tiktok",
-                  "vimeo",
-                  "behance",
-                  "youtube",
-                  "linkedin"
-                ],
-                "placeholder": ""
-              },
-              "type": "Select"
-            }
-          },
-          "label": "Socials",
-          "repeat": true
+          "label": "Availability",
+          "placeholder": "e.g. Available — leave empty to hide"
         },
-        "type": "Group"
-      }
-    },
-    "credits": {
-      "credit": {
+        "type": "Text"
+      },
+      "instagram_url": {
         "config": {
           "allowTargetBlank": true,
           "allowText": true,
-          "label": "Crédit",
-          "placeholder": "",
-          "repeat": true,
-          "select": null
+          "label": "Instagram",
+          "select": "web"
         },
         "type": "Link"
       }
