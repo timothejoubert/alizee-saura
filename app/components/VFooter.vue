@@ -45,9 +45,10 @@ const instagram = computed(() => {
 <style lang="scss" module>
 .root {
     display: flex;
+    min-height: var(--v-footer-height, 65px);
     align-items: center;
     justify-content: space-between;
-    padding: 24px;
+    padding-inline: 24px;
 }
 
 .item {

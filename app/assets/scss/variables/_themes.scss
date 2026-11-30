@@ -1,24 +1,12 @@
-// Exported from variable2css figma plugin
-// https://www.figma.com/community/plugin/1261234393153346915/variables2css
-
+// Figma variables (Alizee Saura - Website): a single dark theme
 $themes: (
-    light: (
-        color-primary: #FF7C60,
-        color-on-primary: #05000D,
-
-        color-background: #FAFAFA,
-        color-on-background: #05000D,
-
-        color-line: #454652,
-    ),
     dark: (
-        color-primary: #FF7C60,
-        color-on-primary: #05000D,
-
-        color-background: #161A2B,
-        color-on-background: #FFF4EF,
-
-        color-line: #fff4ef1a,
+        color-primary: #fff,
+        color-on-primary: #2c2627,
+        color-background: #2c2627, // brand/primary-grey
+        color-on-background: #fff, // content/primary-inverted
+        color-line: #ffffff26, // line/secondary-inverted
+        color-overlay: #0101014d, // Colors/Surfaces/surface-overlay
     ),
 );
-$default-theme: light;
+$default-theme: dark;

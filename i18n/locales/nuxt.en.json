@@ -22,5 +22,9 @@
   "nav.about": "About",
   "nav.role": "Digital Art Director",
   "footer.contact": "Contact",
-  "footer.instagram": "Instagram"
+  "footer.instagram": "Instagram",
+  "project_strip.label": "Projects",
+  "project_strip.pause": "Pause the projects scrolling",
+  "project_strip.play": "Resume the projects scrolling",
+  "home.title": "Alizée Saura, Digital Art Director"
 }

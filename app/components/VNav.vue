@@ -23,6 +23,7 @@ import { prismicRouteByName } from '~~/shared/prismic-schema'
 <style lang="scss" module>
 .root {
     display: flex;
+    min-height: var(--v-header-height, 65px);
     align-items: center;
     justify-content: space-between;
     padding-inline: 24px;

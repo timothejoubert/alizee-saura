@@ -1,29 +1,30 @@
 <script lang="ts" setup>
-import { isFilled } from '@prismicio/client'
 import type { HomePageDocument } from '~~/prismicio-types'
 
-const props = defineProps<{
+defineProps<{
     document: HomePageDocument
 }>()
 
-// Placeholder until the persistent project strip (docs/spec.md) is built
-const projects = computed(() => props.document.data.projects
-    .map(item => item.project)
-    .filter(project => isFilled.contentRelationship(project)))
+const projects = useProjects()
 </script>
 
 <template>
-    <ul
-        v-if="projects.length"
-        class="grid-container"
-    >
-        <li
-            v-for="project in projects"
-            :key="project.id"
-        >
-            <VPrismicLink :to="project">
-                {{ project.data?.title || project.uid }}
-            </VPrismicLink>
-        </li>
-    </ul>
+    <div :class="$style.root">
+        <h1 class="visually-hidden">
+            {{ $t('home.title') }}
+        </h1>
+        <VProjectStrip
+            v-if="projects.length"
+            :projects="projects"
+        />
+    </div>
 </template>
+
+<style lang="scss" module>
+.root {
+    display: grid;
+    min-height: calc(100svh - var(--v-header-height, 65px) - var(--v-footer-height, 65px));
+    align-items: center;
+    overflow-x: clip;
+}
+</style>
