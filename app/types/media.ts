@@ -1,4 +1,4 @@
-// Props of the Prismic media components, see media-components.md
+// Props of the Prismic media components, see docs/media-components.md
 import type { ImageSizes } from '~/utils/media/image'
 import type { asImageSrc, EmbedField, ImageFieldImage, LinkField, LinkToMediaField } from '@prismicio/client'
 

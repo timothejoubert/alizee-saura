@@ -45,7 +45,7 @@ then `node scripts/sync-prismic-routes.js` instead.
 - Route paths come from `getRoutePath(name)` or `prismicRouteByName`
   (`shared/prismic-schema.ts`), never written by hand.
 - Media components (`VPrismicMedia`, `VPrismicImage`, `VPrismicVideo`):
-  read `media-components.md` before using or changing them.
+  read `docs/media-components.md` before using or changing them.
 
 ## Version notes
 

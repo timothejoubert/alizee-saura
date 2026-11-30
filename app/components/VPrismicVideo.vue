@@ -231,7 +231,7 @@ async function toggleBackground() {
             <span class="visually-hidden">{{ label }}</span>
         </button>
 
-        <!-- Provider markup stored by Prismic (other providers than YouTube and Vimeo), see media-components.md -->
+        <!-- Provider markup stored by Prismic (other providers than YouTube and Vimeo), see docs/media-components.md -->
         <!-- eslint-disable vue/no-v-html -->
         <div
             v-else-if="isHtml"
@@ -286,7 +286,7 @@ async function toggleBackground() {
     --v-prismic-image-height: 100%;
     --v-prismic-image-object-fit: cover;
 
-    // Video.js skin theme, inherited through its shadow root (other variables: media-components.md)
+    // Video.js skin theme, inherited through its shadow root (other variables: docs/media-components.md)
     --media-accent-color: var(--theme-color-primary);
     --media-accent-text-color: var(--theme-color-on-primary);
 
