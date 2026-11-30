@@ -1,15 +1,33 @@
 # AGENTS.md
 
-Starter for Timothé's Nuxt 4 + Prismic sites: duplicated to start a new site,
-never deployed on its own. This file only adds what is specific to the
-starter on top of the conventions in `../home/docs/`.
+Portfolio of Alizée Saura, freelance art director (alizeesaura.com).
+Personal project of Timothé, duplicated from `prismic-nuxt-4-starter`
+(commit 606ed7a). This file only adds what is specific to the site on top of
+the conventions in `../home/docs/`.
 
-- Duplicating the starter: follow `../home/docs/new-nuxt-prismic-project.md`,
-  whose step 0 happens here first.
-- A fix or convention found while building a site is ported back here, so
-  the next site starts with it.
+- Product spec: `docs/spec.md` (decisions, user stories, scope). Read it
+  before any feature work.
+- Figma: `https://www.figma.com/design/50IlSuACiDdbV8DJ8aAy7j/Alizee-Saura---Website`
+  (page `Boards` is the reference, page `Test` holds older iterations).
+- Prismic repository: `alizee-saura`. Alizée edits the content herself:
+  keep the models simple, with required fields and editor hints.
+- A fix or convention found here that isn't site-specific is ported back to
+  the starter.
 - Debugging Prismic, rendering, deploy or a11y: check
   `../home/docs/learnings.md` first; add an entry there when a fix cost time.
+
+## Site specifics
+
+- English only: single locale `en-us`, no URL prefix. `@nuxtjs/i18n` stays
+  so a second locale can be added later.
+- Static site on Netlify (`pnpm generate`, publish `dist`): `develop`
+  deploys the preview, `main` the production; a Prismic webhook rebuilds
+  production on publish.
+- No slices: home, about and project pages are built from document fields.
+- Font: PP Neue Montreal (commercial, web license bought by Alizée). Never
+  commit another commercial font.
+- No analytics, no contact form, no cookie banner: Vimeo/YouTube embeds use
+  their no-cookie modes.
 
 ## Checking a change
 
