@@ -1,0 +1,4 @@
+$norm-font-name: 'TT Norms Pro';
+
+// https://github.com/unjs/fontaine
+$norm-font-family: $norm-font-name, '#{$norm-font-name} fallback', sans-serif;

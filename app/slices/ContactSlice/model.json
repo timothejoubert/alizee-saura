@@ -1,0 +1,68 @@
+{
+  "description": "ContactSlice",
+  "id": "contact_slice",
+  "name": "ContactSlice",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/nuxt-4-starter/shared-slices/contact_slice/default/6630fbe25593a4698de13b4e9f9e131d2e64c6f6.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "spacing": {
+          "config": {
+            "default_value": "none",
+            "label": "Spacing",
+            "options": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "xxl"
+            ],
+            "placeholder": ""
+          },
+          "type": "Select"
+        },
+        "title": {
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "body": {
+          "config": {
+            "fields": {
+              "title": {
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                },
+                "type": "Text"
+              },
+              "content": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "label": "Content",
+                  "multi": "paragraph,strong,em,hyperlink",
+                  "placeholder": ""
+                },
+                "type": "StructuredText"
+              }
+            },
+            "label": "Body",
+            "repeat": false
+          },
+          "type": "Group"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

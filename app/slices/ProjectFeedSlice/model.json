@@ -1,0 +1,79 @@
+{
+  "description": "ProjectFeedSlice",
+  "id": "project_feed_slice",
+  "name": "ProjectFeedSlice",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/nuxt-4-starter/shared-slices/project_feed_slice/default/af90ae1beb1d2424040f2728ec5ab1fe995c52b4.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "spacing": {
+          "config": {
+            "label": "Spacing",
+            "options": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "xxl"
+            ],
+            "placeholder": ""
+          },
+          "type": "Select"
+        },
+        "title": {
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "automatic_projects_length": {
+          "config": {
+            "label": "Automatic projects length",
+            "placeholder": "Default is 3"
+          },
+          "type": "Number"
+        },
+        "custom_projects": {
+          "config": {
+            "fields": {
+              "project": {
+                "config": {
+                  "customtypes": [
+                    "project_page"
+                  ],
+                  "label": "Project",
+                  "select": "document"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Custom projects",
+            "repeat": true
+          },
+          "type": "Group"
+        },
+        "link": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

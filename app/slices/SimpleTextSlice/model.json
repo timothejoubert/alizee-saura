@@ -1,0 +1,52 @@
+{
+  "description": "SimpleTextSlice",
+  "id": "simple_text_slice",
+  "name": "SimpleTextSlice",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/nuxt-4-starter/shared-slices/simple_text_slice/default/1069a0d8ea5a8945d9790e1f2929a04d1d62ef3d.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "spacing": {
+          "config": {
+            "default_value": "none",
+            "label": "Spacing",
+            "options": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "xxl"
+            ],
+            "placeholder": ""
+          },
+          "type": "Select"
+        },
+        "title": {
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "content": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "content",
+            "multi": "paragraph,strong,em,hyperlink",
+            "placeholder": ""
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

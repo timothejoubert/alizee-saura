@@ -1,0 +1,28 @@
+{
+  "repositoryName": "nuxt-4-starter",
+  "libraries": [
+    "./app/slices"
+  ],
+  "routes": [
+    {
+      "type": "home_page",
+      "path": "/:lang?"
+    },
+    {
+      "type": "about_page",
+      "path": "/:lang?/a-propos"
+    },
+    {
+      "type": "archive_page",
+      "path": "/:lang?/archive"
+    },
+    {
+      "type": "project_listing_page",
+      "path": "/:lang?/projets"
+    },
+    {
+      "type": "project_page",
+      "path": "/:lang?/projets/:uid"
+    }
+  ]
+}

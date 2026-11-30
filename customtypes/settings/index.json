@@ -1,0 +1,78 @@
+{
+  "format": "custom",
+  "id": "settings",
+  "json": {
+    "Main": {
+      "site_name": {
+        "config": {
+          "label": "Site name",
+          "placeholder": "Mon site"
+        },
+        "type": "Text"
+      },
+      "email": {
+        "config": {
+          "label": "Email",
+          "placeholder": ""
+        },
+        "type": "Text"
+      },
+      "socials": {
+        "config": {
+          "fields": {
+            "label": {
+              "config": {
+                "label": "Label",
+                "placeholder": ""
+              },
+              "type": "Text"
+            },
+            "external_url": {
+              "config": {
+                "label": "External url",
+                "placeholder": ""
+              },
+              "type": "Text"
+            },
+            "icon": {
+              "config": {
+                "label": "Icon",
+                "options": [
+                  "instagram",
+                  "facebook",
+                  "x",
+                  "tiktok",
+                  "vimeo",
+                  "behance",
+                  "youtube",
+                  "linkedin"
+                ],
+                "placeholder": ""
+              },
+              "type": "Select"
+            }
+          },
+          "label": "Socials",
+          "repeat": true
+        },
+        "type": "Group"
+      }
+    },
+    "credits": {
+      "credit": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Crédit",
+          "placeholder": "",
+          "repeat": true,
+          "select": null
+        },
+        "type": "Link"
+      }
+    }
+  },
+  "label": "settings",
+  "repeatable": false,
+  "status": true
+}

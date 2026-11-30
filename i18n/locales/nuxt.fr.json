@@ -1,0 +1,23 @@
+{
+  "skip_link.aria_label": "Liens d'évitement",
+  "skip_to_content": "Aller au contenu",
+  "main_nav": "Menu principal",
+  "link.new_window": "nouvelle fenêtre",
+  "project_page.back_to_listing": "Retour aux projets",
+  "error_page.status": "Erreur {code}",
+  "error_page.not_found_title": "Page introuvable",
+  "error_page.not_found_content": "La page demandée n'existe pas ou a été déplacée.",
+  "error_page.unauthenticated_user_error_title": "Connexion requise",
+  "error_page.unauthorized_access_error_title": "Accès refusé",
+  "error_page.server_error_title": "Erreur serveur",
+  "error_page.server_error_content": "Le serveur n'a pas pu répondre. Réessayez dans quelques instants.",
+  "error_page.fallback_title": "Une erreur est survenue",
+  "error_page.content": "Une erreur inattendue est survenue.",
+  "error_page.refresh": "Recharger la page",
+  "error_page.back_home": "Retour à l'accueil",
+  "media.play": "Lire la vidéo",
+  "media.play_background": "Lire la vidéo d'arrière-plan",
+  "media.pause_background": "Mettre en pause la vidéo d'arrière-plan",
+  "media.play_title": "Lire la vidéo : {title}",
+  "media.copyright": "© {copyright}"
+}

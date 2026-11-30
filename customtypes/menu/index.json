@@ -1,0 +1,29 @@
+{
+  "format": "custom",
+  "id": "menu",
+  "json": {
+    "Main": {
+      "title": {
+        "config": {
+          "label": "Title",
+          "placeholder": ""
+        },
+        "type": "Text"
+      },
+      "links": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Links",
+          "placeholder": "",
+          "repeat": true,
+          "select": null
+        },
+        "type": "Link"
+      }
+    }
+  },
+  "label": "Menu",
+  "repeatable": false,
+  "status": true
+}
