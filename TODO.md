@@ -9,7 +9,8 @@
 - Favicons, `apple-touch-icon.png`, `site.webmanifest`, `share.jpg`, logo
   `a~` as SVG.
 - Add the PP Neue Montreal variable `.woff2` and its `@font-face` once the
-  web license is bought (check it allows a public repo).
+  web license is bought (check it allows a public repo), and restore the
+  font preload plugin removed with the starter font (`app/plugins/00.head.ts`).
 
 ## To ask Alizée
 - Tag « AO » on an English site.
