@@ -237,7 +237,7 @@ interface ProjectPageDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	cover: prismic.ImageField<never>;
+	cover: prismic.ImageField<"thumbnail">;
 	
 	/**
 	 * External link field in *Project page*

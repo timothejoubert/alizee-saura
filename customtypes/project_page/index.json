@@ -18,7 +18,15 @@
       },
       "cover": {
         "config": {
-          "label": "Cover"
+          "constraint": {},
+          "label": "Cover",
+          "thumbnails": [
+            {
+              "height": 530,
+              "name": "thumbnail",
+              "width": 795
+            }
+          ]
         },
         "type": "Image"
       },
