@@ -7,10 +7,21 @@ const page = computed(() => document.value?.data)
 </script>
 
 <template>
-    <VPageWrapper class="grid-container">
+    <VPageWrapper class="grid">
         <VText
             v-if="page?.bio"
             :content="page.bio"
+            :class="$style.bio"
         />
     </VPageWrapper>
 </template>
+
+<style lang="scss" module>
+.bio {
+    grid-column: 1 / -1;
+
+    @include media('>=lg') {
+        grid-column: 3 / span 4;
+    }
+}
+</style>
