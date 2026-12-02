@@ -19,6 +19,9 @@ const sequence = useProjectSequence()
     display: grid;
     min-height: calc(100svh - var(--v-header-height, 65px) - var(--v-footer-height, 65px));
     align-items: center;
+
+    // minmax(0, ...): an auto column grows with the strip, which would feed back into its copy count
+    grid-template-columns: minmax(0, 1fr);
     overflow-x: clip;
 }
 </style>
