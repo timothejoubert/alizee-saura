@@ -72,15 +72,15 @@ legal notice, the availability status and her contact links.
 22. As a visitor, I want Contact (email) and Instagram links, so that I can reach her.
 23. As a visitor, I want to see whether Alizée is currently available, so that I know if it's worth contacting her now.
 24. As a visitor, I want to open the legal notice in a modal from the About page, so that I can check who publishes the site without leaving the page.
-25. As a visitor on the About page, I want the strip below the bio, and clicking anywhere on it to take me back to the home, so that I can return to the projects.
+25. As a visitor on the About page, I want the strip below the bio, and clicking anywhere on it to take me back to the home, so that I can return to the projects. For a keyboard or screen reader user the strip is then a single tab stop with an accessible name such as "Back to the projects", instead of one stop per card.
 26. As a visitor, I want the header to show "Digital Art Director", the `a~` logo linking to the home, and About, so that I can always get back.
 27. As a visitor reaching a wrong URL, I want a minimal 404 page in the site's style with a link to the home, so that I'm not stuck.
 
 ### Visitor — accessibility (RGAA)
 
-28. As a keyboard user, I want to tab through the cards and see the same title and tags as on hover, so that I get the same information as a mouse user.
+28. As a keyboard user on the home page, I want to tab through the cards and see the same title and tags as on hover, so that I get the same information as a mouse user.
 29. As a keyboard user, I want a pause button for the auto-scroll that appears when I focus it (visually hidden otherwise), so that I can stop the moving content (RGAA 13.8).
-30. As a screen reader user, I want each card to have an accessible name (project title), so that I know where each link goes.
+30. As a screen reader user on the home page, I want each card to have an accessible name (project title), so that I know where each link goes.
 31. As a user who prefers reduced motion, I want no auto-scroll, no loader and no growing transition, so that the site doesn't make me uncomfortable.
 32. As a keyboard user, I want the legal modal to trap focus, close with Escape and return focus to its trigger, so that I don't get lost.
 33. As a screen reader user, I want route changes announced and focus moved to the page title, so that I know the page changed.
