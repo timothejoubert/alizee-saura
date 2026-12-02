@@ -6,9 +6,6 @@ const { document } = await useFetchPage(prismicDocumentType.HOME_PAGE, { meta: {
 
 <template>
     <VPageWrapper>
-        <VHomePage
-            v-if="document"
-            :document="document"
-        />
+        <VHomePage v-if="document" />
     </VPageWrapper>
 </template>

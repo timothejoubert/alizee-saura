@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getAdjacentProjects, getProjectSequence } from '~/utils/project-sequence'
+import { createProjectSequence } from '~/utils/project-sequence'
 
 function project(uid: string, extra: Record<string, unknown> = {}) {
     return {
@@ -20,47 +20,64 @@ function project(uid: string, extra: Record<string, unknown> = {}) {
 
 const empty = { project: { link_type: 'Document' } }
 
-describe('getProjectSequence', () => {
-    it('keeps the order of the home page list', () => {
-        const sequence = getProjectSequence([project('b'), project('a'), project('c')] as never)
-        expect(sequence.map(p => p.uid)).toEqual(['b', 'a', 'c'])
+function sequenceOf(...uids: string[]) {
+    return createProjectSequence(uids.map(uid => project(uid)) as never)
+}
+
+describe('createProjectSequence', () => {
+    describe('projects', () => {
+        it('keeps the order of the home page list', () => {
+            expect(sequenceOf('b', 'a', 'c').projects.map(p => p.uid)).toEqual(['b', 'a', 'c'])
+        })
+
+        it('skips empty rows, broken links and duplicates', () => {
+            const { projects } = createProjectSequence([
+                empty,
+                project('a'),
+                project('gone', { isBroken: true }),
+                project('a'),
+                project('b'),
+            ] as never)
+            expect(projects.map(p => p.uid)).toEqual(['a', 'b'])
+        })
+
+        it('is empty without items', () => {
+            expect(createProjectSequence(undefined).projects).toEqual([])
+            expect(createProjectSequence([empty] as never).projects).toEqual([])
+        })
     })
 
-    it('skips empty rows, broken links and duplicates', () => {
-        const sequence = getProjectSequence([
-            empty,
-            project('a'),
-            project('gone', { isBroken: true }),
-            project('a'),
-            project('b'),
-        ] as never)
-        expect(sequence.map(p => p.uid)).toEqual(['a', 'b'])
-    })
+    describe('find', () => {
+        it('returns the neighbours of a project in the middle', () => {
+            const { index, previous, next } = sequenceOf('a', 'b', 'c').find('b')
+            expect([index, previous?.uid, next?.uid]).toEqual([1, 'a', 'c'])
+        })
 
-    it('returns an empty list without items', () => {
-        expect(getProjectSequence(undefined)).toEqual([])
-        expect(getProjectSequence([empty] as never)).toEqual([])
-    })
-})
+        it('loops at both ends', () => {
+            const sequence = sequenceOf('a', 'b', 'c')
+            expect(sequence.find('a').previous?.uid).toBe('c')
+            expect(sequence.find('c').next?.uid).toBe('a')
+        })
 
-describe('getAdjacentProjects', () => {
-    const projects = [{ uid: 'a' }, { uid: 'b' }, { uid: 'c' }]
+        it('ignores skipped rows when looking for neighbours', () => {
+            const sequence = createProjectSequence([project('a'), empty, project('gone', { isBroken: true }), project('b')] as never)
+            expect(sequence.find('a').next?.uid).toBe('b')
+            expect(sequence.find('b').previous?.uid).toBe('a')
+            expect(sequence.find('gone').index).toBe(-1)
+        })
 
-    it('returns the neighbours of a project in the middle', () => {
-        expect(getAdjacentProjects(projects, 'b')).toEqual({ index: 1, previous: { uid: 'a' }, next: { uid: 'c' } })
-    })
+        it('has no neighbours with a single project', () => {
+            expect(sequenceOf('a').find('a')).toMatchObject({ index: 0, previous: undefined, next: undefined })
+        })
 
-    it('loops at both ends', () => {
-        expect(getAdjacentProjects(projects, 'a').previous).toEqual({ uid: 'c' })
-        expect(getAdjacentProjects(projects, 'c').next).toEqual({ uid: 'a' })
-    })
+        it('returns index -1 for an unknown or missing uid', () => {
+            const sequence = sequenceOf('a', 'b')
+            expect(sequence.find('z')).toEqual({ index: -1, previous: undefined, next: undefined })
+            expect(sequence.find(undefined)).toEqual({ index: -1, previous: undefined, next: undefined })
+        })
 
-    it('has no neighbours with a single project', () => {
-        expect(getAdjacentProjects([{ uid: 'a' }], 'a')).toEqual({ index: 0, previous: undefined, next: undefined })
-    })
-
-    it('returns index -1 for an unknown uid', () => {
-        expect(getAdjacentProjects(projects, 'z')).toEqual({ index: -1, previous: undefined, next: undefined })
-        expect(getAdjacentProjects(projects, undefined).index).toBe(-1)
+        it('finds nothing in an empty sequence', () => {
+            expect(createProjectSequence(undefined).find('a').index).toBe(-1)
+        })
     })
 })

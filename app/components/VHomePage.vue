@@ -1,11 +1,5 @@
 <script lang="ts" setup>
-import type { HomePageDocument } from '~~/prismicio-types'
-
-defineProps<{
-    document: HomePageDocument
-}>()
-
-const projects = useProjects()
+const sequence = useProjectSequence()
 </script>
 
 <template>
@@ -14,8 +8,8 @@ const projects = useProjects()
             {{ $t('home.title') }}
         </h1>
         <VProjectStrip
-            v-if="projects.length"
-            :projects="projects"
+            v-if="sequence.projects.length"
+            :projects="sequence.projects"
         />
     </div>
 </template>
