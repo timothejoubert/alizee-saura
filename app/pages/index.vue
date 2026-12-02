@@ -1,19 +1,18 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
-const { data: document, error } = await useFetchPage(prismicDocumentType.HOME_PAGE)
+const page = await useFetchPage(prismicDocumentType.HOME_PAGE)
 const sequence = useProjectSequence()
 </script>
 
 <template>
     <VPageWrapper
         :class="$style.root"
-        :document="document"
-        :error="error"
+        :page="page"
         :meta="{ schemaOrgType: 'CollectionPage' }"
     >
         <h1 class="visually-hidden">
-            {{ document?.data.meta_title || $t('home.title') }}
+            {{ page.document?.data.meta_title || $t('home.title') }}
         </h1>
         <VProjectStrip
             v-if="sequence.projects.length"

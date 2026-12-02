@@ -5,13 +5,15 @@ import type { PrismicMetaOptions } from '~/composables/use-prismic-meta'
 import type { ReachableDocument } from '~/types/api'
 
 /**
- * Wraps the content of a page: the `main` landmark, and what a page does with the document `useFetchPage`
- * returned: its error (page error by default, a status only when `fatal` is off) and its meta.
- * Without a `document` (error page), no meta is set.
+ * Wraps the content of a page: the `main` landmark, and what a page does with the result of `useFetchPage`
+ * (`page`): its error (page error by default, a status only when `fatal` is off) and its meta.
+ * Without a `page` (error page), no meta is set.
  */
 const props = withDefaults(defineProps<{
-    document?: ReachableDocument | null
-    error?: NuxtError | null
+    page?: {
+        document?: ReachableDocument | null
+        error?: NuxtError | null
+    }
     /** Throw the error to the error page. When off, the page renders empty with the error status. */
     fatal?: boolean
     meta?: PrismicMetaOptions
@@ -19,17 +21,19 @@ const props = withDefaults(defineProps<{
     fatal: true,
 })
 
-if (props.error) {
+const error = props.page?.error
+
+if (error) {
     if (props.fatal) {
-        throw showError(props.error)
+        throw showError(error)
     }
-    setResponseStatus(props.error.statusCode ?? 404)
+    setResponseStatus(error.statusCode ?? 404)
 }
 
-if (props.document !== undefined) {
+if (props.page) {
     // Getter: the meta follows the document if the wrapper is reused for another one
-    usePrismicMeta(() => props.document, props.meta)
-    usePage({ document: props.document })
+    usePrismicMeta(() => props.page?.document, props.meta)
+    usePage({ document: props.page.document })
 }
 </script>
 

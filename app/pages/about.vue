@@ -1,21 +1,20 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
-const { data: document, error } = await useFetchPage(prismicDocumentType.ABOUT_PAGE)
+const page = await useFetchPage(prismicDocumentType.ABOUT_PAGE)
 
-const page = computed(() => document.value?.data)
+const content = computed(() => page.document?.data)
 </script>
 
 <template>
     <VPageWrapper
         class="grid"
-        :document="document"
-        :error="error"
+        :page="page"
         :meta="{ schemaOrgType: 'AboutPage' }"
     >
         <VText
-            v-if="page?.bio"
-            :content="page.bio"
+            v-if="content?.bio"
+            :content="content.bio"
             :class="$style.bio"
         />
     </VPageWrapper>

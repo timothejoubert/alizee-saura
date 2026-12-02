@@ -13,12 +13,12 @@ describe('VPageWrapper', () => {
     })
 
     it('throws a fatal error to the error page by default', async () => {
-        await expect(mountSuspended(VPageWrapper, { props: { error } })).rejects.toMatchObject({ statusCode: 404 })
+        await expect(mountSuspended(VPageWrapper, { props: { page: { error } } })).rejects.toMatchObject({ statusCode: 404 })
     })
 
     it('renders its content with a non fatal error', async () => {
         const wrapper = await mountSuspended(VPageWrapper, {
-            props: { error, fatal: false },
+            props: { page: { error }, fatal: false },
             slots: { default: () => 'empty page' },
         })
 

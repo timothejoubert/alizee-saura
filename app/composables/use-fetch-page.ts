@@ -1,7 +1,7 @@
 import { getDocumentTypeByUrl } from '~/utils/prismic/route-resolver'
 import type { PrismicDocumentPageType } from '~~/shared/prismic-schema'
 
-/** Fetches the Prismic document of a page and sets its meta: a page can't forget the second step. */
+/** Fetches the Prismic document of a page. Its meta and error are handled by `VPageWrapper`, which takes the result. */
 export async function useFetchPage<T extends PrismicDocumentPageType>(type: T | undefined) {
     const route = useRoute()
     const documentType = (type || getDocumentTypeByUrl(route.path)) as T | undefined
@@ -14,5 +14,8 @@ export async function useFetchPage<T extends PrismicDocumentPageType>(type: T | 
         })
     }
 
-    return usePrismicFetchDocument<T>(documentType)
+    const { data, error } = await usePrismicFetchDocument<T>(documentType)
+
+    // `document` and `error` unwrapped, so a page hands `page` to `VPageWrapper` as one prop
+    return reactive({ document: data, error })
 }
