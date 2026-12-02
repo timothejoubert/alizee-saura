@@ -16,6 +16,9 @@ const props = defineProps<{
 
 const AUTO_SPEED = 30 // px per second
 const DRAG_THRESHOLD = 5 // px moved before a press counts as a drag (and its click is cancelled)
+const MOMENTUM_FRICTION = 325 // ms: time constant of the release glide (velocity ÷ e every 325 ms)
+const MOMENTUM_MIN_SPEED = 20 // px per second: below this the glide stops
+const VELOCITY_WINDOW = 100 // ms: only the last moves of a drag give the release velocity
 
 const root = useTemplateRef('root')
 const track = useTemplateRef('track')
@@ -40,6 +43,7 @@ const isAutoScrolling = computed(() => isDesktop.value
 
 let offset = 0
 let setWidth = 0
+let velocity = 0 // px per second, glide after a drag release
 
 function render() {
     if (!track.value || !setWidth) return
@@ -61,6 +65,13 @@ useResizeObserver(track, measure)
 watch([() => props.projects.length, isDesktop], () => nextTick(measure))
 
 useRafFn(({ delta }) => {
+    if (velocity) {
+        offset += (velocity * delta) / 1000
+        velocity *= Math.exp(-delta / MOMENTUM_FRICTION)
+        if (Math.abs(velocity) < MOMENTUM_MIN_SPEED) velocity = 0
+        render()
+        return
+    }
     if (!isAutoScrolling.value) return
     offset -= (AUTO_SPEED * delta) / 1000
     render()
@@ -69,6 +80,7 @@ useRafFn(({ delta }) => {
 useEventListener(root, 'wheel', (event: WheelEvent) => {
     if (!isDesktop.value) return
     event.preventDefault()
+    velocity = 0
     offset -= Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
     render()
 }, { passive: false })
@@ -77,12 +89,15 @@ useEventListener(root, 'wheel', (event: WheelEvent) => {
 let pointerStartX = 0
 let offsetAtPointerDown = 0
 let pointerId: number | undefined
+let moves: { x: number, time: number }[] = []
 
 useEventListener(track, 'pointerdown', (event: PointerEvent) => {
     if (!isDesktop.value || event.pointerType === 'touch' || event.button !== 0) return
     pointerId = event.pointerId
     pointerStartX = event.clientX
     offsetAtPointerDown = offset
+    velocity = 0
+    moves = [{ x: event.clientX, time: event.timeStamp }]
 })
 
 useEventListener(track, 'pointermove', (event: PointerEvent) => {
@@ -94,12 +109,23 @@ useEventListener(track, 'pointermove', (event: PointerEvent) => {
         track.value?.setPointerCapture(event.pointerId)
     }
     offset = offsetAtPointerDown + distance
+    moves.push({ x: event.clientX, time: event.timeStamp })
     render()
 })
 
 function endPointer(event: PointerEvent) {
     if (event.pointerId !== pointerId) return
     pointerId = undefined
+    if (event.type === 'pointerup' && isDragging.value && prefersReducedMotion.value !== 'reduce') {
+        const first = moves.find(move => event.timeStamp - move.time <= VELOCITY_WINDOW)
+        const last = moves.at(-1)
+        const elapsed = first && last ? last.time - first.time : 0
+        // A pointer held still before the release has no momentum
+        if (first && last && elapsed > 0 && event.timeStamp - last.time <= VELOCITY_WINDOW) {
+            velocity = ((last.x - first.x) / elapsed) * 1000
+        }
+    }
+    moves = []
     // Let the click that follows a drag see `isDragging`, then reset
     setTimeout(() => {
         isDragging.value = false
