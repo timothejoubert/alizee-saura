@@ -1,25 +1,26 @@
 <script lang="ts" setup>
 import type { ProjectPageDocument } from '~~/prismicio-types'
+import { getProjectView } from '~~/shared/project'
 
 const props = defineProps<{
     document: ProjectPageDocument
 }>()
 
 const project = computed(() => props.document.data)
-const tags = computed(() => props.document.tags)
+const view = computed(() => getProjectView(props.document))
 
 const IMAGE_SIZES = { xs: '100vw', md: '589px' }
 </script>
 
 <template>
     <article :class="$style.root">
-        <h1>{{ project.title }}</h1>
+        <h1>{{ view.title }}</h1>
         <ul
-            v-if="tags.length"
+            v-if="view.tags.length"
             :class="$style.tags"
         >
             <li
-                v-for="tag in tags"
+                v-for="tag in view.tags"
                 :key="tag"
             >
                 {{ tag }}
@@ -30,8 +31,8 @@ const IMAGE_SIZES = { xs: '100vw', md: '589px' }
             :field="project.link"
         />
         <VPrismicImage
-            v-if="project.cover"
-            :field="project.cover"
+            v-if="view.cover"
+            :field="view.cover"
             :sizes="IMAGE_SIZES"
             loading="eager"
             fetchpriority="high"

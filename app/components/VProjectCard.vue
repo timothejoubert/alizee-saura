@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { SequenceProject } from '~/utils/project-sequence'
+import { getProjectView } from '~~/shared/project'
 
 const props = defineProps<{
     project: SequenceProject
@@ -7,9 +8,8 @@ const props = defineProps<{
     active?: boolean
 }>()
 
-// 3:2 crop set by Alizée in Prismic (responsive view `thumbnail` of the cover)
-const thumbnail = computed(() => props.project.data?.cover?.thumbnail)
-const title = computed(() => props.project.data?.title || props.project.uid)
+// The thumbnail is the 3:2 crop set by Alizée in Prismic: its size comes from the field
+const view = computed(() => getProjectView(props.project))
 
 const IMAGE_SIZES = { xs: '90vw', md: '265px' }
 </script>
@@ -20,23 +20,21 @@ const IMAGE_SIZES = { xs: '90vw', md: '265px' }
         :class="[$style.root, active && $style['root--active']]"
         draggable="false"
     >
-        <span :class="$style.title">{{ title }}</span>
+        <span :class="$style.title">{{ view.title }}</span>
         <VPrismicImage
-            v-if="thumbnail"
-            :field="thumbnail"
+            v-if="view.thumbnail"
+            :field="view.thumbnail"
             :class="$style.image"
             :sizes="IMAGE_SIZES"
-            width="795"
-            height="530"
             alt=""
             draggable="false"
         />
         <span
-            v-if="project.tags.length"
+            v-if="view.tags.length"
             :class="$style.tags"
         >
             <span
-                v-for="tag in project.tags"
+                v-for="tag in view.tags"
                 :key="tag"
                 :class="$style.tag"
             >{{ tag }}</span>
@@ -81,7 +79,6 @@ $info-gap: 12px;
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 2;
     object-fit: cover;
     pointer-events: none;
 }
