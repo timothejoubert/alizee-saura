@@ -63,3 +63,17 @@ then `node scripts/sync-prismic-routes.js` instead.
   condition in comments: recheck them on every dependency update.
 - `@stylistic/stylelint-plugin` v6 reads SCSS under its `scss/` namespace:
   `@stylistic/scss/indentation` is the rule that indents SCSS and `.vue` styles.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub issues on `timothejoubert/alizee-saura` (public), via `gh`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
