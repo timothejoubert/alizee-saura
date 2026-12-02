@@ -166,7 +166,9 @@ legal notice, the availability status and her contact links.
   relationships and returns the ordered list of valid projects (skipping
   broken or unpublished links), plus, for a given uid, its previous and next
   project with looping. Used by the strip, Prev/Next and Close (which needs
-  the index to center the strip). This is the main test seam.
+  the index to center the strip). A project missing from the home list stays
+  reachable by its URL: it has no previous or next, and Close brings the
+  strip back to its start. This is the main test seam.
 - **Embed URL** (pure module): normalizes a Prismic embed (Vimeo or
   YouTube) into a privacy-friendly player URL: `youtube-nocookie.com` for
   YouTube, `dnt=1` for Vimeo, plus the ratio from the oEmbed width/height.

@@ -70,9 +70,17 @@ _Avoid_: Slider, marquee, gallery
 One project in the strip: its thumbnail, with its title and tags revealed on hover or focus. A project shown several times by the loop's clones has several cards.
 _Avoid_: Tile, slide
 
+**Current page**:
+The menu entry matching the page being viewed, such as About on the About page, exposed with `aria-current="page"`.
+_Avoid_: Active page, active link
+
 **Loader**:
 The first-visit animation that groups six thumbnails and spreads them into the strip, shown once per session.
 _Avoid_: Splash, intro
+
+**Active card**:
+On the mobile carousel, the card crossing the middle of the strip; it shows its title and tags, as a hovered card does on desktop.
+_Avoid_: Current card, selected card
 
 **Dimming**:
 The temporary fade of the other cards, the header and the footer while a card is hovered or focused. It follows the visitor's action and ends with it.
@@ -83,8 +91,12 @@ The permanent reduced emphasis of the strip on the About page. It is a state of 
 _Avoid_: Dimmed, faded
 
 **Close**:
-The project action that returns to the home with the strip centered on the project just left.
+The project action that returns to the home with the strip centered on the project just left, or at its start when that project is an unlisted project.
 _Avoid_: Back
+
+**Unlisted project**:
+A published project absent from the Home list. It is reachable by its URL but has no Prev / Next and never appears in the strip.
+_Avoid_: Hidden project, draft
 
 **Prev / Next**:
 Moving to the previous or next project in the project sequence, looping from the last to the first.
