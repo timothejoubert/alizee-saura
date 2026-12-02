@@ -1,25 +1,12 @@
-import { asText, type ImageField, type KeyTextField, type RichTextField } from '@prismicio/client'
 import { joinURL } from 'ufo'
 import type { ReachableDocument } from '~/types/api'
-import type { ProjectPageDocument } from '~~/prismicio-types'
 import { getFormattedLocale } from '~/composables/use-prismic-locale'
 import type { PageMetaAlternateLink } from '~/composables/use-page-meta'
 import { ensureProtocol } from '~/utils/url'
 import { getSchemaOrgPrimaryImageId } from '~/utils/schema-org'
 import { getPrismicImage, resolvePrismicImage } from '~/utils/prismic/image'
-import { prismicDocumentType } from '#shared/prismic-schema'
-import { getProjectView } from '#shared/project'
+import { getPrismicMetaSource } from '#shared/prismic-meta'
 import { I18N_DEFAULT_LOCALE } from '~~/i18n/i18n'
-
-/** Fields a page type may expose: the SEO tab first, then the page's own content as fallback. */
-interface PrismicDocumentPageData extends Record<string, unknown> {
-    meta_title?: KeyTextField
-    meta_description?: KeyTextField
-    meta_image?: ImageField
-    title?: KeyTextField
-    content?: RichTextField
-    image?: ImageField
-}
 
 export interface PrismicMetaOptions {
     /** schema.org `WebPage` subtype for this route (e.g. `CollectionPage`, `AboutPage`). Omit to let `nuxt-schema-org` emit its default `WebPage` node. */
@@ -35,22 +22,14 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
     const generateImg = useImage()
     const route = useRoute()
 
-    const docData = computed(() => doc.value?.data as PrismicDocumentPageData | undefined)
+    const source = computed(() => doc.value ? getPrismicMetaSource(doc.value) : undefined)
 
-    // A project knows its own fallbacks (title, share image); the other pages use their SEO fields
-    const project = computed(() => doc.value?.type === prismicDocumentType.PROJECT_PAGE ? getProjectView(doc.value as ProjectPageDocument) : undefined)
+    const title = computed(() => source.value?.title ? `${source.value.title} | ${site.name}` : site.name)
 
-    const title = computed(() => {
-        const pageTitle = docData.value?.meta_title || project.value?.title || docData.value?.title
-        return pageTitle ? `${pageTitle} | ${site.name}` : site.name
-    })
-
-    const description = computed(() => docData.value?.meta_description || asText(docData.value?.content) || undefined)
+    const description = computed(() => source.value?.description)
 
     const image = computed(() => {
-        const prismicImage = project.value
-            ? getPrismicImage(project.value.shareImage)
-            : getPrismicImage(docData.value?.meta_image) || getPrismicImage(docData.value?.image)
+        const prismicImage = getPrismicImage(source.value?.image)
         if (!prismicImage) return joinURL(siteUrl, '/share.jpg')
 
         // Social crawlers don't all support AVIF/WebP, hence a forced JPEG, at the 1200×630 size Open Graph recommends
@@ -78,7 +57,7 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
         })
     })
 
-    const ogType = computed(() => doc.value?.type === prismicDocumentType.PROJECT_PAGE ? 'article' : 'website')
+    const ogType = computed(() => source.value?.ogType ?? 'website')
 
     const { head } = usePageMeta({ title, description, image, ogType, canonicalUrl, alternateLinks, noindex })
     useHead(head)
