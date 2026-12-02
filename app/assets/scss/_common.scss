@@ -1,5 +1,11 @@
 @use './mixins/visually-hidden' as *;
 
+
+html {
+    --v-header-height: 65px;
+    --v-footer-height: 65px;
+}
+
 body {
     margin: initial;
     font-family: sans-serif;
