@@ -10,13 +10,11 @@ export function usePrismicFetchDocumentListing(
     prismicDocument: RepeatableDocumentType,
     options: MaybeRefOrGetter<GetAllByTypeParams> = {},
 ) {
-    const prismicClient = usePrismic().client
-    const { fetchLocaleOption } = useLocale()
+    const { client: prismicClient, fetchOptions: requestOptions } = usePrismicRequest()
 
     // Route resolution comes from the client config (nuxt.config.ts `prismic.clientConfig.routes`).
     const fetchOptions = computed(() => ({
-        brokenRoute: '/404',
-        ...fetchLocaleOption.value,
+        ...requestOptions,
         ...toValue(options),
     }))
 
@@ -28,7 +26,7 @@ export function usePrismicFetchDocumentListing(
         // stale cached list instead of actually refetching.
         getCachedData: (key, nuxtApp, ctx) => {
             if (ctx.cause !== 'initial') return undefined
-            return nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key]
+            return getCachedPayload(key, nuxtApp)
         },
         deep: false,
         watch: [fetchOptions],

@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import { prismicRouteByName, prismicDocumentType } from '~~/shared/prismic-schema'
+import { prismicRouteByName } from '~~/shared/prismic-schema'
 
-const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SETTINGS)
-
-const label = computed(() => settings.value?.data?.label || '')
+const { label } = await useSettings()
 </script>
 
 <template>

@@ -1,16 +1,7 @@
 <script lang="ts" setup>
-import { isFilled } from '@prismicio/client'
-import { prismicDocumentType } from '~~/shared/prismic-schema'
 import { SKIP_LINKS } from '~/constants/skip-links'
 
-const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SETTINGS)
-
-const availability = computed(() => settings.value?.data.availability)
-const email = computed(() => settings.value?.data.email)
-const instagram = computed(() => {
-    const link = settings.value?.data.instagram_url
-    return isFilled.link(link) ? link : undefined
-})
+const { availability, email, instagram } = await useSettings()
 </script>
 
 <template>

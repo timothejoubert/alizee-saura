@@ -8,13 +8,11 @@ import { createProjectSequence } from '~/utils/project-sequence'
  * A draft of the home page is honoured in preview; any other previewed document leaves the published list.
  */
 export function useProjectSequence() {
-    const prismicClient = usePrismic().client
-    const { fetchLocaleOption } = useLocale()
+    const { client: prismicClient, fetchOptions } = usePrismicRequest()
     const { isPreview, documentId } = usePrismicPreviewRoute()
 
     const previewId = isPreview.value ? documentId.value : null
     const key = `page-${prismicDocumentType.HOME_PAGE}-${previewId || 'single-document'}`
-    const fetchOptions = { ...fetchLocaleOption.value, brokenRoute: '/404' }
 
     const { data } = useAsyncData<HomePageDocument>(key, async () => {
         if (previewId) {
@@ -23,7 +21,7 @@ export function useProjectSequence() {
         }
         return await prismicClient.getSingle(prismicDocumentType.HOME_PAGE, fetchOptions)
     }, {
-        getCachedData: (key, nuxtApp) => nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key],
+        getCachedData: getCachedPayload,
         dedupe: 'defer',
         deep: false,
     })
