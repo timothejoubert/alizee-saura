@@ -1,0 +1,87 @@
+# alizeesaura.com
+
+Portfolio of Alizée Saura, freelance art director. Visitors browse her projects; Alizée edits all content herself in Prismic.
+
+## Language
+
+### People
+
+**Visitor**:
+A person browsing the site, often a recruiter or a client.
+_Avoid_: User, viewer
+
+**Alizée**:
+The owner of the site and its only editor.
+_Avoid_: Editor, admin, client
+
+### Content
+
+**Project**:
+A piece of work shown on the site, with a title, tags, a cover, a gallery and an optional external link.
+_Avoid_: Work, case study, item
+
+**Cover**:
+The single full, uncropped image that opens a project and heads its gallery.
+_Avoid_: Hero, main image
+
+**Thumbnail**:
+The 3:2 crop of a cover that Alizée frames herself, used in the strip.
+_Avoid_: Preview, vignette
+
+**Gallery**:
+The ordered media of a project that follow its cover.
+_Avoid_: Album, slideshow
+
+**Gallery item**:
+One image or one Vimeo/YouTube video of a gallery, shown at its natural ratio.
+_Avoid_: Slide, asset
+
+**Tag**:
+A discipline label attached to a project (for example "AO").
+_Avoid_: Category, discipline, keyword
+
+**External link**:
+The optional link of a project to the live work or a collaboration, with a free label.
+_Avoid_: CTA, website link
+
+**Availability**:
+Alizée's free-text status shown in the footer; empty means hidden.
+_Avoid_: Status, "Available" badge
+
+**Legal notice**:
+The publisher and host information shown in a dialog from the About page.
+_Avoid_: Terms, legals, mentions
+
+### Browsing
+
+**Home list**:
+The `projects` field of the home page in Prismic: the rows Alizée orders by drag and drop. It is raw editor input (it can hold empty rows, broken links and duplicates) and the only source of the display order. A project absent from it is never shown in browsing.
+_Avoid_: Project order, playlist
+
+**Project sequence**:
+The data derived from the Home list: its valid projects in the same order, without empty rows, broken links or duplicates. It is what the strip, Prev / Next and Close read; it has no visual form.
+_Avoid_: Project list, feed
+
+**Strip**:
+The single persistent row of cards that the visitor sees, mounted once in the layout. It renders the project sequence on the home page and on the About page (as a looping row, plus its clones for the loop), and becomes a swipeable carousel below 768 px.
+_Avoid_: Slider, marquee, gallery
+
+**Card**:
+One project in the strip: its thumbnail, with its title and tags revealed on hover or focus. A project shown several times by the loop's clones has several cards.
+_Avoid_: Tile, slide
+
+**Loader**:
+The first-visit animation that groups six thumbnails and spreads them into the strip, shown once per session.
+_Avoid_: Splash, intro
+
+**Dimming**:
+Fading the rest of the page when a card is hovered or focused, or when a project is open.
+_Avoid_: Overlay, blur
+
+**Close**:
+The project action that returns to the home with the strip centered on the project just left.
+_Avoid_: Back
+
+**Prev / Next**:
+Moving to the previous or next project in the project sequence, looping from the last to the first.
+_Avoid_: Previous/next page, pagination
