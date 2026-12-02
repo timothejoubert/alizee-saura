@@ -104,6 +104,7 @@ legal notice, the availability status and her contact links.
 45. As Alizée, I want to edit my availability text (empty hides it), so that the footer reflects my schedule.
 46. As Alizée, I want to set my email and Instagram once, so that every place showing them stays consistent.
 47. As Alizée, I want to preview a draft project before publishing, so that I check it looks right.
+    Previews run on the `develop` deploy only ("Staging" preview in Prismic): the Prismic toolbar they need is off in production.
 48. As Alizée, I want the site to update by itself after I publish, so that I don't need Timothé.
 49. As Alizée, I want required fields and short hints in the editor, so that I can't publish a broken project.
 
