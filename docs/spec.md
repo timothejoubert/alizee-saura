@@ -32,7 +32,7 @@ Prismic from Timothé's starter, hosted on Netlify. Three templates:
 The strip is one persistent element: it stays mounted across pages and
 animates between its home position, its about position, and the project
 page (the clicked card grows into the cover at the top of the column).
-A loader groups six thumbnails at the center on the first visit, then
+A loader groups the thumbnails of all the projects at the center on the first visit, then
 spreads them into the strip.
 
 Alizée edits everything in Prismic: projects, their order, the bio, the

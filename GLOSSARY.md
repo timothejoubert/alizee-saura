@@ -75,7 +75,7 @@ The menu entry matching the page being viewed, such as About on the About page, 
 _Avoid_: Active page, active link
 
 **Loader**:
-The first-visit animation that groups six thumbnails and spreads them into the strip, shown once per session.
+The first-visit animation that groups the thumbnails of all the projects and spreads them into the strip, shown once per session.
 _Avoid_: Splash, intro
 
 **Active card**:
