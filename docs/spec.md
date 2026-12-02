@@ -7,7 +7,7 @@ and the Figma file `Alizee Saura - Website` (page `Boards`).
 
 Alizée Saura, a freelance art director based in Lyon, has no website to show
 her work. She needs a portfolio that looks exactly like the design she made
-in Figma (a dark, minimal site built around a strip of project covers), that
+in Figma (a dark, minimal site built around a strip of project thumbnails), that
 she can update herself without a developer, and that recruiters and clients
 (often abroad) can browse quickly on desktop and mobile.
 
@@ -16,9 +16,9 @@ she can update herself without a developer, and that recruiters and clients
 An English-only static site at `alizeesaura.com`, built with Nuxt 4 and
 Prismic from Timothé's starter, hosted on Netlify. Three templates:
 
-- **Home**: a horizontal strip of project covers that scrolls by itself in
+- **Home**: a horizontal strip of project thumbnails that scrolls by itself in
   a loop and can be driven with the wheel or by dragging. Hovering (or
-  focusing) a cover dims the rest of the page and shows the project title and
+  focusing) a card dims the rest of the page and shows the project title and
   tags around it. On mobile it becomes a swipeable carousel where the active
   slide shows its title and tags.
 - **Project**: a centered column of media (cover first, then the gallery:
@@ -27,11 +27,11 @@ Prismic from Timothé's starter, hosted on Netlify. Three templates:
   the right.
 - **About**: a short bio, Contact and Instagram links, "All rights
   reserved." and a "Legals terms." link opening a modal with the legal
-  notice. The strip of covers moves below the bio, larger and dimmed.
+  notice. The strip moves below the bio, larger and dimmed.
 
 The strip is one persistent element: it stays mounted across pages and
 animates between its home position, its about position, and the project
-page (the clicked cover grows into the cover at the top of the column).
+page (the clicked card grows into the cover at the top of the column).
 A loader groups six thumbnails at the center on the first visit, then
 spreads them into the strip.
 
@@ -42,15 +42,15 @@ legal notice, the availability status and her contact links.
 
 ### Visitor — home
 
-1. As a visitor, I want to see all of Alizée's projects as a strip of covers on the home page, so that I grasp the range of her work at a glance.
+1. As a visitor, I want to see all of Alizée's projects as a strip of thumbnails on the home page, so that I grasp the range of her work at a glance.
 2. As a visitor, I want the strip to scroll by itself, so that the page feels alive without me doing anything.
 3. As a visitor, I want the strip to loop endlessly, so that I never hit an end and can keep browsing.
 4. As a visitor, I want to drive the strip with my mouse wheel or trackpad, so that I can move to a project faster than the auto-scroll.
 5. As a visitor, I want to drag the strip, so that I can browse it like a physical film strip.
-6. As a visitor, I want the auto-scroll to pause while I hover, focus or drag the strip, so that the cover I'm looking at doesn't slide away.
-7. As a visitor hovering a cover, I want the rest of the page to dim and the project title and tags to appear around that cover, so that I know what it is before clicking.
-8. As a visitor, I want to click a cover and see it grow into the project page, so that the navigation feels continuous.
-9. As a mobile visitor, I want to swipe through the covers as a carousel, so that I can browse with one thumb.
+6. As a visitor, I want the auto-scroll to pause while I hover, focus or drag the strip, so that the card I'm looking at doesn't slide away.
+7. As a visitor hovering a card, I want the rest of the page to dim and the project title and tags to appear around that card, so that I know what it is before clicking.
+8. As a visitor, I want to click a card and see it grow into the project page, so that the navigation feels continuous.
+9. As a mobile visitor, I want to swipe through the cards as a carousel, so that I can browse with one thumb.
 10. As a mobile visitor, I want the centered slide to show its title and tags, so that I get the same information as the desktop hover.
 11. As a first-time visitor, I want a short loader where thumbnails spread into the strip, so that the site opens with a signature moment.
 12. As a returning visitor in the same session, I want to skip the loader, so that I'm not slowed down.
@@ -72,15 +72,15 @@ legal notice, the availability status and her contact links.
 22. As a visitor, I want Contact (email) and Instagram links, so that I can reach her.
 23. As a visitor, I want to see whether Alizée is currently available, so that I know if it's worth contacting her now.
 24. As a visitor, I want to open the legal notice in a modal from the About page, so that I can check who publishes the site without leaving the page.
-25. As a visitor on the About page, I want the strip of covers below the bio and to be able to click a cover, so that I can jump to a project from there.
+25. As a visitor on the About page, I want the strip below the bio and to be able to click a card, so that I can jump to a project from there.
 26. As a visitor, I want the header to show "Digital Art Director", the `a~` logo linking to the home, and About, so that I can always get back.
 27. As a visitor reaching a wrong URL, I want a minimal 404 page in the site's style with a link to the home, so that I'm not stuck.
 
 ### Visitor — accessibility (RGAA)
 
-28. As a keyboard user, I want to tab through the covers and see the same title and tags as on hover, so that I get the same information as a mouse user.
+28. As a keyboard user, I want to tab through the cards and see the same title and tags as on hover, so that I get the same information as a mouse user.
 29. As a keyboard user, I want a pause button for the auto-scroll that appears when I focus it (visually hidden otherwise), so that I can stop the moving content (RGAA 13.8).
-30. As a screen reader user, I want each cover to have an accessible name (project title), so that I know where each link goes.
+30. As a screen reader user, I want each card to have an accessible name (project title), so that I know where each link goes.
 31. As a user who prefers reduced motion, I want no auto-scroll, no loader and no growing transition, so that the site doesn't make me uncomfortable.
 32. As a keyboard user, I want the legal modal to trap focus, close with Escape and return focus to its trigger, so that I don't get lost.
 33. As a screen reader user, I want route changes announced and focus moved to the page title, so that I know the page changed.
@@ -171,13 +171,13 @@ legal notice, the availability status and her contact links.
   YouTube) into a privacy-friendly player URL: `youtube-nocookie.com` for
   YouTube, `dnt=1` for Vimeo, plus the ratio from the oEmbed width/height.
 - **Strip** (`VProjectStrip`, persistent in the app layout): mounted once,
-  its layout depends on the route (home: centered, 265×176 covers, 12 px
-  gap; about: below the bio, 283×188 covers, 24 px gap, dimmed; project:
+  its layout depends on the route (home: centered, 265×176 cards, 12 px
+  gap; about: below the bio, 283×188 cards, 24 px gap, dimmed; project:
   hidden after the transition). Auto-scroll loops (cloned items), driven by
   wheel and drag, pauses on hover, focus, drag, or with the pause button,
   and is off with `prefers-reduced-motion`. Mobile (< 768 px): swipe
   carousel with an active slide (scroll-snap).
-- **Cover card**: shows the cropped `thumbnail` view; on hover or focus,
+- **Card**: shows the cropped `thumbnail` view; on hover or focus,
   title above and tags below, rest of the page dimmed with the overlay
   token.
 - **Transitions**: home → project uses a FLIP animation from the clicked
@@ -201,7 +201,7 @@ legal notice, the availability status and her contact links.
   `#ffffff26`, dimming overlay `#0101014d`.
 - Typography: PP Neue Montreal 14 px everywhere; body weight 450 /
   line-height 1.4, menu labels weight 530 / line-height 1.2.
-- Side margin 24 px, media gap 12 px, about covers gap 24 px.
+- Side margin 24 px, media gap 12 px, about cards gap 24 px.
 - Breakpoint: desktop layout from 768 px, fluid sizes between 768 and
   1440 px (the 589 px column and side panels are tight around 768–1024 px:
   check in review).

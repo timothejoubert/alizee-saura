@@ -21,8 +21,8 @@ A piece of work shown on the site, with a title, tags, a cover, a gallery and an
 _Avoid_: Work, case study, item
 
 **Cover**:
-The single full, uncropped image that opens a project and heads its gallery.
-_Avoid_: Hero, main image
+The header image of a project page: full, uncropped, shown first at the top of the media column, before the gallery.
+_Avoid_: Hero, main image, thumbnail (the strip shows the thumbnail, not the cover)
 
 **Thumbnail**:
 The 3:2 crop of a cover that Alizée frames herself, used in the strip.
