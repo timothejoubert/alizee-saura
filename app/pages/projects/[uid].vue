@@ -2,7 +2,7 @@
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 import { getProjectView } from '~~/shared/project'
 
-const { document } = await useFetchPage(prismicDocumentType.PROJECT_PAGE, { meta: { schemaOrgType: 'ItemPage' } })
+const { data: document, error } = await useFetchPage(prismicDocumentType.PROJECT_PAGE)
 
 const view = computed(() => document.value && getProjectView(document.value))
 const project = computed(() => document.value?.data)
@@ -11,7 +11,11 @@ const IMAGE_SIZES = { xs: '100vw', md: '589px' }
 </script>
 
 <template>
-    <VPageWrapper>
+    <VPageWrapper
+        :document="document"
+        :error="error"
+        :meta="{ schemaOrgType: 'ItemPage' }"
+    >
         <template v-if="project && view">
             <h1>{{ view.title }}</h1>
             <ul
