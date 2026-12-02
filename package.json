@@ -47,6 +47,7 @@
         "@prismicio/vue": "^6.2.0",
         "@stylistic/stylelint-plugin": "^6.0.1",
         "@types/node": "~26.6.6",
+        "@vue/test-utils": "^2.6.0",
         "eslint": "^10.15.0",
         "happy-dom": "^21.0.4",
         "include-media": "^2.0.0",
