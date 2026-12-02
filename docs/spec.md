@@ -27,7 +27,7 @@ Prismic from Timothé's starter, hosted on Netlify. Three templates:
   the right.
 - **About**: a short bio, Contact and Instagram links, "All rights
   reserved." and a "Legals terms." link opening a modal with the legal
-  notice. The strip moves below the bio, larger and dimmed.
+  notice. The strip moves below the bio, larger and muted; clicking anywhere on it goes back to the home.
 
 The strip is one persistent element: it stays mounted across pages and
 animates between its home position, its about position, and the project
@@ -72,7 +72,7 @@ legal notice, the availability status and her contact links.
 22. As a visitor, I want Contact (email) and Instagram links, so that I can reach her.
 23. As a visitor, I want to see whether Alizée is currently available, so that I know if it's worth contacting her now.
 24. As a visitor, I want to open the legal notice in a modal from the About page, so that I can check who publishes the site without leaving the page.
-25. As a visitor on the About page, I want the strip below the bio and to be able to click a card, so that I can jump to a project from there.
+25. As a visitor on the About page, I want the strip below the bio, and clicking anywhere on it to take me back to the home, so that I can return to the projects.
 26. As a visitor, I want the header to show "Digital Art Director", the `a~` logo linking to the home, and About, so that I can always get back.
 27. As a visitor reaching a wrong URL, I want a minimal 404 page in the site's style with a link to the home, so that I'm not stuck.
 
@@ -172,7 +172,7 @@ legal notice, the availability status and her contact links.
   YouTube, `dnt=1` for Vimeo, plus the ratio from the oEmbed width/height.
 - **Strip** (`VProjectStrip`, persistent in the app layout): mounted once,
   its layout depends on the route (home: centered, 265×176 cards, 12 px
-  gap; about: below the bio, 283×188 cards, 24 px gap, dimmed; project:
+  gap; about: below the bio, 283×188 cards, 24 px gap, muted, the whole strip is one link to the home; project:
   hidden after the transition). Auto-scroll loops (cloned items), driven by
   wheel and drag, pauses on hover, focus, drag, or with the pause button,
   and is off with `prefers-reduced-motion`. Mobile (< 768 px): swipe

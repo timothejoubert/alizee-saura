@@ -63,7 +63,7 @@ The data derived from the Home list: its valid projects in the same order, witho
 _Avoid_: Project list, feed
 
 **Strip**:
-The single persistent row of cards that the visitor sees, mounted once in the layout. It renders the project sequence on the home page and on the About page (as a looping row, plus its clones for the loop), and becomes a swipeable carousel below 768 px.
+The single persistent row of cards that the visitor sees, mounted once in the layout. It renders the project sequence on the home page and on the About page (as a looping row, plus its clones for the loop), and becomes a swipeable carousel below 768 px. On the About page the whole strip is muted and acts as one link to the home, instead of one link per card.
 _Avoid_: Slider, marquee, gallery
 
 **Card**:
@@ -75,8 +75,12 @@ The first-visit animation that groups six thumbnails and spreads them into the s
 _Avoid_: Splash, intro
 
 **Dimming**:
-Fading the rest of the page when a card is hovered or focused, or when a project is open.
-_Avoid_: Overlay, blur
+The temporary fade of the other cards, the header and the footer while a card is hovered or focused. It follows the visitor's action and ends with it.
+_Avoid_: Overlay, blur, muted
+
+**Muted**:
+The permanent reduced emphasis of the strip on the About page. It is a state of the page, not a reaction to the visitor.
+_Avoid_: Dimmed, faded
 
 **Close**:
 The project action that returns to the home with the strip centered on the project just left.
