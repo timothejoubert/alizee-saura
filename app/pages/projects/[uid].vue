@@ -13,8 +13,6 @@ watch(() => route.params.uid, (uid) => {
 
 const view = computed(() => page.document && getProjectView(page.document))
 const project = computed(() => page.document?.data)
-
-const IMAGE_SIZES = { xs: '100vw', md: '589px' }
 </script>
 
 <template>
@@ -23,52 +21,15 @@ const IMAGE_SIZES = { xs: '100vw', md: '589px' }
         :meta="{ schemaOrgType: 'ItemPage' }"
     >
         <template v-if="project && view">
-            <h1>{{ view.title }}</h1>
-            <ul
-                v-if="view.tags.length"
-                :class="$style.tags"
-            >
-                <li
-                    v-for="tag in view.tags"
-                    :key="tag"
-                >
-                    {{ tag }}
-                </li>
-            </ul>
-            <PrismicLink
-                v-if="project.link"
-                :field="project.link"
+            <VProjectInfo
+                :title="view.title"
+                :tags="view.tags"
             />
-            <VPrismicImage
-                v-if="view.cover"
-                :field="view.cover"
-                :sizes="IMAGE_SIZES"
-                loading="eager"
-                fetchpriority="high"
+            <VProjectGallery
+                :cover="view.cover"
+                :items="project.gallery"
             />
-            <template
-                v-for="(item, index) in project.gallery"
-                :key="index"
-            >
-                <VPrismicMedia
-                    :field="item.video?.html ? item.video : item.image"
-                    :sizes="IMAGE_SIZES"
-                />
-            </template>
+            <VProjectNav />
         </template>
     </VPageWrapper>
 </template>
-
-<style lang="scss" module>
-.root {
-    position: relative;
-    max-width: min(90%, 1180px);
-    margin-inline: auto;
-}
-
-.tags {
-    padding: initial;
-    margin: initial;
-    list-style: none;
-}
-</style>

@@ -5,16 +5,21 @@ import { getStripMode } from '~/utils/strip-mode'
  * The site layout: header, page, footer, and the project strip, which lives here so that it is mounted
  * once and keeps its scroll position across pages. The route only moves it (`mode`): see `VProjectStrip`.
  * With no project in the home list there is no strip (the home shows its empty state).
+ * A project page has no footer and a fixed, dimmed header (the strip is hidden there).
  */
 const route = useRoute()
 const mode = computed(() => getStripMode(route.path))
+const isProject = computed(() => mode.value === 'project')
 const sequence = useProjectSequence()
 </script>
 
 <template>
     <div :class="$style.root">
-        <header role="banner">
-            <VNav />
+        <header
+            role="banner"
+            :class="isProject && $style['header--project']"
+        >
+            <VNav :project="isProject" />
         </header>
         <slot />
         <VProjectStrip
@@ -23,7 +28,10 @@ const sequence = useProjectSequence()
             :projects="sequence.projects"
             :mode="mode"
         />
-        <VFooter :class="$style.footer" />
+        <VFooter
+            v-if="!isProject"
+            :class="$style.footer"
+        />
     </div>
 </template>
 
@@ -36,6 +44,21 @@ const sequence = useProjectSequence()
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
     overflow-x: clip;
+}
+
+// A project page: the header stays on screen while the media scroll. On mobile it has its own background, the
+// logo would otherwise sit on the media; on desktop only its side items show, over the empty gutters.
+.header--project {
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    right: 0;
+    left: 0;
+    background-color: var(--theme-color-background);
+
+    @include media('>=md') {
+        background-color: transparent;
+    }
 }
 
 .strip {
