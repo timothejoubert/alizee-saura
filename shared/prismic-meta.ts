@@ -18,6 +18,7 @@ interface PageData {
     meta_image?: ImageField
     title?: KeyTextField
     content?: RichTextField
+    bio?: RichTextField
     image?: ImageField
 }
 
@@ -26,7 +27,7 @@ type MetaDocument = { type: string, data: object } & Partial<ProjectSource>
 function getPageMetaSource(data: PageData): PrismicMetaSource {
     return {
         title: data.meta_title || data.title || undefined,
-        description: data.meta_description || asText(data.content) || undefined,
+        description: data.meta_description || asText(data.content ?? data.bio) || undefined,
         image: data.meta_image || data.image,
         ogType: 'website',
     }

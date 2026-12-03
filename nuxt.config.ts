@@ -141,6 +141,15 @@ export default defineNuxtConfig({
             },
         },
     },
+    hooks: {
+        // The crawler only follows links: an unlisted project (published but absent from the Home list) has none,
+        // yet it is reachable by its URL and listed in the sitemap, so it must be generated too.
+        'nitro:config': async (nitroConfig) => {
+            const projects = await getPrismicSitemapUrls(repositoryName)
+            nitroConfig.prerender ??= {}
+            nitroConfig.prerender.routes = [...(nitroConfig.prerender.routes ?? []), ...projects.map(project => project.loc)]
+        },
+    },
     // https://eslint.nuxt.com/packages/module
     eslint: {
         config: {
