@@ -28,14 +28,14 @@ defineOptions({
             :class="$style.card"
         >
             <p
-                class="text-body-xs"
+                class="text-body"
                 :class="$style.subtitle"
             >
                 {{ subtitle }}
             </p>
             <h1
                 v-if="title"
-                class="text-h1"
+                class="text-menu"
                 :class="$style.title"
             >
                 {{ title }}
@@ -89,7 +89,6 @@ defineOptions({
     padding: 12px 16px;
     border-radius: 9px;
     background-color: var(--color-surface);
-    font-size: 13px;
     margin-block: 0 32px;
     overflow-wrap: anywhere;
     overflow-x: auto;
