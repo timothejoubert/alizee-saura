@@ -11,7 +11,7 @@ import { SKIP_LINKS } from '~/constants/skip-links'
             v-for="(link, key) in SKIP_LINKS"
             :key="key"
             :href="`#${link.elementId}`"
-            :class="$style.link"
+            :class="[$style.link, { [$style.footer]: key === 'footer' }]"
         >
             {{ $t(link.label) }}
         </a>
@@ -38,5 +38,12 @@ import { SKIP_LINKS } from '~/constants/skip-links'
 .link {
     display: block;
     color: var(--color-content);
+}
+
+// The footer is not rendered below md
+.footer {
+    @include media('<md') {
+        display: none;
+    }
 }
 </style>

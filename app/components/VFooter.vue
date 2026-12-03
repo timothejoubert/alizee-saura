@@ -34,12 +34,17 @@ const { availability, email, instagram } = await useSettings()
 </template>
 
 <style lang="scss" module>
+// Mobile: no footer, availability, Contact and Instagram live in the About text
 .root {
-    display: flex;
-    min-height: var(--v-footer-height, 65px);
-    align-items: center;
-    justify-content: space-between;
-    padding-inline: 24px;
+    display: none;
+
+    @include media('>=md') {
+        display: flex;
+        min-height: var(--v-footer-height, 65px);
+        align-items: center;
+        justify-content: space-between;
+        padding-inline: 24px;
+    }
 }
 
 .item {

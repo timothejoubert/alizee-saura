@@ -23,6 +23,13 @@ the conventions in `../home/docs/`.
 - Static site on Netlify (`pnpm generate`, publish `dist`): `develop`
   deploys the preview, `main` the production; a Prismic webhook rebuilds
   production on publish.
+- Prismic draft preview (`/preview`, `app/pages/preview.vue`) works on the
+  `develop` deploy and locally, never on production: the Prismic toolbar
+  loads only when `NUXT_PUBLIC_SITE_ENV` isn't `production`, and the preview
+  needs it. Alizée previews on the Netlify `develop` site ("Staging" in
+  Prismic). Test a preview change on `pnpm generate` served locally, not only
+  in `pnpm dev`: on a static page Nuxt restores the URL's query after
+  hydration (see `VPrismicPreviewResolver`, and `../home/docs/learnings.md`).
 - No slices: home, about and project pages are built from document fields.
 - Font: PP Neue Montreal (commercial, web license bought by Alizée). Never
   commit another commercial font.
