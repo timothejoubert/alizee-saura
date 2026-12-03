@@ -7,8 +7,14 @@ const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SET
 const route = useRoute()
 const isAboutCurrent = computed(() => route.path.replace(/\/$/, '') === getRoutePath('about'))
 
+const props = defineProps<{
+    /** On a project page: dimmed, no centered logo on desktop, no About on mobile (Prev / Next take its place). */
+    project?: boolean
+}>()
+
 const label = computed(() => settings.value?.data?.label || '')
-const isDimmed = useChromeDimmed()
+const isChromeDimmed = useChromeDimmed()
+const isDimmed = computed(() => isChromeDimmed.value || props.project)
 </script>
 
 <template>
@@ -19,17 +25,17 @@ const isDimmed = useChromeDimmed()
         <p :class="$style.role">
             {{ label || $t('nav.role') }}
         </p>
-        <!-- Placeholder text until the `a~` SVG source is provided (open question in docs/spec.md) -->
+        <!-- The site name links to the home; its accessible name starts with the visible text (RGAA 6.1) -->
         <VPrismicLink
-            :class="$style.logo"
+            :class="[$style.logo, project && $style['logo--project']]"
             :to="prismicRouteByName.index"
             :aria-label="$t('nav.home')"
         >
-            <span aria-hidden="true">a~</span>
+            {{ $t('nav.name') }}
         </VPrismicLink>
         <VPrismicLink
             :to="prismicRouteByName.about"
-            :class="$style.link"
+            :class="[$style.link, project && $style['link--project']]"
             :aria-current="isAboutCurrent ? 'page' : undefined"
         >
             {{ $t('nav.about') }}
@@ -103,12 +109,6 @@ $dim-opacity: 0.7;
 
     @include menu-item;
 
-    // The current page is marked by an underline, not by color alone
-    &[aria-current='page'] {
-        text-decoration: underline;
-        text-underline-offset: 0.25em;
-    }
-
     @include media('>=md') {
         position: static;
         display: block;
@@ -117,6 +117,20 @@ $dim-opacity: 0.7;
         justify-self: end;
         padding-block: 16px;
         transform: none;
+    }
+}
+
+.logo--project {
+    // The Close link of the page replaces the logo on desktop: the name is neither shown nor focusable
+    @include media('>=md') {
+        visibility: hidden;
+    }
+}
+
+.link--project {
+    // Mobile: the Prev / Next bar sits where About is on the other pages
+    @include media('<md') {
+        display: none;
     }
 }
 </style>

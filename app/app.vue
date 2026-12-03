@@ -11,11 +11,9 @@ await useSchemaOrgPerson()
     <NuxtRouteAnnouncer />
     <VSkipLink />
 
-    <header role="banner">
-        <VNav />
-    </header>
-    <NuxtPage />
-    <VFooter />
+    <NuxtLayout>
+        <NuxtPage />
+    </NuxtLayout>
 
     <DevOnly>
         <VGridVisualizer />

@@ -73,7 +73,7 @@ legal notice, the availability status and her contact links.
 23. As a visitor, I want to see whether Alizée is currently available, so that I know if it's worth contacting her now.
 24. As a visitor, I want to open the legal notice in a modal from the About page, so that I can check who publishes the site without leaving the page.
 25. As a visitor on the About page, I want the strip below the bio, and clicking anywhere on it to take me back to the home, so that I can return to the projects. For a keyboard or screen reader user the strip is then a single tab stop with an accessible name such as "Back to the projects", instead of one stop per card.
-26. As a visitor, I want the header to show "Digital Art Director", the `a~` logo linking to the home, and About, so that I can always get back.
+26. As a visitor, I want the header to show "Digital Art Director", the site name "Alizée Saura" linking to the home, and About, so that I can always get back.
 27. As a visitor reaching a wrong URL, I want a minimal 404 page in the site's style with a link to the home, so that I'm not stuck.
 
 ### Visitor — accessibility (RGAA)
@@ -193,9 +193,9 @@ legal notice, the availability status and her contact links.
   media column, 12 px gap; stacked layout on mobile.
 - **Legal modal**: native `<dialog>` opened by "Legals terms." on the
   About page, focus trap, Escape, focus returned to the trigger.
-- **Header / footer**: header "Digital Art Director", logo `a~` (SVG,
-  links home), About; footer availability, Contact (mailto), Instagram.
-  Mobile: logo top center, About bottom center; on a project, Close top
+- **Header / footer**: header "Digital Art Director", site name
+  "Alizée Saura" (text, links home), About; footer availability, Contact (mailto), Instagram.
+  Mobile: site name top center, About bottom center; on a project, Close top
   right and Prev/Next bottom bar; Contact and Instagram live in the About
   page on mobile.
 
@@ -245,9 +245,8 @@ legal notice, the availability status and her contact links.
   active states of `MenuItems`, `Links` and `Button`, and prototype links.
   Read them when building those components.
 - Open content questions for Alizée: the "AO" tag on an English site, which
-  bio wording to keep (desktop, mobile and page `Test` differ), the logo
-  `a~` source file.
-- "About" stays visible on the About page in Figma: treat it as the active
-  menu state (`aria-current="page"`).
+  bio wording to keep (desktop, mobile and page `Test` differ).
+- "About" stays visible on the About page in Figma: treat it as the current
+  page state (`aria-current="page"`), plain white with no underline.
 - Setup steps (Prismic repo, Netlify, webhook, domain, favicons, share
   image, font files) are tracked in `TODO.md`.

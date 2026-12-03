@@ -18,12 +18,13 @@
                   }
                 ],
                 "label": "Project",
+                "placeholder": "Only projects in this list are shown on the site",
                 "select": "document"
               },
               "type": "Link"
             }
           },
-          "label": "Projects (strip order)"
+          "label": "Projects (display order)"
         },
         "type": "Group"
       }

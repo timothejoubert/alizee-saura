@@ -9,11 +9,12 @@
  *
  * Customize with CSS custom properties on the component (or a parent):
  *   --v-loop-carousel-item-width-mobile (325px), --v-loop-carousel-item-width-md (265px),
- *   --v-loop-carousel-gap (12px), --v-loop-carousel-info-space (64px: room above and below an item).
+ *   --v-loop-carousel-gap (12px), --v-loop-carousel-info-space (64px: room above and below an item),
+ *   --v-loop-carousel-track-opacity (1: the items only, not the pause button).
  * Slot content reads `--v-loop-carousel-item-width` (resolved by breakpoint) and
  * `--v-loop-carousel-item-dim` (1 on every item but the one hovered or focused, else 0).
  */
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     items: T[]
     /** Stable key of an item. */
     itemKey: (item: T) => string | number
@@ -22,7 +23,15 @@ const props = defineProps<{
     /** Overrides of the pause button labels (default: the `loop_carousel.*` translations). */
     pauseLabel?: string
     playLabel?: string
-}>()
+    /** Stops the auto-scroll, e.g. while the carousel is not displayed. */
+    paused?: boolean
+    /** Wheel and drag move the carousel. Off, the page keeps the wheel (default: on). */
+    interactive?: boolean
+    /** Makes the items inert: no tab stop, no hover. The pause button stays usable. */
+    inertItems?: boolean
+}>(), {
+    interactive: true,
+})
 
 defineSlots<{
     item: (props: { item: T, index: number, active: boolean }) => unknown
@@ -32,7 +41,11 @@ const root = useTemplateRef('root')
 const track = useTemplateRef('track')
 
 const isDesktop = useMediaQuery('(width >= 768px)')
-const { copyCount, userPaused, measure } = useInfiniteLoop(root, track, { enabled: isDesktop })
+const { copyCount, userPaused, measure, reset, centerOn } = useInfiniteLoop(root, track, {
+    enabled: isDesktop,
+    paused: () => props.paused,
+    interactive: () => props.interactive,
+})
 const copies = computed(() => Array.from({ length: copyCount.value }, (_, index) => index))
 
 // A change of the list changes the width of a set
@@ -49,6 +62,15 @@ useIntersectionObserver(slides, (entries) => {
         if (!Number.isNaN(index)) activeIndex.value = index
     }
 }, { root: track, rootMargin: '0px -50% 0px -50%' })
+
+defineExpose({
+    /** Back to the start of the list. */
+    reset,
+    /** Centers the item at `index` of the list. */
+    centerOnIndex(index: number) {
+        centerOn(slides.value?.find(slide => Number(slide.dataset.index) === index))
+    },
+})
 </script>
 
 <template>
@@ -68,6 +90,7 @@ useIntersectionObserver(slides, (entries) => {
         <ul
             ref="track"
             :class="$style.track"
+            :inert="inertItems || undefined"
             :style="{ '--v-loop-carousel-copies': copyCount }"
         >
             <template
@@ -137,6 +160,7 @@ useIntersectionObserver(slides, (entries) => {
     padding: var(--v-loop-carousel-info-space, 64px) 0;
     margin: 0;
     list-style: none;
+    opacity: var(--v-loop-carousel-track-opacity, 1);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;

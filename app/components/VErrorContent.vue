@@ -21,16 +21,13 @@ defineOptions({
     <VWrapper
         :wrapper="wrapper || 'div'"
         v-bind="$attrs"
-        :class="[$style.root, fullPage && $style['root--full-page']]"
+        :class="['text-body', $style.root, fullPage && $style['root--full-page']]"
     >
         <div
             role="alert"
             :class="$style.card"
         >
-            <p
-                class="text-body"
-                :class="$style.subtitle"
-            >
+            <p :class="$style.subtitle">
                 {{ subtitle }}
             </p>
             <h1
@@ -55,14 +52,16 @@ defineOptions({
 </template>
 
 <style lang="scss" module>
+// Fits under the header (the 404 renders outside the layout, without the strip and the footer)
 .root {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: var(--spacing-side);
     text-align: center;
 
     &--full-page {
-        min-height: var(--app-inner-max-height, 100svh);
+        min-height: calc(100svh - var(--v-header-height));
     }
 }
 
@@ -71,25 +70,21 @@ defineOptions({
 }
 
 .subtitle {
-    color: var(--theme-color-primary);
-    letter-spacing: 0.04em;
-    margin-block: 0 8px;
-    text-transform: uppercase;
+    margin-block: 0 12px;
 }
 
 .title {
-    margin-block: 0 16px;
+    margin-block: 0 12px;
 }
 
 .content {
-    margin-block: 0 32px;
+    margin-block: 0 24px;
 }
 
 .debug {
     padding: 12px 16px;
-    border-radius: 9px;
-    background-color: var(--color-surface);
-    margin-block: 0 32px;
+    border: 1px solid var(--theme-color-line);
+    margin-block: 0 24px;
     overflow-wrap: anywhere;
     overflow-x: auto;
     text-align: left;
