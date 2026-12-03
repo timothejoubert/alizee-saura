@@ -5,7 +5,7 @@ const { error } = defineProps<{
     error: NuxtError
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const isServerError = computed(() => String(error.statusCode)?.startsWith('5')) // 50x errors
 const title = computed(() => {
@@ -34,6 +34,7 @@ const errorMessage = computed(() => import.meta.dev ? error.message : undefined)
 
 useHead({
     title: title.value,
+    htmlAttrs: { lang: locale },
 })
 
 function goToHome() {
