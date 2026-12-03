@@ -4,6 +4,13 @@ import { getProjectView } from '~~/shared/project'
 
 const page = await useFetchPage(prismicDocumentType.PROJECT_PAGE)
 
+// The project being left: the strip centers on it when the visitor comes back to the home
+const route = useRoute()
+const lastProject = useLastProject()
+watch(() => route.params.uid, (uid) => {
+    if (typeof uid === 'string') lastProject.value = uid
+}, { immediate: true })
+
 const view = computed(() => page.document && getProjectView(page.document))
 const project = computed(() => page.document?.data)
 
