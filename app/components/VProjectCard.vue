@@ -43,7 +43,9 @@ const IMAGE_SIZES = { xs: '90vw', md: '265px' }
 </template>
 
 <style lang="scss" module>
+// Desktop: title and tags sit well away from the image (about 80px in the 1440px Figma frame)
 $info-gap: 12px;
+$info-gap-desktop: 80px;
 
 .root {
     position: relative;
@@ -111,12 +113,21 @@ $info-gap: 12px;
 
 .title {
     bottom: calc(100% + #{$info-gap});
+
+    @include media('>=md') {
+        bottom: calc(100% + #{$info-gap-desktop});
+    }
 }
 
 .tags {
     top: calc(100% + #{$info-gap});
     display: flex;
     flex-direction: column;
+
+    @include media('>=md') {
+        top: calc(100% + #{$info-gap-desktop});
+        gap: 8px;
+    }
 }
 
 .tag {
