@@ -8,12 +8,13 @@ const route = useRoute()
 const isAboutCurrent = computed(() => route.path.replace(/\/$/, '') === getRoutePath('about'))
 
 const label = computed(() => settings.value?.data?.label || '')
+const isDimmed = useChromeDimmed()
 </script>
 
 <template>
     <nav
         :aria-label="$t('main_nav')"
-        :class="$style.root"
+        :class="[$style.root, isDimmed && $style['root--dimmed']]"
     >
         <p :class="$style.role">
             {{ label || $t('nav.role') }}
@@ -40,18 +41,31 @@ const label = computed(() => settings.value?.data?.label || '')
 $touch-target: 44px;
 
 // Mobile: logo top center, About fixed at the bottom center
+
+// Dimmed while a project card is hovered or focused: 30% less, like the card overlay token
+$dim-opacity: 0.7;
+
 .root {
     display: grid;
     min-height: var(--v-header-height, 65px);
     align-items: center;
     justify-content: center;
     padding-inline: 24px;
+    transition: opacity 0.3s;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 
     // Desktop: equal side columns keep the logo centered whatever the side widths
     @include media('>=md') {
         justify-content: normal;
         grid-template-columns: 1fr auto 1fr;
     }
+}
+
+.root--dimmed {
+    opacity: $dim-opacity;
 }
 
 .role {
