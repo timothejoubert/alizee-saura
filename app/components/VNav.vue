@@ -19,13 +19,13 @@ const isDimmed = useChromeDimmed()
         <p :class="$style.role">
             {{ label || $t('nav.role') }}
         </p>
-        <!-- Placeholder text until the `a~` SVG source is provided (open question in docs/spec.md) -->
+        <!-- The site name links to the home; its accessible name starts with the visible text (RGAA 6.1) -->
         <VPrismicLink
             :class="$style.logo"
             :to="prismicRouteByName.index"
             :aria-label="$t('nav.home')"
         >
-            <span aria-hidden="true">a~</span>
+            {{ $t('nav.name') }}
         </VPrismicLink>
         <VPrismicLink
             :to="prismicRouteByName.about"
@@ -102,12 +102,6 @@ $dim-opacity: 0.7;
     font-weight: 530;
     line-height: 1.2;
     transform: translateX(-50%);
-
-    // The current page is marked by an underline, not by color alone
-    &[aria-current='page'] {
-        text-decoration: underline;
-        text-underline-offset: 0.25em;
-    }
 
     @include media('>=md') {
         position: static;

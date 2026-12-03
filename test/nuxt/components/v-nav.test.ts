@@ -9,10 +9,11 @@ async function mountNavAt(path: string) {
 }
 
 describe('VNav', () => {
-    it('links the logo to the home with an accessible name', async () => {
+    it('shows the site name as a link to the home with an accessible name', async () => {
         const wrapper = await mountNavAt('/about')
         const logo = wrapper.find('a[href="/"]')
 
+        expect(logo.text()).toBe('Alizée Saura')
         expect(logo.attributes('aria-label')).toBe('Alizée Saura, home')
         expect(logo.attributes('aria-current')).toBeUndefined()
     })
