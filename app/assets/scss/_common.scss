@@ -4,6 +4,9 @@
 html {
     --v-header-height: 65px;
     --v-footer-height: 65px;
+
+    // Project page: the media column (589px in the 1440px Figma frame), scaling with the viewport like the design
+    --v-project-column-width: 40.9vw;
 }
 
 body {
