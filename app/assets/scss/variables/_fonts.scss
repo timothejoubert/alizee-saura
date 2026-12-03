@@ -2,3 +2,10 @@ $norm-font-name: 'PP Neue Montreal';
 
 // https://github.com/unjs/fontaine
 $norm-font-family: $norm-font-name, '#{$norm-font-name} fallback', sans-serif;
+
+// Figma: 14 px everywhere, only the weight and line-height change.
+$font-size: 14px;
+$font-weight-body: 450;
+$font-weight-menu: 530;
+$line-height-body: 1.4;
+$line-height-menu: 1.2;

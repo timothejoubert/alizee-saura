@@ -1,8 +1,8 @@
-@use './variables/fonts.scss' as *;
+@use 'assets/scss/mixins/text' as *;
 
 // PP Neue Montreal (Pangram Pangram), variable version (weights 450 and 530 in Figma).
 // The @font-face rules are added with the .woff2 files once Alizée has bought the web license.
 
 body {
-    font-family: #{$norm-font-family};
+    @include text-body;
 }

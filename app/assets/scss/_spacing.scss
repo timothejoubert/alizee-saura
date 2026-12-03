@@ -1,0 +1,7 @@
+@use 'variables/spacing' as *;
+
+:root {
+    --spacing-side: #{$spacing-side};
+    --spacing-media-gap: #{$spacing-media-gap};
+    --spacing-about-gap: #{$spacing-about-gap};
+}
