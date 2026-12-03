@@ -5,7 +5,7 @@ import ErrorPage from '~/error.vue'
 mockNuxtImport('usePrismicFetchDocument', () => async () => ({ data: ref(null) }))
 
 function mountError(statusCode: number) {
-    return mountSuspended(ErrorPage, { props: { error: { statusCode, message: 'x' } } })
+    return mountSuspended(ErrorPage, { props: { error: createError({ statusCode, message: 'x' }) } })
 }
 
 describe('error page', () => {
