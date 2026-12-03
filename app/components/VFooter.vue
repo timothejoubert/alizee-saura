@@ -2,13 +2,14 @@
 import { SKIP_LINKS } from '~/constants/skip-links'
 
 const { availability, email, instagram } = await useSettings()
+const isDimmed = useChromeDimmed()
 </script>
 
 <template>
     <footer
         :id="SKIP_LINKS.footer.elementId"
         role="contentinfo"
-        :class="$style.root"
+        :class="[$style.root, isDimmed && $style['root--dimmed']]"
     >
         <p
             v-if="availability"
@@ -34,12 +35,24 @@ const { availability, email, instagram } = await useSettings()
 </template>
 
 <style lang="scss" module>
+// Dimmed while a project card is hovered or focused: 30% less, like the card overlay token
+$dim-opacity: 0.7;
+
 .root {
     display: flex;
     min-height: var(--v-footer-height, 65px);
     align-items: center;
     justify-content: space-between;
     padding-inline: 24px;
+    transition: opacity 0.3s;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.root--dimmed {
+    opacity: $dim-opacity;
 }
 
 .item {
