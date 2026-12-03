@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { parsePrismicMedia } from '~/utils/prismic/media'
 import type { ProjectPageDocumentData } from '~~/prismicio-types'
 import type { ProjectView } from '~~/shared/project'
 
@@ -6,10 +7,16 @@ import type { ProjectView } from '~~/shared/project'
  * The media column of a project page: the cover, then the gallery, stacked at the column width and
  * scrolling with the page.
  */
-defineProps<{
+const props = defineProps<{
     cover?: ProjectView['cover']
     items: ProjectPageDocumentData['gallery']
 }>()
+
+// One media per item, its video when it has one, else its image. An item with neither renders no row:
+// an empty row would still take its gap.
+const medias = computed(() => props.items
+    .map(item => item.video?.embed_url ? item.video : item.image)
+    .filter(field => parsePrismicMedia(field)))
 
 // The column is 40.9vw from 768px (see --v-project-column-width) and the viewport minus margins below
 const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
@@ -27,13 +34,15 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
             />
         </li>
         <li
-            v-for="(item, index) in items"
+            v-for="(field, index) in medias"
             :key="index"
         >
+            <!-- Space is reserved from the field's ratio (the image dimensions, the video box), never from its load -->
             <VPrismicMedia
-                :field="item.video?.html ? item.video : item.image"
+                :field="field"
                 :class="$style.media"
                 :sizes="IMAGE_SIZES"
+                loading="lazy"
             />
         </li>
     </ul>
