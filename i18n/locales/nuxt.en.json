@@ -33,5 +33,9 @@
   "home.empty": "Projects coming soon.",
   "loop_carousel.pause": "Pause the scrolling",
   "loop_carousel.play": "Resume the scrolling",
+  "legal.trigger": "All rights reserved.",
+  "legal.trigger_hint": "Open the legal notice",
+  "legal.title": "Legal notice",
+  "legal.close": "Close",
   "preview.loading": "Loading the preview…"
 }
