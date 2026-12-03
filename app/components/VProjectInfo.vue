@@ -1,12 +1,20 @@
 <script lang="ts" setup>
+import { isFilled, type LinkField } from '@prismicio/client'
+
 /**
- * What a project says about itself, next to its media: the page title (the only `h1`) and its tags.
+ * What a project says about itself, next to its media: the page title (the only `h1`), its tags and its
+ * external link. VPrismicLink opens it in a new tab and announces it to assistive technologies.
  * Desktop: a fixed left column, the title at mid-height, the tags lower. Mobile: a row above the media.
  */
-defineProps<{
+const props = defineProps<{
     title: string
     tags: string[]
+    /** The optional external link of the project: the live work or a collaboration, with a free label. */
+    link?: LinkField
 }>()
+
+// Nothing to show for an empty link, or one that isn't a web link (the model only allows those)
+const externalLink = computed(() => props.link && isFilled.link(props.link) ? props.link : undefined)
 </script>
 
 <template>
@@ -25,6 +33,13 @@ defineProps<{
                 {{ tag }}
             </li>
         </ul>
+        <VPrismicLink
+            v-if="externalLink"
+            :to="externalLink"
+            :class="$style.link"
+        >
+            {{ externalLink.text || $t('project.link') }}
+        </VPrismicLink>
     </div>
 </template>
 
@@ -58,9 +73,32 @@ $gap: 8px;
 .title {
     margin: 0;
     font: inherit;
+    grid-row: 1 / span 2;
 
     @include media('>=md') {
         grid-row: 2;
+    }
+}
+
+.link {
+    grid-column: 2;
+
+    // Underlined with the line token, so the link doesn't rely on color alone
+    justify-self: start;
+    text-decoration: underline;
+    text-decoration-color: var(--theme-color-line);
+    text-underline-offset: 0.25em;
+
+    @include media('>=md') {
+        align-self: end;
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            text-decoration-color: currentcolor;
+        }
     }
 }
 

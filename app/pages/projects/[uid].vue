@@ -24,6 +24,7 @@ const project = computed(() => page.document?.data)
             <VProjectInfo
                 :title="view.title"
                 :tags="view.tags"
+                :link="project.link"
             />
             <VProjectGallery
                 :cover="view.cover"
