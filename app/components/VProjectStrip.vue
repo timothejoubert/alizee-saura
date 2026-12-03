@@ -3,11 +3,33 @@ import type { SequenceProject } from '~/utils/project-sequence'
 
 /**
  * Strip of project covers: a `VLoopCarousel` of `VProjectCard`. The loop, drag, momentum, pause button
- * and mobile carousel come from the carousel; this only plugs the cards into it.
+ * and mobile carousel come from the carousel; this only plugs the cards into it, and tells the layout
+ * (`useChromeDimmed`) when a card is hovered or keyboard focused so the header and footer dim too.
  */
 defineProps<{
     projects: SequenceProject[]
 }>()
+
+const isChromeDimmed = useChromeDimmed()
+const isCardHovered = ref(false)
+const isCardFocused = ref(false)
+
+watchEffect(() => {
+    isChromeDimmed.value = isCardHovered.value || isCardFocused.value
+})
+
+onBeforeUnmount(() => {
+    isChromeDimmed.value = false
+})
+
+// A touch or pen tap isn't a hover: same rule as the card CSS, which dims on `(hover: hover)` only
+function onPointerEnter(event: PointerEvent) {
+    isCardHovered.value = event.pointerType === 'mouse'
+}
+
+function onFocusIn(event: FocusEvent) {
+    isCardFocused.value = event.target instanceof Element && event.target.matches(':focus-visible')
+}
 </script>
 
 <template>
@@ -23,6 +45,10 @@ defineProps<{
                 :class="$style.card"
                 :project="item"
                 :active="active"
+                @pointerenter="onPointerEnter"
+                @pointerleave="isCardHovered = false"
+                @focusin="onFocusIn"
+                @focusout="isCardFocused = false"
             />
         </template>
     </VLoopCarousel>
