@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+useRouteTitleFocus()
 </script>
 
 <template>
