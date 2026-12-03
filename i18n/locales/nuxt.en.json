@@ -1,6 +1,7 @@
 {
   "skip_link.aria_label": "Skip links",
   "skip_to_content": "Skip to content",
+  "skip_to_footer": "Skip to footer",
   "main_nav": "Main menu",
   "link.new_window": "new window",
   "error_page.status": "Error {code}",
@@ -27,6 +28,8 @@
   "project_strip.label": "Projects",
   "project_strip.pause": "Pause the projects scrolling",
   "project_strip.play": "Resume the projects scrolling",
+  "about.title": "About",
+  "about.meta_title": "About Alizée Saura, Digital Art Director",
   "home.title": "Alizée Saura, Digital Art Director",
   "loop_carousel.pause": "Pause the scrolling",
   "loop_carousel.play": "Resume the scrolling",

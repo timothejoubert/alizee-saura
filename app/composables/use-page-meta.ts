@@ -2,6 +2,7 @@ import type { ReactiveHead } from '@unhead/vue'
 import type { MaybeRefOrGetter } from 'vue'
 import { truncate } from '~/utils/string/truncate'
 import { ensureProtocol } from '~/utils/url'
+import { getOgLocale } from '~/utils/i18n/og-locale'
 import { joinURL } from 'ufo'
 
 export interface PageMetaAlternateLink {
@@ -38,11 +39,7 @@ export function usePageMeta(options: PageMetaOptions = {}) {
     const noindex = computed(() => !!toValue(options.noindex))
     const canonicalUrl = computed(() => toValue(options.canonicalUrl) || undefined)
     const ogType = computed(() => toValue(options.ogType) || 'website')
-    // Open Graph expects a `language_TERRITORY` locale (`fr_FR`), not a bare language code.
-    const ogLocale = computed(() => {
-        const locale = $i18n.locale.value
-        return locale.includes('-') ? locale.replace('-', '_') : `${locale}_${locale.toUpperCase()}`
-    })
+    const ogLocale = computed(() => getOgLocale($i18n.locale.value))
 
     const link = computed<ReactiveHead['link']>(() => {
         const links: NonNullable<ReactiveHead['link']> = []

@@ -9,7 +9,7 @@ const sequence = useProjectSequence()
     <VPageWrapper
         :class="$style.root"
         :page="page"
-        :meta="{ schemaOrgType: 'CollectionPage' }"
+        :meta="{ schemaOrgType: 'CollectionPage', fallbackTitle: $t('home.title') }"
     >
         <h1 class="visually-hidden">
             {{ page.document?.data.meta_title || $t('home.title') }}
