@@ -11,3 +11,10 @@ overrides:
   # stylelint-config-idiomatic-order@10 still depends on stylelint-order ^6, whose peer range stops at stylelint 16.
   # stylelint-order 8 keeps the same `order/*` rules and supports stylelint 18. Drop once the config bumps it.
   stylelint-order: ^8.1.3
+  # Build-time only (nitropack -> @vercel/nft -> @mapbox/node-pre-gyp): `tar` 7.x has high advisories fixed in 8.0.x.
+  # Drop once node-pre-gyp / @vercel/nft depend on tar >=8.0.2.
+  tar: ^8.0.2
+  # Build-time only (nitropack, archiver, glob): minimatch 10.x and glob 13.x have advisories fixed in 11.0.8+ / 14.0.6+.
+  # Drop once the dependents bump them.
+  minimatch@<11.0.8: ^11.0.10
+  glob@<14.0.6: ^14.0.7
