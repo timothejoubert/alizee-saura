@@ -1,21 +1,23 @@
 <script lang="ts" setup>
-import { prismicRouteByName } from '~~/shared/prismic-schema'
+import { getRoutePath, prismicRouteByName, prismicDocumentType } from '~~/shared/prismic-schema'
 
-const { label } = await useSettings()
+const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SETTINGS)
+
+// Set explicitly so the state does not depend on how NuxtLink resolves the localized route
+const route = useRoute()
+const isAboutCurrent = computed(() => route.path.replace(/\/$/, '') === getRoutePath('about'))
+
+const label = computed(() => settings.value?.data?.label || '')
 </script>
 
 <template>
     <nav
         :aria-label="$t('main_nav')"
-        role="navigation"
         :class="$style.root"
     >
-        <VPrismicLink
-            :class="$style.role"
-            :to="prismicRouteByName.index"
-        >
+        <p :class="$style.role">
             {{ label || $t('nav.role') }}
-        </VPrismicLink>
+        </p>
         <!-- Placeholder text until the `a~` SVG source is provided (open question in docs/spec.md) -->
         <VPrismicLink
             :class="$style.logo"
@@ -27,6 +29,7 @@ const { label } = await useSettings()
         <VPrismicLink
             :to="prismicRouteByName.about"
             :class="$style.link"
+            :aria-current="isAboutCurrent ? 'page' : undefined"
         >
             {{ $t('nav.about') }}
         </VPrismicLink>
@@ -38,14 +41,16 @@ $touch-target: 44px;
 
 // Mobile: logo top center, About fixed at the bottom center
 .root {
-    display: flex;
+    display: grid;
     min-height: var(--v-header-height, 65px);
     align-items: center;
     justify-content: center;
     padding-inline: 24px;
 
+    // Desktop: equal side columns keep the logo centered whatever the side widths
     @include media('>=md') {
-        justify-content: space-between;
+        justify-content: normal;
+        grid-template-columns: 1fr auto 1fr;
     }
 }
 
@@ -65,9 +70,8 @@ $touch-target: 44px;
     align-items: center;
     justify-content: center;
 
-    // Desktop centering of the logo is tracked in its own ticket
     @include media('>=md') {
-        display: none;
+        padding-block: 16px;
     }
 }
 
@@ -85,11 +89,18 @@ $touch-target: 44px;
     line-height: 1.2;
     transform: translateX(-50%);
 
+    // The current page is marked by an underline, not by color alone
+    &[aria-current='page'] {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+    }
+
     @include media('>=md') {
         position: static;
         display: block;
         min-width: initial;
         min-height: initial;
+        justify-self: end;
         padding-block: 16px;
         transform: none;
     }
