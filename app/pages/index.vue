@@ -11,7 +11,7 @@ const isEmpty = computed(() => !sequence.value.projects.length)
     <VPageWrapper
         :class="isEmpty && $style['root--empty']"
         :page="page"
-        :meta="{ schemaOrgType: 'CollectionPage' }"
+        :meta="{ schemaOrgType: 'CollectionPage', fallbackTitle: $t('home.title') }"
     >
         <h1 class="visually-hidden">
             {{ page.document?.data.meta_title || $t('home.title') }}

@@ -16,6 +16,13 @@ describe('getPrismicMetaSource', () => {
             expect(source.image).toMatchObject({ url: 'seo.jpg' })
         })
 
+        it('falls back to the bio text for the description', () => {
+            const bio = [{ type: 'paragraph', text: 'Art director based in Lyon.', spans: [] }]
+
+            expect(getPrismicMetaSource({ type: 'about_page', data: { bio } }).description).toBe('Art director based in Lyon.')
+            expect(getPrismicMetaSource({ type: 'about_page', data: { meta_description: 'SEO', bio } }).description).toBe('SEO')
+        })
+
         it('has no title, description or image when nothing is set', () => {
             expect(getPrismicMetaSource({ type: 'home_page', data: {} })).toEqual({
                 title: undefined,

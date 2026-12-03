@@ -13,6 +13,8 @@ export interface PrismicMetaOptions {
     schemaOrgType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ItemPage'
     /** `@id` of the node this page is about (e.g. a `Person` or a `CreativeWork`). */
     mainEntityId?: string
+    /** Full title (site name included) for a document without a meta title or a title of its own. */
+    fallbackTitle?: string
 }
 
 export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocument | null | undefined>, options: PrismicMetaOptions = {}) {
@@ -24,7 +26,7 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
 
     const source = computed(() => doc.value ? getPrismicMetaSource(doc.value) : undefined)
 
-    const title = computed(() => source.value?.title ? `${source.value.title} | ${site.name}` : site.name)
+    const title = computed(() => source.value?.title ? `${source.value.title} | ${site.name}` : options.fallbackTitle || site.name)
 
     const description = computed(() => source.value?.description)
 

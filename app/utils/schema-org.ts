@@ -2,3 +2,8 @@
 export function getSchemaOrgPrimaryImageId(canonicalUrl: string) {
     return `${canonicalUrl}#primaryimage`
 }
+
+/** `@id` of the site owner's `Person` node, shared by every page's graph so that pages can point to it. */
+export function getSchemaOrgPersonId(siteUrl: string) {
+    return `${siteUrl.replace(/\/+$/, '')}/#person`
+}

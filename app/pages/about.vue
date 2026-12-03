@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import { isFilled } from '@prismicio/client'
+import { getSchemaOrgPersonId } from '~/utils/schema-org'
+import { ensureProtocol } from '~/utils/url'
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
 // The strip is mounted by the layout: it sits right below this text block (muted, one link to the home)
@@ -11,13 +13,14 @@ const legalNotice = computed(() => {
     const notice = content.value?.legal_notice
     return isFilled.richText(notice) ? notice : undefined
 })
+const personId = getSchemaOrgPersonId(ensureProtocol(useRuntimeConfig().public.site.url))
 </script>
 
 <template>
     <VPageWrapper
         :class="['grid', $style.root]"
         :page="page"
-        :meta="{ schemaOrgType: 'AboutPage' }"
+        :meta="{ schemaOrgType: 'AboutPage', mainEntityId: personId, fallbackTitle: $t('about.meta_title') }"
     >
         <h1 class="visually-hidden">
             {{ content?.meta_title || $t('about.title') }}
