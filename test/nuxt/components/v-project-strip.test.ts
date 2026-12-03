@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import VProjectStrip from '~/components/VProjectStrip.vue'
 import type { SequenceProject } from '~/utils/project-sequence'
+import type { StripMode } from '~/utils/strip-mode'
 
 const projects = ['alpha', 'beta'].map(uid => ({
     link_type: 'Document',
@@ -15,8 +16,8 @@ const projects = ['alpha', 'beta'].map(uid => ({
     data: { title: uid },
 })) as unknown as SequenceProject[]
 
-async function mountStrip() {
-    const wrapper = await mountSuspended(VProjectStrip, { props: { projects }, attachTo: document.body })
+async function mountStrip(mode: StripMode = 'home') {
+    const wrapper = await mountSuspended(VProjectStrip, { props: { projects, mode }, attachTo: document.body })
     return { wrapper, card: wrapper.find('li:not([aria-hidden]) a').element as HTMLElement }
 }
 

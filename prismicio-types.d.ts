@@ -116,14 +116,14 @@ interface AboutPageDocumentData {
 export type AboutPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<AboutPageDocumentData>, "about_page", Lang>;
 
 /**
- * Item in *Home page → Projects (strip order)*
+ * Item in *Home page → Projects (display order)*
  */
 export interface HomePageDocumentDataProjectsItem {
 	/**
-	 * Project field in *Home page → Projects (strip order)*
+	 * Project field in *Home page → Projects (display order)*
 	 *
 	 * - **Field Type**: Content Relationship
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Only projects in this list are shown on the site
 	 * - **API ID Path**: home_page.projects[].project
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
@@ -135,7 +135,7 @@ export interface HomePageDocumentDataProjectsItem {
  */
 interface HomePageDocumentData {
 	/**
-	 * Projects (strip order) field in *Home page*
+	 * Projects (display order) field in *Home page*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*

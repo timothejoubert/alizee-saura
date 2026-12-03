@@ -6,6 +6,10 @@ export interface InfiniteLoopOptions {
     speed?: number
     /** The loop only runs while `true` (e.g. from a breakpoint); below, the track is left to native scrolling. */
     enabled?: MaybeRefOrGetter<boolean>
+    /** While `true` the auto-scroll stops (e.g. the carousel is not displayed). */
+    paused?: MaybeRefOrGetter<boolean>
+    /** Wheel, drag and the recentering of a focused item. Off, the page owns the wheel (default: on). */
+    interactive?: MaybeRefOrGetter<boolean>
 }
 
 /** CSS custom property carrying the offset (px) of the track, read by its `transform`. */
@@ -26,6 +30,7 @@ export function useInfiniteLoop(
 ) {
     const { speed = 30 } = options
     const isEnabled = () => toValue(options.enabled ?? true)
+    const isInteractive = () => isEnabled() && toValue(options.interactive ?? true)
 
     const copyCount = ref(copiesNeeded(0, 0))
     const userPaused = ref(false)
@@ -65,13 +70,14 @@ export function useInfiniteLoop(
 
     const { isDragging, stop: stopGlide } = useDragMomentum(track, {
         onMove: move,
-        enabled: isEnabled,
+        enabled: isInteractive,
         momentum: () => prefersReducedMotion.value !== 'reduce',
     })
 
     const isAutoScrolling = computed(() => isEnabled()
       && prefersReducedMotion.value !== 'reduce'
       && !userPaused.value
+      && !toValue(options.paused ?? false)
       && !isHovered.value
       && !hasFocus.value
       && !isDragging.value)
@@ -81,7 +87,7 @@ export function useInfiniteLoop(
     })
 
     useEventListener(root, 'wheel', (event: WheelEvent) => {
-        if (!isEnabled()) return
+        if (!isInteractive()) return
         event.preventDefault()
         stopGlide()
         move(-(Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY))
@@ -89,12 +95,44 @@ export function useInfiniteLoop(
 
     useEventListener(track, 'focusin', (event: FocusEvent) => {
         const rootElement = toValue(root)
-        if (!isEnabled() || !rootElement || !(event.target instanceof HTMLElement)) return
+        if (!isInteractive() || !rootElement || !(event.target instanceof HTMLElement)) return
         const item = event.target.getBoundingClientRect()
         const view = rootElement.getBoundingClientRect()
         if (item.left >= view.left && item.right <= view.right) return
         move(view.left + view.width / 2 - (item.left + item.width / 2))
     })
 
-    return { copyCount, userPaused, isAutoScrolling, isDragging, measure }
+    /** Brings the strip back to its start (first item at the left edge). */
+    function reset() {
+        const trackElement = toValue(track)
+        stopGlide()
+        if (isEnabled()) {
+            offset = 0
+            render()
+        }
+        else {
+            trackElement?.scrollTo({ left: 0, behavior: 'instant' })
+        }
+    }
+
+    /** Centers an item of the first copy in the carousel, without animation. */
+    function centerOn(item: HTMLElement | null | undefined) {
+        const trackElement = toValue(track)
+        const rootElement = toValue(root)
+        if (!item || !trackElement || !rootElement) return
+        stopGlide()
+        // Measures need the track displayed: a hidden track has no width yet
+        measure()
+        const itemRect = item.getBoundingClientRect()
+        const view = rootElement.getBoundingClientRect()
+        const delta = view.left + view.width / 2 - (itemRect.left + itemRect.width / 2)
+        if (isEnabled()) {
+            move(delta)
+        }
+        else {
+            trackElement.scrollBy({ left: -delta, behavior: 'instant' })
+        }
+    }
+
+    return { copyCount, userPaused, isAutoScrolling, isDragging, measure, reset, centerOn }
 }
