@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from 'nuxt/app'
+import { getRoutePath } from '~~/shared/prismic-schema'
 
 const { error } = defineProps<{
     error: NuxtError
@@ -36,8 +37,11 @@ useHead({
     title: title.value,
 })
 
+const homePath = getRoutePath('index')
+
+// The link keeps its href (new tab, copy); a plain click leaves the error page by clearing the error
 function goToHome() {
-    clearError({ redirect: '/' })
+    clearError({ redirect: homePath })
 }
 
 function reload() {
@@ -63,29 +67,29 @@ function reload() {
             >
                 {{ $t('error_page.refresh') }}
             </button>
-            <button
+            <NuxtLink
                 v-else
-                :class="$style.button"
-                @click="goToHome"
+                :to="homePath"
+                :class="$style.link"
+                @click.prevent="goToHome"
             >
                 {{ $t('error_page.back_home') }}
-            </button>
+            </NuxtLink>
         </VErrorContent>
     </VPageWrapper>
 </template>
 
 <style lang="scss" module>
+.link,
 .button {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 9px;
-    background-color: var(--color-surface);
-    color: var(--color-content);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
     cursor: pointer;
-
-    @supports (corner-shape: squircle) {
-        border-radius: 24px;
-        corner-shape: squircle;
-    }
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 0.5px;
+    text-underline-offset: 2px;
 }
 </style>
