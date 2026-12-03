@@ -1,14 +1,25 @@
 <script lang="ts" setup>
+import { prismicRouteByName } from '~~/shared/prismic-schema'
 import type { SequenceProject } from '~/utils/project-sequence'
+import type { StripMode } from '~/utils/strip-mode'
 
 /**
- * Strip of project covers: a `VLoopCarousel` of `VProjectCard`. The loop, drag, momentum, pause button
- * and mobile carousel come from the carousel; this only plugs the cards into it, and tells the layout
- * (`useChromeDimmed`) when a card is hovered or keyboard focused so the header and footer dim too.
+ * Strip of project covers: a `VLoopCarousel` of `VProjectCard`, mounted once in the default layout and
+ * moved by route (`mode`, see `getStripMode`). The loop, drag, momentum, pause button and mobile carousel
+ * come from the carousel; this plugs the cards into it and owns what depends on the route:
+ * - home: centered, free to drive; tells the layout (`useChromeDimmed`) when a card is hovered or focused.
+ * - about: bigger and muted, the whole strip is one link back to the home (the cards are inert, so
+ *   one tab stop), and the wheel is left to the page.
+ * - project / hidden: not displayed, and not scrolling.
+ * Back on the home it centers on the project just left (`useLastProject`), or goes to its start.
  */
-defineProps<{
+const props = defineProps<{
     projects: SequenceProject[]
+    mode: StripMode
 }>()
+
+const carousel = useTemplateRef('carousel')
+const lastProject = useLastProject()
 
 const isChromeDimmed = useChromeDimmed()
 const isCardHovered = ref(false)
@@ -22,6 +33,24 @@ onBeforeUnmount(() => {
     isChromeDimmed.value = false
 })
 
+watch(() => props.mode, async (mode) => {
+    if (mode !== 'home') {
+        isCardHovered.value = false
+        isCardFocused.value = false
+        // A project left for the About page or elsewhere is no longer the one to come back to
+        if (mode !== 'project') lastProject.value = null
+        return
+    }
+
+    // Wait for the strip to be displayed: a hidden carousel has no size to center on
+    await nextTick()
+    const index = props.projects.findIndex(project => project.uid === lastProject.value)
+    lastProject.value = null
+
+    if (index === -1) carousel.value?.reset()
+    else carousel.value?.centerOnIndex(index)
+})
+
 // A touch or pen tap isn't a hover: same rule as the card CSS, which dims on `(hover: hover)` only
 function onPointerEnter(event: PointerEvent) {
     isCardHovered.value = event.pointerType === 'mouse'
@@ -33,31 +62,72 @@ function onFocusIn(event: FocusEvent) {
 </script>
 
 <template>
-    <VLoopCarousel
-        :items="projects"
-        :item-key="project => project.id"
-        :label="$t('project_strip.label')"
-        :pause-label="$t('project_strip.pause')"
-        :play-label="$t('project_strip.play')"
-    >
-        <template #item="{ item, active }">
-            <VProjectCard
-                :class="$style.card"
-                :project="item"
-                :active="active"
-                @pointerenter="onPointerEnter"
-                @pointerleave="isCardHovered = false"
-                @focusin="onFocusIn"
-                @focusout="isCardFocused = false"
-            />
-        </template>
-    </VLoopCarousel>
+    <div :class="[$style.root, $style[`root--${mode}`]]">
+        <VLoopCarousel
+            ref="carousel"
+            :items="projects"
+            :item-key="project => project.id"
+            :label="$t('project_strip.label')"
+            :pause-label="$t('project_strip.pause')"
+            :play-label="$t('project_strip.play')"
+            :paused="mode !== 'home' && mode !== 'about'"
+            :interactive="mode === 'home'"
+            :inert-items="mode === 'about'"
+        >
+            <template #item="{ item, active }">
+                <VProjectCard
+                    :class="$style.card"
+                    :project="item"
+                    :active="active"
+                    @pointerenter="onPointerEnter"
+                    @pointerleave="isCardHovered = false"
+                    @focusin="onFocusIn"
+                    @focusout="isCardFocused = false"
+                />
+            </template>
+        </VLoopCarousel>
+        <!-- Above the muted cards, below the pause button: one tab stop instead of one per card -->
+        <VPrismicLink
+            v-if="mode === 'about'"
+            :to="prismicRouteByName.index"
+            :class="$style.link"
+            :aria-label="$t('project_strip.back')"
+        />
+    </div>
 </template>
 
 <style lang="scss" module>
+// Muted: same 30% reduction as the dimming of the header and footer, until the Figma value is read
+$muted-opacity: 0.7;
+
+.root {
+    position: relative;
+    min-width: 0;
+}
+
+.root--about {
+    --v-loop-carousel-item-width-md: 283px;
+    --v-loop-carousel-gap: 24px;
+    --v-loop-carousel-track-opacity: #{$muted-opacity};
+}
+
+.root--project,
+.root--hidden {
+    display: none;
+}
+
 // The card reads its own variables: map them to the ones the carousel gives its items
 .card {
     --v-project-card-width: var(--v-loop-carousel-item-width);
     --v-project-card-dim: var(--v-loop-carousel-item-dim, 0);
+}
+
+.link {
+    position: absolute;
+    inset: 0;
+
+    &:focus-visible {
+        outline-offset: -4px;
+    }
 }
 </style>

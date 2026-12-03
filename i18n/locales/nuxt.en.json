@@ -25,10 +25,10 @@
   "footer.contact": "Contact",
   "footer.instagram": "Instagram",
   "project_strip.label": "Projects",
+  "project_strip.back": "Back to the projects",
   "project_strip.pause": "Pause the projects scrolling",
   "project_strip.play": "Resume the projects scrolling",
-  "home.title": "Alizée Saura, Digital Art Director",
-  "loop_carousel.pause": "Pause the scrolling",
+  "home.title": "Alizée Saura, Digital Art Director",  "loop_carousel.pause": "Pause the scrolling",
   "loop_carousel.play": "Resume the scrolling",
   "preview.loading": "Loading the preview…"
 }
