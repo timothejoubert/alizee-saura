@@ -1,0 +1,52 @@
+@use 'text' as *;
+
+// Hover, active and current states of the Figma MenuItems and Button components:
+// white at rest and for the current page, gray while hovered, focused or pressed.
+@mixin menu-item {
+    @include text-menu;
+
+    transition: color 0.3s;
+
+    &:focus-visible,
+    &:active {
+        color: var(--theme-color-muted);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--theme-color-muted);
+        }
+    }
+
+    // After the hover rules: the current page stays white
+    &[aria-current='page'] {
+        color: var(--theme-color-on-background);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// Figma Links component: a quiet underline that brightens on hover and focus.
+@mixin text-link {
+    text-decoration: underline;
+    text-decoration-color: var(--theme-color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.3s;
+
+    &:focus-visible {
+        text-decoration-color: var(--theme-color-line-hover);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            text-decoration-color: var(--theme-color-line-hover);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

@@ -6,6 +6,8 @@ $themes: (
         color-background: #2c2627, // brand/primary-grey
         color-on-background: #fff, // content/primary-inverted
         color-line: #ffffff26, // line/secondary-inverted
+        color-line-hover: #ffffff80, // underline of a hovered link (read from the Links component, value to confirm in Figma)
+        color-muted: #ffffff80, // gray label of the MenuItems and Button components (value to confirm in Figma)
         color-overlay: #0101014d, // Colors/Surfaces/surface-overlay
     ),
 );

@@ -10,5 +10,6 @@
 // mixins
 @forward './mixins/include-media' show media;
 @forward './mixins/text';
+@forward './mixins/interaction';
 @forward './mixins/grid';
 @forward './mixins/visually-hidden';

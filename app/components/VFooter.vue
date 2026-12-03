@@ -64,4 +64,9 @@ $dim-opacity: 0.7;
 .item {
     margin: 0;
 }
+
+// Contact and Instagram are menu labels; availability is plain text
+a.item {
+    @include menu-item;
+}
 </style>

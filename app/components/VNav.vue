@@ -99,9 +99,9 @@ $dim-opacity: 0.7;
     min-height: $touch-target;
     align-items: center;
     justify-content: center;
-    font-weight: 530;
-    line-height: 1.2;
     transform: translateX(-50%);
+
+    @include menu-item;
 
     // The current page is marked by an underline, not by color alone
     &[aria-current='page'] {
