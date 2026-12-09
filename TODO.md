@@ -19,3 +19,4 @@ doesn't belong in a public tracker.
 - [ ] Legal notice text (publisher, SIRET).
 - [ ] Logo `a~` source file.
 - [ ] What "Available" becomes when she isn't (free text, or hidden).
+- [ ] Default meta description of the site (search results and link previews when a page's SEO field is empty, max 160 characters, see #53). Proposal, from the bio in Figma: « Alizée Saura is a freelance digital art director based in Lyon, France, crafting UX/UI design for the cultural and luxury sectors. »
