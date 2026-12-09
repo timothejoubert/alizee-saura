@@ -29,6 +29,7 @@ const project = computed(() => page.document?.data)
             <VProjectGallery
                 :cover="view.cover"
                 :items="project.gallery"
+                :uid="String(route.params.uid)"
             />
             <VProjectNav :uid="String(route.params.uid)" />
         </template>

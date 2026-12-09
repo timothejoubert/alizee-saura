@@ -14,6 +14,15 @@ const props = defineProps<{
 const view = computed(() => getProjectView(props.project))
 
 const IMAGE_SIZES = { xs: '90vw', md: '265px' }
+
+// A plain click opens the project: the project page grows its cover from this image (see VProjectGallery)
+const { capture } = useProjectTransition()
+
+// No `defaultPrevented` check: NuxtLink prevents the default before this runs. A drag never gets here (the strip cancels its click).
+function onClick(event: MouseEvent) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    capture(props.project.uid, (event.currentTarget as HTMLElement).querySelector('img'))
+}
 </script>
 
 <template>
@@ -22,6 +31,7 @@ const IMAGE_SIZES = { xs: '90vw', md: '265px' }
         :class="[$style.root, active && $style['root--active']]"
         :tabindex="clone ? -1 : undefined"
         draggable="false"
+        @click="onClick"
     >
         <span :class="$style.title">{{ view.title }}</span>
         <VPrismicImage
