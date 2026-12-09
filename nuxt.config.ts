@@ -26,6 +26,8 @@ export default defineNuxtConfig({
     ],
     devtools: { enabled: true },
     app: {
+        // Fade between pages; the card to cover transition replaces it (middleware/page-transition.global.ts)
+        pageTransition: { name: 'page', mode: 'out-in' },
         head: {
             link: [
                 { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },

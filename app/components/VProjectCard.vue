@@ -8,12 +8,23 @@ const props = defineProps<{
     active?: boolean
     /** Duplicate of the loop: hidden from assistive technologies, so not a tab stop. */
     clone?: boolean
+    /** Likeliest LCP (first card of the strip, home and About): the image is fetched at once, at high priority. */
+    priority?: boolean
 }>()
 
 // The thumbnail is the 3:2 crop set by Alizée in Prismic: its size comes from the field
 const view = computed(() => getProjectView(props.project))
 
 const IMAGE_SIZES = { xs: '90vw', md: '265px' }
+
+// A plain click opens the project: the project page grows its cover from this image (see VProjectGallery)
+const { capture } = useProjectTransition()
+
+// No `defaultPrevented` check: NuxtLink prevents the default before this runs. A drag never gets here (the strip cancels its click).
+function onClick(event: MouseEvent) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    capture(props.project.uid, (event.currentTarget as HTMLElement).querySelector('img'))
+}
 </script>
 
 <template>
@@ -22,6 +33,7 @@ const IMAGE_SIZES = { xs: '90vw', md: '265px' }
         :class="[$style.root, active && $style['root--active']]"
         :tabindex="clone ? -1 : undefined"
         draggable="false"
+        @click="onClick"
     >
         <span :class="$style.title">{{ view.title }}</span>
         <VPrismicImage
@@ -29,6 +41,8 @@ const IMAGE_SIZES = { xs: '90vw', md: '265px' }
             :field="view.thumbnail"
             :class="$style.image"
             :sizes="IMAGE_SIZES"
+            :loading="priority ? 'eager' : 'lazy'"
+            :fetchpriority="priority ? 'high' : undefined"
             alt=""
             draggable="false"
         />

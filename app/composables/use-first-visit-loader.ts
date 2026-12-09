@@ -1,0 +1,60 @@
+import { LOADER_ATTRIBUTE, LOADER_STORAGE_KEY } from '~/constants/loader'
+import { getRoutePath } from '#shared/prismic-schema'
+
+/**
+ * The first-visit loader of the session (thumbnails in a row at the center, growing onto the strip cards).
+ * Called once from the layout. It runs when the visitor lands on the home, once per session
+ * (sessionStorage), and never with `prefers-reduced-motion`.
+ *
+ * Static site: the server cannot know any of this, so the markup never contains the loader. A tiny inline
+ * script in the head sets `data-loader` on `<html>` before the first paint (the CSS keeps the strip
+ * transparent, not hidden: assistive technologies still read it), then the loader mounts after hydration
+ * and calls `reveal` (strip fades in) and `end` (loader unmounts). The strip's own CSS reveals it after a
+ * few seconds anyway if the JavaScript never gets there.
+ */
+export function useFirstVisitLoader(hasProjects: () => boolean) {
+    const isRunning = ref(false)
+    /** The strip stands still from the start of the loader to its reveal: the thumbnails land on its cards. */
+    const isHolding = ref(false)
+
+    if (import.meta.server) {
+        const script = `try{if(location.pathname===${JSON.stringify(getRoutePath('index'))}&&!sessionStorage.getItem(${JSON.stringify(LOADER_STORAGE_KEY)})&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute(${JSON.stringify(LOADER_ATTRIBUTE)},'')}catch(e){}`
+        useHead({ script: [{ key: 'first-visit-loader', innerHTML: script, tagPosition: 'head', tagPriority: 'critical' }] })
+    }
+
+    function markSeen() {
+        try {
+            sessionStorage.setItem(LOADER_STORAGE_KEY, '1')
+        }
+        catch {
+            // Storage blocked: the loader may play again on the next visit of the home, nothing worse
+        }
+    }
+
+    /** The strip may show: the loader is going out. */
+    function reveal() {
+        document.documentElement.removeAttribute(LOADER_ATTRIBUTE)
+        isHolding.value = false
+    }
+
+    function end() {
+        reveal()
+        isRunning.value = false
+    }
+
+    onMounted(() => {
+        const wanted = document.documentElement.hasAttribute(LOADER_ATTRIBUTE)
+        markSeen()
+
+        if (!wanted) return
+        if (!hasProjects() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            reveal()
+            return
+        }
+
+        isHolding.value = true
+        isRunning.value = true
+    })
+
+    return { isRunning, isHolding, reveal, end }
+}
