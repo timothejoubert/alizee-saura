@@ -118,8 +118,7 @@ $text-width: 401px;
 
 .link {
     padding-block: 4px; // 24 px minimum target height (WCAG 2.5.8)
-    text-decoration: underline;
-    text-decoration-thickness: 0.5px;
-    text-underline-offset: 2px;
+
+    @include text-link;
 }
 </style>

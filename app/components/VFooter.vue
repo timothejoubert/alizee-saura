@@ -44,6 +44,9 @@ $dim-opacity: 0.7;
     display: none;
     transition: opacity 0.3s;
 
+    // Figma MenuItems: availability, Contact and Instagram share the Label/Menu/MD style
+    @include text-menu;
+
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }

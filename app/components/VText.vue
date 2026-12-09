@@ -73,9 +73,9 @@ const flatRichTextContent = computed(() => {
 
     a {
         color: var(--theme-color-primary);
-        text-decoration: underline;
-        text-decoration-thickness: 0.5px;
-        text-underline-offset: 2px;
+
+        // Inside a paragraph: the line stays visible, the link must not rely on hover to be found
+        @include text-link($visible-at-rest: true);
     }
 }
 </style>

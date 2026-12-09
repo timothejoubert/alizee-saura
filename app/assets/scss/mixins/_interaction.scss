@@ -1,10 +1,8 @@
 @use 'text' as *;
 
-// Hover, active and current states of the Figma MenuItems and Button components:
-// white at rest and for the current page, gray while hovered, focused or pressed.
-@mixin menu-item {
-    @include text-menu;
-
+// Hover, focus and press states shared by the Figma MenuItems and Button components: the label drops to
+// 40% (the opacity of their Hover variant), as a color so the focus outline keeps its full contrast.
+@mixin hover-muted {
     transition: color 0.3s;
 
     &:focus-visible,
@@ -18,23 +16,71 @@
         }
     }
 
-    // After the hover rules: the current page stays white
-    &[aria-current='page'] {
-        color: var(--theme-color-on-background);
-    }
-
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }
 }
 
-// Figma Links component: a quiet underline that brightens on hover and focus.
-@mixin text-link {
+// Figma MenuItems component (Label/Menu/MD): white at rest and for the current page (Active), 40% while
+// hovered, focused or pressed (Hover) and when disabled (Disable).
+@mixin menu-item {
+    @include text-menu;
+    @include hover-muted;
+
+    color: var(--theme-color-on-background);
+    text-decoration: none;
+
+    // After the hover rules: the current page stays white
+    &[aria-current='page'] {
+        color: var(--theme-color-on-background);
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+        color: var(--theme-color-muted);
+        cursor: default;
+        pointer-events: none;
+    }
+}
+
+// Figma Button component (Text/Body/SM): the project actions (Close, Prev / Next) and the text buttons.
+// Resets the native button, so it applies to a <button> as well as a link.
+@mixin text-button {
+    @include text-body-sm;
+    @include hover-muted;
+
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--theme-color-on-background);
+    cursor: pointer;
+    text-align: inherit;
+    text-decoration: none;
+}
+
+// PP Neue Montreal vertical metrics (OS/2 typo, used by browsers): ascender 0.958em, descender 0.242em
+$text-font-descender: 0.242em;
+$text-font-content-height: 1.2em; // ascender + descender
+
+// Figma Links component (Text/Body/SM, set by the context): a 1px bottom border right under the line box,
+// line/primary-inverted while hovered or focused. Hidden at rest, unlike the Default variant of Figma (design
+// decision); $visible-at-rest keeps the line/secondary-inverted line for links inside a paragraph, which
+// would otherwise only differ from the text around them on hover (RGAA 10.6).
+// Drawn as an underline rather than a border, so it follows the text when a link wraps inside a paragraph.
+// A length offset is measured from the baseline: descender + half-leading puts the line at the bottom of the
+// line box, like the border (4.8px under the baseline in 14px / 1.4), whatever the line height of the context.
+// No skip-ink: the border of the component runs under the descenders.
+@mixin text-link($visible-at-rest: false) {
     text-decoration: underline;
-    text-decoration-color: var(--theme-color-line);
+    text-decoration-color: transparent;
+    text-decoration-skip-ink: none;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
+    text-underline-offset: calc(#{$text-font-descender} + (1lh - #{$text-font-content-height}) / 2);
     transition: text-decoration-color 0.3s;
+
+    @if $visible-at-rest {
+        text-decoration-color: var(--theme-color-line);
+    }
 
     &:focus-visible {
         text-decoration-color: var(--theme-color-line-hover);

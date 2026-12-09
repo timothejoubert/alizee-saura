@@ -89,8 +89,7 @@ function reload() {
     color: inherit;
     cursor: pointer;
     font: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 0.5px;
-    text-underline-offset: 2px;
+
+    @include text-link;
 }
 </style>

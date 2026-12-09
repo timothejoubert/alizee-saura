@@ -92,22 +92,15 @@ $gap: 8px;
 .link {
     grid-column: 2;
 
-    // Underlined with the line token, so the link doesn't rely on color alone
+    // Figma Links component: underlined on hover and focus
     justify-self: start;
-    text-decoration: underline;
-    text-decoration-color: var(--theme-color-line);
-    text-underline-offset: 0.25em;
+
+    @include text-link;
 
     @include media('>=md') {
         align-self: end;
         grid-column: 1;
         grid-row: 3;
-    }
-
-    @media (hover: hover) {
-        &:hover {
-            text-decoration-color: currentcolor;
-        }
     }
 }
 

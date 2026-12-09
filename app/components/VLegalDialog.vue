@@ -65,21 +65,9 @@ function onDialogClick(event: MouseEvent) {
 $panel-width: 560px;
 $backdrop-color: rgb(1 1 1 / 70%); // The overlay token (#0101014d) is too light to isolate a text panel
 
+// Figma Button component
 .trigger {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-    font: inherit;
-    text-align: start;
-
-    @media (hover: hover) {
-        &:hover {
-            text-decoration: underline;
-            text-underline-offset: 0.25em;
-        }
-    }
+    @include text-button;
 }
 
 .root {
@@ -121,13 +109,7 @@ $backdrop-color: rgb(1 1 1 / 70%); // The overlay token (#0101014d) is too light
 }
 
 .close {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-    font: inherit;
-    font-weight: 500;
+    @include text-button;
 }
 
 @keyframes legal-dialog-in {

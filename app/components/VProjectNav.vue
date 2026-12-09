@@ -20,7 +20,7 @@ const links = computed(() => {
 })
 
 /**
- * The project page actions, as menu labels: Close (back to the home, the strip recenters on the project left),
+ * The project page actions, as Figma Button components: Close (back to the home, the strip recenters on the project left),
  * then Prev / Next. Desktop: a fixed right column, Close at the height of the title, Prev / Next at the bottom.
  * Mobile: Close at the top right, in the row of the sticky header, Prev / Next in a bar at the bottom.
  */
@@ -67,8 +67,6 @@ $margin: 24px;
 $touch-target: 44px;
 
 .root {
-    @include text-menu;
-
     @include media('>=md') {
         position: fixed;
         z-index: 1;
@@ -95,14 +93,12 @@ $touch-target: 44px;
     height: var(--v-header-height, 65px);
     align-items: center;
     justify-content: flex-end;
-    text-decoration: none;
 
     @include media('>=md') {
         position: static;
         height: auto;
         grid-row: 2;
     }
-
 }
 
 // Mobile: a bottom bar, Prev on the left and Next on the right
@@ -135,7 +131,6 @@ $touch-target: 44px;
     display: flex;
     min-height: $touch-target;
     align-items: center;
-    text-decoration: none;
 
     @include media('>=md') {
         min-height: initial;
@@ -144,11 +139,6 @@ $touch-target: 44px;
 
 .close,
 .link {
-    @media (hover: hover) {
-        &:hover {
-            text-decoration: underline;
-            text-underline-offset: 0.25em;
-        }
-    }
+    @include text-button;
 }
 </style>

@@ -59,6 +59,9 @@ $dim-opacity: 0.7;
     padding-inline: 24px;
     transition: opacity 0.3s;
 
+    // Figma MenuItems: role, logo and About share the Label/Menu/MD style
+    @include text-menu;
+
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }
@@ -89,6 +92,8 @@ $dim-opacity: 0.7;
     min-height: $touch-target;
     align-items: center;
     justify-content: center;
+
+    @include menu-item;
 
     @include media('>=md') {
         padding-block: 16px;
