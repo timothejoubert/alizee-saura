@@ -76,12 +76,13 @@ function onFocusIn(event: FocusEvent) {
             :interactive="mode === 'home'"
             :inert-items="mode === 'about'"
         >
-            <template #item="{ item, active, clone }">
+            <template #item="{ item, active, clone, index }">
                 <VProjectCard
                     :class="$style.card"
                     :project="item"
                     :active="active"
                     :clone="clone"
+                    :priority="index === 0 && !clone"
                     @pointerenter="onPointerEnter"
                     @pointerleave="isCardHovered = false"
                     @focusin="onFocusIn"
