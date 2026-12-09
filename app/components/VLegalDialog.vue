@@ -127,7 +127,7 @@ $backdrop-color: rgb(1 1 1 / 70%); // The overlay token (#0101014d) is too light
     color: inherit;
     cursor: pointer;
     font: inherit;
-    font-weight: 530;
+    font-weight: 500;
 }
 
 @keyframes legal-dialog-in {

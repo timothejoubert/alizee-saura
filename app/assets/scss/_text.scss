@@ -1,6 +1,30 @@
 @use 'assets/scss/mixins/text' as *;
 @use 'assets/scss/mixins/interaction' as *;
 
+.text-h1 {
+    @include text-h1;
+}
+
+.text-overtitle {
+    @include text-overtitle;
+}
+
+.text-body-lg {
+    @include text-body-lg;
+}
+
+.text-body-md {
+    @include text-body-md;
+}
+
+.text-body-sm {
+    @include text-body-sm;
+}
+
+.text-body-xs {
+    @include text-body-xs;
+}
+
 .text-body {
     @include text-body;
 }

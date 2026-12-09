@@ -129,7 +129,7 @@ legal notice, the availability status and her contact links.
   kept with that one locale. Routes: `/`, `/about`, `/projects/:uid`,
   declared in the route schema (single source of routes).
 - No analytics, no contact form, no consent banner.
-- Font: PP Neue Montreal, variable version (weights 450 and 530), web
+- Font: PP Neue Montreal, three static weights (400, 500 and 700) subset to Latin, web
   license bought by Alizée. Its license must allow the files in a public
   repo, otherwise the repo goes private.
 
@@ -203,8 +203,10 @@ legal notice, the availability status and her contact links.
 
 - Background `brand/primary-grey` `#2c2627`, text `#ffffff`, link underline
   `#ffffff26`, dimming overlay `#0101014d`.
-- Typography: PP Neue Montreal 14 px everywhere; body weight 450 /
-  line-height 1.4, menu labels weight 530 / line-height 1.2.
+- Typography: PP Neue Montreal, weights 400 / 500 / 700. H1 12 px / 1.1;
+  Overtitle 700, 14 px (16 px from 768 px) / 1.2; body LG 20 / 1.6,
+  MD 16 / 1.5, SM 14 / 1.4 (site default), XS 12 / 1.5; menu label
+  500, 14 px / 1.2.
 - Side margin 24 px, media gap 12 px, about cards gap 24 px.
 - Breakpoint: desktop layout from 768 px, fluid sizes between 768 and
   1440 px (the 589 px column and side panels are tight around 768–1024 px:

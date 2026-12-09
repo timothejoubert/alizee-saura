@@ -1,18 +1,66 @@
-@use 'assets/scss/functions/px-to-rem' as *;
+@use 'sass:map';
+@use 'sass:meta';
+@use 'assets/scss/variables/font-weights' as *;
 @use 'assets/scss/variables/fonts' as *;
+@use 'include-media' as *;
 
-// One size (14 px) for the whole site: text styles differ by weight and line-height only.
-@mixin text-body {
-    font-family: $norm-font-family;
-    font-size: px-to-rem($font-size);
-    font-weight: $font-weight-body;
-    line-height: $line-height-body;
+// Figma text styles. Every size has its own mixin; "MD / SM" styles switch at
+// the `md` breakpoint (SM below, MD from 768px).
+
+// $weight: a key of $font-weights (regular, medium, bold) or a raw number.
+@mixin text-base($size, $weight, $line-height) {
+    @if meta.type-of($weight) == 'string' {
+        @if not map.has-key($font-weights, $weight) {
+            @error 'Unknown font weight "#{$weight}", expected one of: #{map.keys($font-weights)}.';
+        }
+
+        $weight: map.get($font-weights, $weight);
+    }
+
+    font-family: $text-font-family;
+    font-size: $size;
+    font-weight: $weight;
+    letter-spacing: 0;
+    line-height: $line-height;
 }
 
-// Menu labels (header, footer, prev / next / close)
+// Title/H1 (MD and SM are identical)
+@mixin text-h1 {
+    @include text-base(12px, regular, 1.1);
+}
+
+// Title/Overtitle: 14px below `md`, 16px from `md`
+@mixin text-overtitle {
+    @include text-base(14px, bold, 1.2);
+
+    @include media('>=md') {
+        font-size: 16px;
+    }
+}
+
+// Text/Body/*
+@mixin text-body-lg {
+    @include text-base(20px, regular, 1.6);
+}
+
+@mixin text-body-md {
+    @include text-base(16px, regular, 1.5);
+}
+
+@mixin text-body-sm {
+    @include text-base(14px, regular, 1.4);
+}
+
+@mixin text-body-xs {
+    @include text-base(12px, regular, 1.5);
+}
+
+// Default body text of the site (Text/Body/SM)
+@mixin text-body {
+    @include text-body-sm;
+}
+
+// Label/Menu/MD: menu labels (header, footer, prev / next / close)
 @mixin text-menu {
-    font-family: $norm-font-family;
-    font-size: px-to-rem($font-size);
-    font-weight: $font-weight-menu;
-    line-height: $line-height-menu;
+    @include text-base(14px, medium, 1.2);
 }
