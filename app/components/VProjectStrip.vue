@@ -16,6 +16,8 @@ import type { StripMode } from '~/utils/strip-mode'
 const props = defineProps<{
     projects: SequenceProject[]
     mode: StripMode
+    /** Holds the auto-scroll: the first-visit loader lands its thumbnails on the cards where they stand. */
+    hold?: boolean
 }>()
 
 const carousel = useTemplateRef('carousel')
@@ -70,7 +72,7 @@ function onFocusIn(event: FocusEvent) {
             :label="$t('project_strip.label')"
             :pause-label="$t('project_strip.pause')"
             :play-label="$t('project_strip.play')"
-            :paused="mode !== 'home' && mode !== 'about'"
+            :paused="hold || (mode !== 'home' && mode !== 'about')"
             :interactive="mode === 'home'"
             :inert-items="mode === 'about'"
         >

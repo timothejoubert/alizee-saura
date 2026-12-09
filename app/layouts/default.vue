@@ -32,6 +32,7 @@ const strip = useTemplateRef('strip')
             :class="[$style.strip, mode === 'about' && $style['strip--about']]"
             :projects="sequence.projects"
             :mode="mode"
+            :hold="loader.isHolding.value"
         />
         <VLoader
             v-if="loader.isRunning.value"

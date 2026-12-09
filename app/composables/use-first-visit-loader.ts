@@ -2,7 +2,7 @@ import { LOADER_ATTRIBUTE, LOADER_STORAGE_KEY } from '~/constants/loader'
 import { getRoutePath } from '#shared/prismic-schema'
 
 /**
- * The first-visit loader of the session (thumbnails grouped at the center, spreading into the strip).
+ * The first-visit loader of the session (thumbnails in a row at the center, growing onto the strip cards).
  * Called once from the layout. It runs when the visitor lands on the home, once per session
  * (sessionStorage), and never with `prefers-reduced-motion`.
  *
@@ -14,6 +14,8 @@ import { getRoutePath } from '#shared/prismic-schema'
  */
 export function useFirstVisitLoader(hasProjects: () => boolean) {
     const isRunning = ref(false)
+    /** The strip stands still from the start of the loader to its reveal: the thumbnails land on its cards. */
+    const isHolding = ref(false)
 
     if (import.meta.server) {
         const script = `try{if(location.pathname===${JSON.stringify(getRoutePath('index'))}&&!sessionStorage.getItem(${JSON.stringify(LOADER_STORAGE_KEY)})&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute(${JSON.stringify(LOADER_ATTRIBUTE)},'')}catch(e){}`
@@ -32,6 +34,7 @@ export function useFirstVisitLoader(hasProjects: () => boolean) {
     /** The strip may show: the loader is going out. */
     function reveal() {
         document.documentElement.removeAttribute(LOADER_ATTRIBUTE)
+        isHolding.value = false
     }
 
     function end() {
@@ -49,8 +52,9 @@ export function useFirstVisitLoader(hasProjects: () => boolean) {
             return
         }
 
+        isHolding.value = true
         isRunning.value = true
     })
 
-    return { isRunning, reveal, end }
+    return { isRunning, isHolding, reveal, end }
 }
