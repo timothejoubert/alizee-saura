@@ -6,6 +6,8 @@ const props = defineProps<{
     project: SequenceProject
     /** Shows the title and tags without hover or focus (centered slide of the mobile carousel). */
     active?: boolean
+    /** Duplicate of the loop: hidden from assistive technologies, so not a tab stop. */
+    clone?: boolean
 }>()
 
 // The thumbnail is the 3:2 crop set by Alizée in Prismic: its size comes from the field
@@ -18,6 +20,7 @@ const IMAGE_SIZES = { xs: '90vw', md: '265px' }
     <VPrismicLink
         :to="project"
         :class="[$style.root, active && $style['root--active']]"
+        :tabindex="clone ? -1 : undefined"
         draggable="false"
     >
         <span :class="$style.title">{{ view.title }}</span>
@@ -96,8 +99,11 @@ $info-gap-desktop: 80px;
         opacity: 1;
     }
 
-    .root--active & {
-        opacity: 1;
+    // Mobile carousel only: on desktop the first card isn't "centered", it would look hovered
+    @include media('<md') {
+        .root--active & {
+            opacity: 1;
+        }
     }
 
     @media (hover: hover) {

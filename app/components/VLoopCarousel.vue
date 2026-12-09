@@ -11,6 +11,8 @@
  *   --v-loop-carousel-item-width-mobile (325px), --v-loop-carousel-item-width-md (265px),
  *   --v-loop-carousel-gap (12px), --v-loop-carousel-info-space (64px: room above and below an item),
  *   --v-loop-carousel-track-opacity (1: the items only, not the pause button).
+ * The clones stay hoverable and clickable (no `inert`) but are hidden from assistive technologies: the
+ * slot gets `clone`, to take the content out of the tab order (`tabindex="-1"`).
  * Slot content reads `--v-loop-carousel-item-width` (resolved by breakpoint) and
  * `--v-loop-carousel-item-dim` (1 on every item but the one hovered or focused, else 0).
  */
@@ -34,7 +36,7 @@ const props = withDefaults(defineProps<{
 })
 
 defineSlots<{
-    item: (props: { item: T, index: number, active: boolean }) => unknown
+    item: (props: { item: T, index: number, active: boolean, clone: boolean }) => unknown
 }>()
 
 const root = useTemplateRef('root')
@@ -104,13 +106,13 @@ defineExpose({
                     :class="[$style.item, copy !== 1 && $style['item--clone']]"
                     :data-index="index"
                     :aria-hidden="copy !== 1 || undefined"
-                    :inert="copy !== 1 || undefined"
                 >
                     <slot
                         name="item"
                         :item="item"
                         :index="index"
                         :active="copy === 1 && index === activeIndex"
+                        :clone="copy !== 1"
                     />
                 </li>
             </template>
