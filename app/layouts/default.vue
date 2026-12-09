@@ -93,17 +93,14 @@ const strip = useTemplateRef('strip')
 .strip {
     align-self: center;
     grid-row: 3;
-    transition: opacity 0.6s;
 
     // First visit: transparent (not hidden, it stays readable by assistive technologies) while the loader
-    // runs, see `useFirstVisitLoader`. The animation is the way out if the loader never takes over.
+    // runs, see `useFirstVisitLoader`. No transition on the way out: the strip must be fully opaque under the
+    // overlay before it fades, or the thumbnails fading out and the cards fading in add up to less than 100%
+    // and the cards dim for a moment. The animation is the way out if the loader never takes over.
     :global(html[data-loader]) & {
         animation: strip-failsafe 0s 6s forwards;
         opacity: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
     }
 }
 

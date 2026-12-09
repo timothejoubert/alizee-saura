@@ -1,13 +1,16 @@
 <script lang="ts" setup>
 import { getProjectView } from '~~/shared/project'
+import { getLandingCards } from '~/utils/motion/landing'
 import { getSpreadOffsets } from '~/utils/motion/spread'
 import type { SequenceProject } from '~/utils/project-sequence'
 
 /**
  * First-visit loader (Figma: node 10080:613): the thumbnails of every project in one straight row at the
  * center of the screen, then each one grows and moves onto its card of the strip (the end state, Figma node
- * 10037:1046), measured from the strip itself, which stands still meanwhile. The strip fades in under the
- * thumbnails as the overlay fades out (`reveal`, `done`).
+ * 10037:1046), measured from the strip itself, which stands still meanwhile. A project shown on several cards
+ * (wide screens: the strip repeats its list) gets one thumbnail per card, stacked in the row, so that every
+ * card in view is covered. The strip shows, opaque, under the thumbnails as the overlay fades out
+ * (`reveal`, `done`).
  * Purely decorative and `aria-hidden`: the page underneath stays in the accessibility tree the whole time
  * (the strip is only transparent), and a key press or a click skips the animation. See `useFirstVisitLoader`.
  * Web Animations API, one animation per thumbnail.
@@ -38,9 +41,29 @@ const EASING = 'cubic-bezier(0.77, 0, 0.175, 1)'
 const FAILSAFE = 7000
 
 const root = useTemplateRef('root')
-const items = useTemplateRef<HTMLElement[]>('items')
+
+/** One thumbnail per card to land on: one per project at first, more once the cards in view are known. */
+interface Landing {
+    key: string
+    index: number
+    card?: DOMRect
+}
 
 const thumbnails = computed(() => props.projects.map(project => getProjectView(project).thumbnail))
+const landings = shallowRef<Landing[]>(props.projects.map((project, index) => ({ key: project.id, index })))
+
+function getElements() {
+    return Array.from(root.value?.querySelectorAll<HTMLElement>('[data-landing]') ?? [])
+}
+
+// Start with the thumbnails loaded, or the first frames would show empty boxes
+function decoded(elements: HTMLElement[], timeout: number) {
+    const images = elements.flatMap(element => Array.from(element.querySelectorAll('img')))
+    return Promise.race([
+        Promise.allSettled(images.map(image => image.decode())),
+        new Promise(resolve => setTimeout(resolve, timeout)),
+    ])
+}
 
 const IMAGE_SIZES = { xs: '90vw', md: '265px' } // the cards' sizes: the thumbnail grows onto the card image
 
@@ -65,47 +88,56 @@ function skip() {
 useEventListener(window, ['keydown', 'pointerdown'], skip)
 
 onMounted(async () => {
-    const elements = items.value ?? []
-    const count = elements.length
+    const count = props.projects.length
     const failsafe = setTimeout(end, FAILSAFE)
     onBeforeUnmount(() => clearTimeout(failsafe))
 
     if (!count || !root.value) return end()
 
-    // Start with the thumbnails loaded, or the first frames would show empty boxes
-    const images = elements.flatMap(element => Array.from(element.querySelectorAll('img')))
-    await Promise.race([
-        Promise.allSettled(images.map(image => image.decode())),
-        new Promise(resolve => setTimeout(resolve, 1500)),
-    ])
+    await decoded(getElements(), 1500)
     if (isEnding) return
 
-    // Every thumbnail lands on the card of its project standing closest to the center: the strip repeats
-    // its list (clones included, those that are displayed), and the copy in view is not always the first
+    // The cards each thumbnail lands on, where the strip stands still (see `getLandingCards`)
     emit('prepare')
-    const center = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-    const cards = new Map<number, DOMRect>()
-    props.target?.querySelectorAll<HTMLElement>('li[data-index] img').forEach((image) => {
+    // The overlay's own box, not the window: a classic scrollbar takes its width off the fixed overlay and
+    // the strip, and the thumbnails would land off their cards by half of it
+    const view = root.value.getBoundingClientRect()
+    const cards = Array.from(props.target?.querySelectorAll<HTMLElement>('li[data-index] img') ?? [], (image) => {
         const rect = image.getBoundingClientRect()
-        const index = Number(image.closest<HTMLElement>('li')?.dataset.index)
-        const best = cards.get(index)
-        const isCloser = !best || Math.abs(rect.left + rect.width / 2 - center.x) < Math.abs(best.left + best.width / 2 - center.x)
-        if (rect.width && isCloser) cards.set(index, rect)
+        return { index: Number(image.closest<HTMLElement>('li')?.dataset.index), left: rect.left, width: rect.width, rect }
     })
+    const targets = getLandingCards(cards, view.right)
 
-    const rowOffsets = getSpreadOffsets(count, THUMB_WIDTH, GAP, window.innerWidth - MARGIN * 2)
+    // The first copy keeps the element already rendered (same key), the others are added to the list
+    landings.value = props.projects.flatMap((project, index) => {
+        const list = targets.get(index)
+        if (!list) return [{ key: project.id, index }]
+        return list.map((card, copy) => ({ key: copy ? `${project.id}-${copy}` : project.id, index, card: card.rect }))
+    })
+    await nextTick()
+    const elements = getElements()
+    await decoded(elements, 300)
+    if (isEnding) return
+
+    const center = { x: view.left + view.width / 2, y: view.top + view.height / 2 }
+    const rowOffsets = getSpreadOffsets(count, THUMB_WIDTH, GAP, view.width - MARGIN * 2)
     const stagger = Math.min(STAGGER, MAX_STAGGER / count)
+    const seen = new Set<number>()
 
-    animations = elements.map((element, index) => {
+    animations = elements.map((element, position) => {
+        const { index, card } = landings.value[position]!
         const inRow = `translate(${rowOffsets[index]}px, 0) scale(1)`
-        const card = cards.get(index)
         const onCard = card
             ? `translate(${card.left + card.width / 2 - center.x}px, ${card.top + card.height / 2 - center.y}px) scale(${card.width / THUMB_WIDTH})`
             : inRow
+        // Another copy of a project stays invisible until the first one stands opaque in the row: stacked on
+        // it, two half-transparent thumbnails would look more opaque than the others while fading in
+        const isCopy = seen.has(index)
+        seen.add(index)
 
         return element.animate([
-            { opacity: 0, transform: `translate(${rowOffsets[index]}px, 12px) scale(0.9)` },
-            { opacity: 1, transform: inRow, offset: FADE_IN, easing: 'linear' },
+            { opacity: 0, transform: `translate(${rowOffsets[index]}px, 12px) scale(0.9)`, easing: isCopy ? 'step-end' : 'linear' },
+            { opacity: 1, transform: inRow, offset: FADE_IN },
             { opacity: 1, transform: inRow, offset: ROW_END, easing: EASING },
             { opacity: 1, transform: onCard },
         ], { duration: DURATION, delay: index * stagger, fill: 'both' })
@@ -124,14 +156,14 @@ onMounted(async () => {
     >
         <ul :class="$style.list">
             <li
-                v-for="(thumbnail, index) in thumbnails"
-                :key="projects[index]!.id"
-                ref="items"
+                v-for="landing in landings"
+                :key="landing.key"
                 :class="$style.item"
+                data-landing
             >
                 <VPrismicImage
-                    v-if="thumbnail"
-                    :field="thumbnail"
+                    v-if="thumbnails[landing.index]"
+                    :field="thumbnails[landing.index]!"
                     :class="$style.image"
                     :sizes="IMAGE_SIZES"
                     loading="eager"

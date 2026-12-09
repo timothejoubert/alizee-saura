@@ -15,7 +15,7 @@ import { getRoutePath } from '#shared/prismic-schema'
  */
 export function useFirstVisitLoader(hasProjects: () => boolean) {
     const isRunning = ref(false)
-    /** The strip stands still from the start of the loader to its reveal: the thumbnails land on its cards. */
+    /** The strip stands still from the start of the loader to its end: the thumbnails sit on its cards, also while they fade out. */
     const isHolding = ref(false)
 
     if (import.meta.server) {
@@ -34,14 +34,15 @@ export function useFirstVisitLoader(hasProjects: () => boolean) {
         }
     }
 
-    /** The strip may show: the loader is going out. */
+    /** The strip may show, under the overlay that fades out. It keeps still (`isHolding`) until `end`. */
     function reveal() {
         document.documentElement.removeAttribute(LOADER_ATTRIBUTE)
-        isHolding.value = false
     }
 
+    /** The overlay is gone: the strip starts moving. */
     function end() {
         reveal()
+        isHolding.value = false
         isRunning.value = false
     }
 
