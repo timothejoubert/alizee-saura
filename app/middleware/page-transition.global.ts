@@ -2,10 +2,11 @@ import { getStripMode } from '~/utils/strip-mode'
 
 /**
  * Page transitions (see `pageTransition` in nuxt.config.ts): a fade, except from the home to a project
- * opened from a card, which is the card growing into the cover (`VProjectGallery`): no page fade then, it
- * would fade the animation itself. Reduced motion: the card transition doesn't run either.
+ * opened from a card: the home fades out but the card (the route waits for it), the card grows into the
+ * cover (`VProjectGallery`), then the project page fades in, staggered. See `useProjectTransition`. No page
+ * fade then, it would fade the animation itself. Reduced motion: the card transition doesn't run either.
  */
-export default defineNuxtRouteMiddleware((to, from) => {
+export default defineNuxtRouteMiddleware(async (to, from) => {
     if (import.meta.server) return
 
     const transition = useProjectTransition()
@@ -21,4 +22,5 @@ export default defineNuxtRouteMiddleware((to, from) => {
     }
 
     to.meta.pageTransition = false
+    await transition.leave()
 })

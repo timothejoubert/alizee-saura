@@ -7,7 +7,8 @@ import type { ProjectView } from '~~/shared/project'
  * The media column of a project page: the cover, then the gallery, stacked at the column width and
  * scrolling with the page.
  * Coming from a card of the home (`uid` of this project), the cover is revealed by a FLIP: a ghost of the
- * card image (fixed) grows from the card rect to the cover rect while the cover fades in under it. Never
+ * card image (fixed) grows from the card rect to the cover rect while the cover fades in under it, then the
+ * page fades in (`useProjectTransition`: the rest of the gallery is a `.stagger-item`, last). Never
  * with `prefers-reduced-motion` (the middleware drops the transition then), nor on a first load.
  */
 const props = defineProps<{
@@ -20,19 +21,28 @@ const props = defineProps<{
 const FLIP_DURATION = 700
 
 // Taken in setup: only a client side navigation has one, so the server and the hydration render none
-const flip = import.meta.client && props.uid && props.cover ? useProjectTransition().consume(props.uid) : null
+const transition = useProjectTransition()
+const flip = import.meta.client && props.uid && props.cover ? transition.consume(props.uid) : null
 const isFlipping = ref(!!flip)
+
+// The content of the page stays hidden while the card grows (`.stagger-item`), then fades in. A transition
+// left without a flip (no cover) gives the content back at once.
+if (flip) transition.setPhase('flipping')
+else if (import.meta.client && transition.phase.value) transition.setPhase(null)
 const coverItem = useTemplateRef('coverItem')
 const ghost = useTemplateRef('ghost')
 
 onMounted(async () => {
-    if (!flip || !coverItem.value || !ghost.value) return
+    if (!flip) return
+
+    const end = () => {
+        isFlipping.value = false
+        transition.enter()
+    }
+    if (!coverItem.value || !ghost.value) return end()
 
     const ghostElement = ghost.value
     const coverElement = coverItem.value
-    const end = () => {
-        isFlipping.value = false
-    }
 
     // After the router scrolled to the top: the cover rect is final
     await nextTick()
@@ -78,6 +88,8 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
         <li
             v-for="(field, index) in medias"
             :key="index"
+            class="stagger-item"
+            :style="{ '--stagger': 5 }"
         >
             <!-- Space is reserved from the field's ratio (the image dimensions, the video box), never from its load -->
             <VPrismicMedia
@@ -92,11 +104,13 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
             aria-hidden="true"
             :class="$style['ghost-item']"
         >
+            <!-- On the card from the first frame: the animation only starts once the cover is measured -->
             <img
                 ref="ghost"
                 :src="flip.src"
                 alt=""
                 :class="$style.ghost"
+                :style="{ top: `${flip.rect.top}px`, left: `${flip.rect.left}px`, width: `${flip.rect.width}px`, height: `${flip.rect.height}px` }"
             >
         </li>
     </ul>

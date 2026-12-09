@@ -184,8 +184,11 @@ legal notice, the availability status and her contact links.
 - **Card**: shows the cropped `thumbnail` view; on hover or focus,
   title above and tags below, rest of the page dimmed with the overlay
   token.
-- **Transitions**: home → project uses a FLIP animation from the clicked
-  card to the cover at the top of the column; other route changes fade.
+- **Transitions**: home → project fades the home out but the clicked
+  card, then a FLIP animation grows the card into the cover at the top of
+  the column, then the project page fades in, staggered (title, tags,
+  link, Close and header, Prev / Next, rest of the gallery); other route
+  changes fade.
   Loader shown once per session (sessionStorage). All disabled with
   reduced motion.
 - **Project page**: thin page; fixed side panels on desktop (title, tags

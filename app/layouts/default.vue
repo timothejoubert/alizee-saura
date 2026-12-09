@@ -19,9 +19,13 @@ const strip = useTemplateRef('strip')
 
 <template>
     <div :class="$style.root">
+        <!-- Faded out and back in by the home → project transition (useProjectTransition): opacity only, the
+             About link of the mobile nav is fixed and a transform would move it -->
         <header
             role="banner"
             :class="[$style.fade, isProject && $style['header--project']]"
+            class="stagger-item stagger-item--fade"
+            :style="{ '--stagger': 3 }"
         >
             <VNav :project="isProject" />
         </header>
@@ -45,6 +49,7 @@ const strip = useTemplateRef('strip')
         <VFooter
             v-if="!isProject"
             :class="[$style.fade, $style.footer]"
+            class="stagger-item"
         />
     </div>
 </template>

@@ -31,15 +31,20 @@ const links = computed(() => {
         :aria-label="$t('project.nav')"
         :class="$style.root"
     >
+        <!-- Staggered in after the home → project transition (useProjectTransition) -->
         <VPrismicLink
             :to="prismicRouteByName.index"
             :class="$style.close"
+            class="stagger-item"
+            :style="{ '--stagger': 3 }"
         >
             {{ $t('project.close') }}
         </VPrismicLink>
         <ul
             v-if="links.length"
             :class="$style.pager"
+            class="stagger-item"
+            :style="{ '--stagger': 4 }"
         >
             <li
                 v-for="link in links"

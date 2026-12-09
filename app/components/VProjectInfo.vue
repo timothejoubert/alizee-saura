@@ -19,12 +19,19 @@ const externalLink = computed(() => props.link && isFilled.link(props.link) ? pr
 
 <template>
     <div :class="$style.root">
-        <h1 :class="$style.title">
+        <!-- Staggered in after the home → project transition (useProjectTransition) -->
+        <h1
+            :class="$style.title"
+            class="stagger-item"
+            :style="{ '--stagger': 0 }"
+        >
             {{ title }}
         </h1>
         <ul
             v-if="tags.length"
             :class="$style.tags"
+            class="stagger-item"
+            :style="{ '--stagger': 1 }"
         >
             <li
                 v-for="tag in tags"
@@ -37,6 +44,8 @@ const externalLink = computed(() => props.link && isFilled.link(props.link) ? pr
             v-if="externalLink"
             :to="externalLink"
             :class="$style.link"
+            class="stagger-item"
+            :style="{ '--stagger': 2 }"
         >
             {{ externalLink.text || $t('project.link') }}
         </VPrismicLink>

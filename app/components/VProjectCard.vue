@@ -129,6 +129,11 @@ $info-gap-desktop: 80px;
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }
+
+    // Home → project (useProjectTransition): only the image of the clicked card stays. Above `:hover`.
+    :global(html[data-project-transition]) .root & {
+        opacity: 0;
+    }
 }
 
 .title {

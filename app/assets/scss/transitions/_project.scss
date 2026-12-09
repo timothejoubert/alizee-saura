@@ -1,0 +1,43 @@
+// Home → project transition (`useProjectTransition`, which sets `data-project-transition` on <html> and the
+// durations as custom properties). `.stagger-item` is hidden for the whole transition: faded out while the
+// home leaves, kept hidden while the card grows into the cover, then faded in, `--stagger` steps apart.
+// Reduced motion: the transition never starts (see the page-transition middleware).
+html[data-project-transition] .stagger-item {
+    opacity: 0;
+}
+
+html[data-project-transition='leaving'] .stagger-item {
+    transition: opacity var(--project-transition-leave) ease-out;
+}
+
+html[data-project-transition='entering'] .stagger-item {
+    animation: project-stagger-in var(--project-transition-stagger-duration) cubic-bezier(0.215, 0.61, 0.355, 1)
+        calc(var(--stagger, 0) * var(--project-transition-stagger-step)) both;
+}
+
+// No transform: an element with a fixed descendant would become its containing block while it moves
+html[data-project-transition='entering'] .stagger-item--fade {
+    animation-name: project-stagger-fade;
+}
+
+@keyframes project-stagger-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes project-stagger-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

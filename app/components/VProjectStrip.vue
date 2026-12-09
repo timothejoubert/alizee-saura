@@ -21,6 +21,9 @@ const props = defineProps<{
 }>()
 
 const carousel = useTemplateRef('carousel')
+// Home → project: the strip stands still while the home fades out, the clicked card grows from where it is
+const transitionPhase = useProjectTransition().phase
+const isLeaving = computed(() => transitionPhase.value === 'leaving')
 const lastProject = useLastProject()
 
 const isChromeDimmed = useChromeDimmed()
@@ -77,7 +80,7 @@ function onFocusIn(event: FocusEvent) {
             :label="$t('project_strip.label')"
             :pause-label="$t('project_strip.pause')"
             :play-label="$t('project_strip.play')"
-            :paused="hold || (mode !== 'home' && mode !== 'about')"
+            :paused="hold || isLeaving || (mode !== 'home' && mode !== 'about')"
             :interactive="mode === 'home'"
             :inert-items="mode === 'about'"
         >
@@ -112,6 +115,17 @@ $muted-opacity: 0.7;
 .root {
     position: relative;
     min-width: 0;
+}
+
+// Home → project (useProjectTransition): every card but the clicked one fades out
+.root :global(li:not([data-transition-source])) {
+    :global(html[data-project-transition]) & {
+        opacity: 0;
+    }
+
+    :global(html[data-project-transition='leaving']) & {
+        transition: opacity var(--project-transition-leave);
+    }
 }
 
 .root--about {
