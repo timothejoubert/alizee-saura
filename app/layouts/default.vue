@@ -11,6 +11,10 @@ const route = useRoute()
 const mode = computed(() => getStripMode(route.path))
 const isProject = computed(() => mode.value === 'project')
 const sequence = useProjectSequence()
+
+// First visit of the session: thumbnails spread into the strip, which fades in as they leave
+const loader = useFirstVisitLoader(() => sequence.value.projects.length > 0)
+const strip = useTemplateRef('strip')
 </script>
 
 <template>
@@ -24,9 +28,17 @@ const sequence = useProjectSequence()
         <slot />
         <VProjectStrip
             v-if="sequence.projects.length"
+            ref="strip"
             :class="[$style.strip, mode === 'about' && $style['strip--about']]"
             :projects="sequence.projects"
             :mode="mode"
+        />
+        <VLoader
+            v-if="loader.isRunning.value"
+            :projects="sequence.projects"
+            :target="strip?.$el"
+            @reveal="loader.reveal"
+            @done="loader.end"
         />
         <VFooter
             v-if="!isProject"
@@ -64,6 +76,24 @@ const sequence = useProjectSequence()
 .strip {
     align-self: center;
     grid-row: 3;
+    transition: opacity 0.6s;
+
+    // First visit: transparent (not hidden, it stays readable by assistive technologies) while the loader
+    // runs, see `useFirstVisitLoader`. The animation is the way out if the loader never takes over.
+    :global(html[data-loader]) & {
+        animation: strip-failsafe 0s 6s forwards;
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+@keyframes strip-failsafe {
+    to {
+        opacity: 1;
+    }
 }
 
 .strip--about {
