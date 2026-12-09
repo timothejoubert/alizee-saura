@@ -4,12 +4,13 @@ import { getRoutePath } from '#shared/prismic-schema'
 /**
  * The first-visit loader of the session (thumbnails in a row at the center, growing onto the strip cards).
  * Called once from the layout. It runs when the visitor lands on the home, once per session
- * (sessionStorage), and never with `prefers-reduced-motion`.
+ * (sessionStorage), and never with `prefers-reduced-motion`. The `features.loaderEveryVisit` flag
+ * (`NUXT_PUBLIC_FEATURES_LOADER_EVERY_VISIT`) drops the once-per-session rule: it plays on every page load.
  *
  * Static site: the server cannot know any of this, so the markup never contains the loader. A tiny inline
- * script in the head sets `data-loader` on `<html>` before the first paint (the CSS keeps the strip
- * transparent, not hidden: assistive technologies still read it), then the loader mounts after hydration
- * and calls `reveal` (strip fades in) and `end` (loader unmounts). The strip's own CSS reveals it after a
+ * script in the head sets `data-loader` on `<html>` before the first paint (the CSS keeps the strip,
+ * header and footer transparent, not hidden: assistive technologies still read it), then the loader mounts after hydration
+ * and calls `reveal` (they fade in) and `end` (loader unmounts). The layout's CSS reveals them after a
  * few seconds anyway if the JavaScript never gets there.
  */
 export function useFirstVisitLoader(hasProjects: () => boolean) {
@@ -18,7 +19,9 @@ export function useFirstVisitLoader(hasProjects: () => boolean) {
     const isHolding = ref(false)
 
     if (import.meta.server) {
-        const script = `try{if(location.pathname===${JSON.stringify(getRoutePath('index'))}&&!sessionStorage.getItem(${JSON.stringify(LOADER_STORAGE_KEY)})&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute(${JSON.stringify(LOADER_ATTRIBUTE)},'')}catch(e){}`
+        const everyVisit = useRuntimeConfig().public.features.loaderEveryVisit === true
+        const seenCheck = everyVisit ? '' : `!sessionStorage.getItem(${JSON.stringify(LOADER_STORAGE_KEY)})&&`
+        const script = `try{if(location.pathname===${JSON.stringify(getRoutePath('index'))}&&${seenCheck}!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute(${JSON.stringify(LOADER_ATTRIBUTE)},'')}catch(e){}`
         useHead({ script: [{ key: 'first-visit-loader', innerHTML: script, tagPosition: 'head', tagPriority: 'critical' }] })
     }
 

@@ -57,6 +57,11 @@ export default defineNuxtConfig({
                 url: 'https://alizeesaura.netlify.app/',
                 env: 'staging',
             },
+            // Feature flags, overridden by NUXT_PUBLIC_FEATURES_* env variables (see .env.sample)
+            features: {
+                // Plays the first-visit loader on every page load of the home, not once per session
+                loaderEveryVisit: false,
+            },
         },
     },
     // Only applied when a server runs: with `pnpm generate` (static), headers and redirects go in the host's config.
