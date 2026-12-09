@@ -8,6 +8,8 @@ const props = defineProps<{
     active?: boolean
     /** Duplicate of the loop: hidden from assistive technologies, so not a tab stop. */
     clone?: boolean
+    /** Likeliest LCP (first card of the strip, home and About): the image is fetched at once, at high priority. */
+    priority?: boolean
 }>()
 
 // The thumbnail is the 3:2 crop set by Alizée in Prismic: its size comes from the field
@@ -39,6 +41,8 @@ function onClick(event: MouseEvent) {
             :field="view.thumbnail"
             :class="$style.image"
             :sizes="IMAGE_SIZES"
+            :loading="priority ? 'eager' : 'lazy'"
+            :fetchpriority="priority ? 'high' : undefined"
             alt=""
             draggable="false"
         />
