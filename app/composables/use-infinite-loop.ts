@@ -1,5 +1,5 @@
 import type { MaybeRefOrGetter, Ref } from 'vue'
-import { copiesNeeded, wrapOffset } from '~/utils/scroll/loop'
+import { copiesNeeded, getAlignDelta, wrapOffset } from '~/utils/scroll/loop'
 
 export interface InfiniteLoopOptions {
     /** Auto-scroll speed, in px per second. */
@@ -115,6 +115,18 @@ export function useInfiniteLoop(
         }
     }
 
+    /** Puts the leftmost fully visible item flush left, so no cropped item shows before it. Desktop loop only. */
+    function alignToStart() {
+        const trackElement = toValue(track)
+        const rootElement = toValue(root)
+        if (!isEnabled() || !trackElement || !rootElement) return
+        const lefts = Array.from(trackElement.children, child => child.getBoundingClientRect())
+            .filter(rect => rect.width)
+            .map(rect => rect.left)
+        stopGlide()
+        move(getAlignDelta(lefts, rootElement.getBoundingClientRect().left))
+    }
+
     /** Centers an item of the first copy in the carousel, without animation. */
     function centerOn(item: HTMLElement | null | undefined) {
         const trackElement = toValue(track)
@@ -134,5 +146,5 @@ export function useInfiniteLoop(
         }
     }
 
-    return { copyCount, userPaused, isAutoScrolling, isDragging, measure, reset, centerOn }
+    return { copyCount, userPaused, isAutoScrolling, isDragging, measure, reset, centerOn, alignToStart }
 }

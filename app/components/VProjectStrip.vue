@@ -53,6 +53,11 @@ watch(() => props.mode, async (mode) => {
     else carousel.value?.centerOnIndex(index)
 })
 
+defineExpose({
+    /** Puts the leftmost fully visible card flush left: the first-visit loader lands its thumbnails on it. */
+    alignToStart: () => carousel.value?.alignToStart(),
+})
+
 // A touch or pen tap isn't a hover: same rule as the card CSS, which dims on `(hover: hover)` only
 function onPointerEnter(event: PointerEvent) {
     isCardHovered.value = event.pointerType === 'mouse'

@@ -11,6 +11,16 @@ export function wrapOffset(offset: number, setWidth: number) {
 }
 
 /**
+ * Shift (px, to add to the offset) that puts the leftmost fully visible item flush with the left edge of
+ * the view: the item cropped before it goes out of sight. `lefts` are the left edges of the items.
+ * 0 when no item starts inside the view.
+ */
+export function getAlignDelta(lefts: number[], viewLeft: number, tolerance = 1) {
+    const first = Math.min(...lefts.filter(left => left >= viewLeft - tolerance))
+    return Number.isFinite(first) ? viewLeft - first : 0
+}
+
+/**
  * Copies of a set needed to cover the viewport on both sides of the visible one.
  * Bounded by `maxCopies`: a measured width that depends on the copy count (a track growing its own
  * container) would otherwise make it run away.

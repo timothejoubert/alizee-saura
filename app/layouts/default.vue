@@ -38,6 +38,7 @@ const strip = useTemplateRef('strip')
             v-if="loader.isRunning.value"
             :projects="sequence.projects"
             :target="strip?.$el"
+            @prepare="strip?.alignToStart()"
             @reveal="loader.reveal"
             @done="loader.end"
         />

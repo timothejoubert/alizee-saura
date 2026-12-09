@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { copiesNeeded, releaseVelocity, stepMomentum, wrapOffset } from '~/utils/scroll/loop'
+import { copiesNeeded, getAlignDelta, releaseVelocity, stepMomentum, wrapOffset } from '~/utils/scroll/loop'
 
 describe('wrapOffset', () => {
     it('keeps the offset within (-setWidth, 0]', () => {
@@ -91,5 +91,24 @@ describe('stepMomentum framerate', () => {
             return total
         }
         expect(Math.abs(glide(1000 / 60) - glide(1000 / 144))).toBeLessThan(8)
+    })
+})
+
+describe('getAlignDelta', () => {
+    it('moves the leftmost fully visible item flush left, hiding the cropped one before it', () => {
+        expect(getAlignDelta([-223, 54, 331], 0)).toBe(-54)
+    })
+
+    it('does nothing when an item is already flush left', () => {
+        expect(getAlignDelta([-277, 0, 277], 0)).toBe(0)
+    })
+
+    it('follows the left edge of the view', () => {
+        expect(getAlignDelta([10, 287], 24)).toBe(-263)
+    })
+
+    it('does nothing with no item in the view', () => {
+        expect(getAlignDelta([], 0)).toBe(0)
+        expect(getAlignDelta([-300], 0)).toBe(0)
     })
 })

@@ -19,6 +19,8 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
+    /** Right before the cards are measured: the strip may settle where it will stand still. */
+    prepare: []
     reveal: []
     done: []
 }>()
@@ -80,6 +82,7 @@ onMounted(async () => {
 
     // Every thumbnail lands on the card of its project standing closest to the center: the strip repeats
     // its list (clones included, those that are displayed), and the copy in view is not always the first
+    emit('prepare')
     const center = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
     const cards = new Map<number, DOMRect>()
     props.target?.querySelectorAll<HTMLElement>('li[data-index] img').forEach((image) => {

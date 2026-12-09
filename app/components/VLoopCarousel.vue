@@ -43,7 +43,7 @@ const root = useTemplateRef('root')
 const track = useTemplateRef('track')
 
 const isDesktop = useMediaQuery('(width >= 768px)')
-const { copyCount, userPaused, measure, reset, centerOn } = useInfiniteLoop(root, track, {
+const { copyCount, userPaused, measure, reset, centerOn, alignToStart } = useInfiniteLoop(root, track, {
     enabled: isDesktop,
     paused: () => props.paused,
     interactive: () => props.interactive,
@@ -68,6 +68,8 @@ useIntersectionObserver(slides, (entries) => {
 defineExpose({
     /** Back to the start of the list. */
     reset,
+    /** Puts the leftmost fully visible item flush left (desktop loop). */
+    alignToStart,
     /** Centers the item at `index` of the list. */
     centerOnIndex(index: number) {
         centerOn(slides.value?.find(slide => Number(slide.dataset.index) === index))
