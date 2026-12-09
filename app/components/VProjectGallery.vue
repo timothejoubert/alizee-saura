@@ -250,7 +250,6 @@ $gap: 12px;
 }
 
 .media {
-    display: block;
     width: 100%;
     height: auto;
 }
