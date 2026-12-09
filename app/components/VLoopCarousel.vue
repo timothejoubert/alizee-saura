@@ -216,8 +216,9 @@ defineExpose({
     }
 }
 
-// Higher specificity than the dimming rules above, so the hovered or focused item stays bright
-.track .item:is(:hover, :focus-within) {
+// Higher specificity than the dimming rules above (`.track:has(.item:hover) .item` is 0,4,0: `:has()`
+// counts its argument), so the hovered or focused item stays bright. `.item` twice: 0,4,0, and later wins.
+.track .item.item:is(:hover, :focus-within) {
     --v-loop-carousel-item-dim: 0;
 }
 
