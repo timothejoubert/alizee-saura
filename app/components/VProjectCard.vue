@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { SequenceProject } from '~/utils/project-sequence'
 import { getProjectView } from '~~/shared/project'
+import { getViewRegion } from '~/utils/prismic/image-region'
 
 const props = defineProps<{
     project: SequenceProject
@@ -23,7 +24,12 @@ const { capture } = useProjectTransition()
 // No `defaultPrevented` check: NuxtLink prevents the default before this runs. A drag never gets here (the strip cancels its click).
 function onClick(event: MouseEvent) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    capture(props.project.uid, (event.currentTarget as HTMLElement).querySelector('img'))
+    // The project page grows the whole cover from this crop of it
+    const { cover, thumbnail } = view.value
+    const region = cover && thumbnail ? getViewRegion(cover, thumbnail) : undefined
+    capture(props.project.uid, (event.currentTarget as HTMLElement).querySelector('img'), cover?.url && region
+        ? { url: cover.url, width: cover.dimensions.width, height: cover.dimensions.height, region }
+        : undefined)
 }
 </script>
 

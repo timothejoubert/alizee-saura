@@ -2,13 +2,15 @@
 import { parsePrismicMedia } from '~/utils/prismic/media'
 import type { ProjectPageDocumentData } from '~~/prismicio-types'
 import type { ProjectView } from '~~/shared/project'
+import type { ImageRegion } from '~/utils/prismic/image-region'
 
 /**
  * The media column of a project page: the cover, then the gallery, stacked at the column width and
  * scrolling with the page.
  * Coming from a card of the home (`uid` of this project), the cover is revealed by a FLIP: a ghost of the
  * card image (fixed) grows from the card rect to the cover rect, the cover shows under it and the ghost fades
- * out (the card crop and the cover may differ). The page starts fading in a little before the ghost lands
+ * out. The ghost is the whole cover, framed like the card at first (the crop Alizée set for the thumbnail),
+ * opening to the whole cover as it grows, so it lands on the cover as it is (else the card image). The page starts fading in a little before the ghost lands
  * (`useProjectTransition`: the rest of the gallery is a `.stagger-item`, last). Never
  * with `prefers-reduced-motion` (the middleware drops the transition then), nor on a first load.
  */
@@ -39,6 +41,22 @@ if (flip) transition.setPhase('flipping')
 else if (import.meta.client && transition.phase.value) transition.setPhase(null)
 const coverItem = useTemplateRef('coverItem')
 const ghost = useTemplateRef('ghost')
+const ghostImage = useTemplateRef('ghostImage')
+
+/** The ghost image, in % of the ghost: the whole cover with the card crop filling the ghost, or the card image. */
+function getGhostImageBox(region?: ImageRegion) {
+    if (!region) return { top: '0%', left: '0%', width: '100%', height: '100%' }
+    return {
+        top: `${-region.y / region.height * 100}%`,
+        left: `${-region.x / region.width * 100}%`,
+        width: `${100 / region.width}%`,
+        height: `${100 / region.height}%`,
+    }
+}
+const ghostImageStyle = getGhostImageBox(flip?.cover?.region)
+
+// Wait for the cover to show before the ghost fades out, not longer than this
+const COVER_LOAD_TIMEOUT = 1000
 
 let contentTimer: ReturnType<typeof setTimeout> | undefined
 let hasEntered = false
@@ -58,7 +76,7 @@ onMounted(async () => {
         isFlipping.value = false
         enter()
     }
-    if (!coverItem.value || !ghost.value) return end()
+    if (!coverItem.value || !ghost.value || !ghostImage.value) return end()
 
     const ghostElement = ghost.value
     const coverElement = coverItem.value
@@ -70,13 +88,18 @@ onMounted(async () => {
     const { top, left, width, height } = flip.rect
 
     contentTimer = setTimeout(enter, MOVE_DURATION - CONTENT_LEAD)
+    const timing = { duration: MOVE_DURATION, easing: MOVE_EASING, fill: 'forwards' } as const
     try {
+        // The frame grows to the cover rect while the image in it opens from the card crop to the whole cover
+        ghostImage.value.animate([ghostImageStyle, getGhostImageBox()], timing)
         await ghostElement.animate([
             { top: `${top}px`, left: `${left}px`, width: `${width}px`, height: `${height}px` },
             { top: `${to.top}px`, left: `${to.left}px`, width: `${to.width}px`, height: `${to.height}px` },
-        ], { duration: MOVE_DURATION, easing: MOVE_EASING, fill: 'forwards' }).finished
+        ], timing).finished
 
-        // The cover, fully opaque under the ghost, then the ghost fades out: no dip in between
+        // The cover, loaded and fully opaque under the ghost, then the ghost fades out: no dip in between
+        const coverImage = coverElement.querySelector('img')
+        await Promise.race([coverImage?.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, COVER_LOAD_TIMEOUT))])
         isCoverHidden.value = false
         await ghostElement.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CROSSFADE_DURATION, fill: 'forwards' }).finished
     }
@@ -131,13 +154,19 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
             :class="$style['ghost-item']"
         >
             <!-- On the card from the first frame: the animation only starts once the cover is measured -->
-            <img
+            <div
                 ref="ghost"
-                :src="flip.src"
-                alt=""
                 :class="$style.ghost"
                 :style="{ top: `${flip.rect.top}px`, left: `${flip.rect.left}px`, width: `${flip.rect.width}px`, height: `${flip.rect.height}px` }"
             >
+                <img
+                    ref="ghostImage"
+                    :src="flip.cover?.src ?? flip.src"
+                    alt=""
+                    :class="$style['ghost-image']"
+                    :style="ghostImageStyle"
+                >
+            </div>
         </li>
     </ul>
 </template>
@@ -178,8 +207,16 @@ $gap: 12px;
     z-index: 2;
     top: 0;
     left: 0;
-    object-fit: cover;
+    overflow: hidden;
     pointer-events: none;
+}
+
+// Its box is set in % of the ghost (see `getGhostImageBox`). `cover` keeps the ratio while the ghost and the
+// image don't grow at the same pace.
+.ghost-image {
+    position: absolute;
+    max-width: none;
+    object-fit: cover;
 }
 
 .media {
