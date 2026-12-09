@@ -109,10 +109,12 @@ onMounted(async () => {
 })
 
 // One media per item, its video when it has one, else its image. An item with neither renders no row:
-// an empty row would still take its gap.
+// an empty row would still take its gap. An image that is the cover asset is skipped: the cover already
+// opens the column, and editors tend to add it to the gallery too.
 const medias = computed(() => props.items
     .map(item => item.video?.embed_url ? item.video : item.image)
-    .filter(field => parsePrismicMedia(field)))
+    .filter(field => parsePrismicMedia(field))
+    .filter(field => !props.cover?.id || !('id' in field) || field.id !== props.cover.id))
 
 // The column is 40.9vw from 768px (see --v-project-column-width) and the viewport minus margins below
 const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
