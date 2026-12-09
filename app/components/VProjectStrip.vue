@@ -8,10 +8,11 @@ import type { StripMode } from '~/utils/strip-mode'
  * moved by route (`mode`, see `getStripMode`). The loop, drag, momentum, pause button and mobile carousel
  * come from the carousel; this plugs the cards into it and owns what depends on the route:
  * - home: centered, free to drive; tells the layout (`useChromeDimmed`) when a card is hovered or focused.
- * - about: bigger and muted, the whole strip is one link back to the home (the cards are inert, so
- *   one tab stop), and the wheel is left to the page.
+ * - about: muted, the whole strip is one link back to the home (the cards are inert, so one tab stop),
+ *   and the wheel is left to the page. Same cards as on the home: the layout only moves it down (`useStripMode`).
  * - project / hidden: not displayed, and not scrolling.
- * Back on the home it centers on the project just left (`useLastProject`), or goes to its start.
+ * Back on the home from a project it centers on the project just left (`useLastProject`), or goes to its
+ * start; from the About page it keeps its position.
  */
 const props = defineProps<{
     projects: SequenceProject[]
@@ -38,7 +39,7 @@ onBeforeUnmount(() => {
     isChromeDimmed.value = false
 })
 
-watch(() => props.mode, async (mode) => {
+watch(() => props.mode, async (mode, previous) => {
     if (mode !== 'home') {
         isCardHovered.value = false
         isCardFocused.value = false
@@ -46,6 +47,9 @@ watch(() => props.mode, async (mode) => {
         if (mode !== 'project') lastProject.value = null
         return
     }
+
+    // Shown on both pages: the strip only moves, it keeps its position
+    if (previous === 'about') return
 
     // Wait for the strip to be displayed: a hidden carousel has no size to center on
     await nextTick()
@@ -129,8 +133,6 @@ $muted-opacity: 0.7;
 }
 
 .root--about {
-    --v-loop-carousel-item-width-md: 283px;
-    --v-loop-carousel-gap: 24px;
     --v-loop-carousel-track-opacity: #{$muted-opacity};
 }
 

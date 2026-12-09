@@ -76,7 +76,7 @@ const personId = getSchemaOrgPersonId(ensureProtocol(useRuntimeConfig().public.s
 
 <style lang="scss" module>
 // Figma, 1440 px frame: the text block starts 260 px from the left (3rd column of the grid) and is 401 px wide,
-// its three parts are 48 px apart (the 24 px `--spacing-about-gap` is the gap of the strip cards, not of the text).
+// its three parts are 48 px apart.
 // Below it, 76 px before the strip; 197 px under the header on desktop.
 $text-gap: 48px;
 $text-width: 401px;

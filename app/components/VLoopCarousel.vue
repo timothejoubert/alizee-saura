@@ -168,6 +168,11 @@ defineExpose({
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    transition: opacity 0.6s;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 
     // Center the first and last slides
     &::before,

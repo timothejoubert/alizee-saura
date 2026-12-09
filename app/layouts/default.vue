@@ -1,20 +1,19 @@
 <script lang="ts" setup>
-import { getStripMode } from '~/utils/strip-mode'
-
 /**
  * The site layout: header, page, footer, and the project strip, which lives here so that it is mounted
  * once and keeps its scroll position across pages. The route only moves it (`mode`): see `VProjectStrip`.
+ * The mode switches when the pages swap, and the strip moves down to the About page and back up: see
+ * `useStripMode`.
  * With no project in the home list there is no strip (the home shows its empty state).
  * A project page has no footer and a fixed, dimmed header (the strip is hidden there).
  */
-const route = useRoute()
-const mode = computed(() => getStripMode(route.path))
+const strip = useTemplateRef('strip')
+const mode = useStripMode(() => strip.value?.$el)
 const isProject = computed(() => mode.value === 'project')
 const sequence = useProjectSequence()
 
 // First visit of the session: thumbnails spread into the strip, which fades in as they leave
 const loader = useFirstVisitLoader(() => sequence.value.projects.length > 0)
-const strip = useTemplateRef('strip')
 </script>
 
 <template>

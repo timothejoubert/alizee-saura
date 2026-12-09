@@ -64,15 +64,22 @@ describe('VProjectStrip back on the home', () => {
         expect(centerOnIndex).not.toHaveBeenCalled()
     })
 
-    it('goes back to its start from the About page, even after a project', async () => {
+    it('keeps its position from the About page: the strip only moves down and back up', async () => {
+        const wrapper = await mountStrip('about')
+
+        await wrapper.setProps({ mode: 'home' })
+        await flushPromises()
+
+        expect(reset).not.toHaveBeenCalled()
+        expect(centerOnIndex).not.toHaveBeenCalled()
+    })
+
+    it('forgets the project left for the About page', async () => {
         const wrapper = await mountStrip('project')
         useLastProject().value = 'beta'
 
         await wrapper.setProps({ mode: 'about' })
-        await wrapper.setProps({ mode: 'home' })
-        await flushPromises()
 
-        expect(reset).toHaveBeenCalled()
-        expect(centerOnIndex).not.toHaveBeenCalled()
+        expect(useLastProject().value).toBeNull()
     })
 })

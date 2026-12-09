@@ -27,7 +27,7 @@ Prismic from Timothé's starter, hosted on Netlify. Three templates:
   the right.
 - **About**: a short bio, Contact and Instagram links, "All rights
   reserved." and a "Legals terms." link opening a modal with the legal
-  notice. The strip moves below the bio, larger and muted; clicking anywhere on it goes back to the home.
+  notice. The strip moves down below the bio, muted; clicking anywhere on it goes back to the home.
 
 The strip is one persistent element: it stays mounted across pages and
 animates between its home position, its about position, and the project
@@ -175,8 +175,8 @@ legal notice, the availability status and her contact links.
   YouTube, `dnt=1` for Vimeo, plus the ratio from the oEmbed width/height.
 - **Strip** (`VProjectStrip`, persistent in the app layout): mounted once,
   its layout depends on the route (home: centered, 265×176 cards, 12 px
-  gap; about: below the bio, 283×188 cards, 24 px gap, muted, the whole strip is one link to the home, which
-  shows the strip at its start; project:
+  gap; about: below the bio, same cards, muted, the whole strip is one link to the home; between the two
+  it only moves down and back up, keeping its position; project:
   hidden after the transition). Auto-scroll loops (cloned items), driven by
   wheel and drag, pauses on hover, focus, drag, or with the pause button,
   and is off with `prefers-reduced-motion`. Mobile (< 768 px): swipe
