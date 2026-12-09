@@ -21,7 +21,7 @@ const strip = useTemplateRef('strip')
     <div :class="$style.root">
         <header
             role="banner"
-            :class="isProject && $style['header--project']"
+            :class="[$style.fade, isProject && $style['header--project']]"
         >
             <VNav :project="isProject" />
         </header>
@@ -43,7 +43,7 @@ const strip = useTemplateRef('strip')
         />
         <VFooter
             v-if="!isProject"
-            :class="$style.footer"
+            :class="[$style.fade, $style.footer]"
         />
     </div>
 </template>
@@ -71,6 +71,21 @@ const strip = useTemplateRef('strip')
 
     @include media('>=md') {
         background-color: transparent;
+    }
+}
+
+// Header and footer follow the strip: transparent from the first paint while the first-visit loader has to
+// run, so they don't show for a moment before its overlay mounts. Same way out as the strip.
+.fade {
+    transition: opacity 0.6s;
+
+    :global(html[data-loader]) & {
+        animation: strip-failsafe 0s 6s forwards;
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
     }
 }
 
