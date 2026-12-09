@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import type { SequenceProject } from '~/utils/project-sequence'
 import { getProjectView } from '~~/shared/project'
-import { getViewRegion } from '~/utils/prismic/image-region'
 
 const props = defineProps<{
     project: SequenceProject
@@ -13,8 +12,8 @@ const props = defineProps<{
     priority?: boolean
 }>()
 
-// The thumbnail is the 3:2 crop set by Alizée in Prismic: its size comes from the field
 const view = computed(() => getProjectView(props.project))
+const thumbnail = useTemplateRef('thumbnail')
 
 const IMAGE_SIZES = { xs: '90vw', md: '265px' }
 
@@ -25,11 +24,8 @@ const { capture } = useProjectTransition()
 function onClick(event: MouseEvent) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     // The project page grows the whole cover from this crop of it
-    const { cover, thumbnail } = view.value
-    const region = cover && thumbnail ? getViewRegion(cover, thumbnail) : undefined
-    capture(props.project.uid, (event.currentTarget as HTMLElement).querySelector('img'), cover?.url && region
-        ? { url: cover.url, width: cover.dimensions.width, height: cover.dimensions.height, region }
-        : undefined)
+    const frame = (event.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-project-thumbnail]')
+    capture(props.project.uid, frame, thumbnail.value?.region)
 }
 </script>
 
@@ -42,15 +38,14 @@ function onClick(event: MouseEvent) {
         @click="onClick"
     >
         <span :class="$style.title">{{ view.title }}</span>
-        <VPrismicImage
-            v-if="view.thumbnail"
-            :field="view.thumbnail"
+        <!-- The 3:2 crop set by Alizée in Prismic, cut out of the whole cover -->
+        <VProjectThumbnail
+            ref="thumbnail"
+            :project="project"
             :class="$style.image"
             :sizes="IMAGE_SIZES"
             :loading="priority ? 'eager' : 'lazy'"
             :fetchpriority="priority ? 'high' : undefined"
-            alt=""
-            draggable="false"
         />
         <span
             v-if="view.tags.length"
@@ -101,10 +96,6 @@ $info-gap-desktop: 80px;
 }
 
 .image {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
     pointer-events: none;
 }
 

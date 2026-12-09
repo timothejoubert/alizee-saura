@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
+// The card image frame (VProjectThumbnail) and the image in it
 function fakeImage(src: string, width = 265, height = 176) {
     return {
-        currentSrc: src,
+        querySelector: () => ({ currentSrc: src }),
         getBoundingClientRect: () => ({ top: 10, left: 20, width, height }),
-    } as unknown as HTMLImageElement
+    } as unknown as HTMLElement
 }
 
 describe('useProjectTransition', () => {

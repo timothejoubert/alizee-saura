@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getViewRegion } from '~/utils/prismic/image-region'
+import { getRegionBox, getViewRegion } from '~/utils/prismic/image-region'
 
 const cover = { url: 'https://images.prismic.io/repo/a.jpg?auto=format,compress', dimensions: { width: 3840, height: 2160 } }
 
@@ -24,5 +24,15 @@ describe('getViewRegion', () => {
         expect(getViewRegion(cover, { url: 'https://images.prismic.io/repo/a.jpg?w=795' })).toBeUndefined()
         expect(getViewRegion(cover, { url: 'https://images.prismic.io/repo/a.jpg?rect=3000,0,3240,2160' })).toBeUndefined()
         expect(getViewRegion(cover, { url: '' })).toBeUndefined()
+    })
+})
+
+describe('getRegionBox', () => {
+    it('makes the region fill the frame', () => {
+        expect(getRegionBox({ x: 0.25, y: 0, width: 0.5, height: 1 })).toEqual({ top: '0%', left: '-50%', width: '200%', height: '100%' })
+    })
+
+    it('fills the frame without a region', () => {
+        expect(getRegionBox()).toEqual({ top: '0%', left: '0%', width: '100%', height: '100%' })
     })
 })

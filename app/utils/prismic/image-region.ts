@@ -44,3 +44,18 @@ export function getViewRegion(image: PrismicImageLike, view: PrismicImageLike): 
 
     return isInside ? region : undefined
 }
+
+/**
+ * Box (CSS, in % of a frame) of an image showing only `region` of it in that frame: the whole image is
+ * larger than the frame and offset so that the region fills it. Without a region, the image fills the frame.
+ */
+export function getRegionBox(region?: ImageRegion) {
+    if (!region) return { top: '0%', left: '0%', width: '100%', height: '100%' }
+
+    return {
+        top: `${-region.y / region.height * 100}%`,
+        left: `${-region.x / region.width * 100}%`,
+        width: `${100 / region.width}%`,
+        height: `${100 / region.height}%`,
+    }
+}

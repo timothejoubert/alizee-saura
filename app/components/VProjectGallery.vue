@@ -2,16 +2,18 @@
 import { parsePrismicMedia } from '~/utils/prismic/media'
 import type { ProjectPageDocumentData } from '~~/prismicio-types'
 import type { ProjectView } from '~~/shared/project'
-import type { ImageRegion } from '~/utils/prismic/image-region'
+import { getRegionBox } from '~/utils/prismic/image-region'
 
 /**
  * The media column of a project page: the cover, then the gallery, stacked at the column width and
  * scrolling with the page.
  * Coming from a card of the home (`uid` of this project), the cover is revealed by a FLIP: a ghost of the
  * card image (fixed) grows from the card rect to the cover rect, the cover shows under it and the ghost fades
- * out. The ghost is the whole cover, framed like the card at first (the crop Alizée set for the thumbnail),
- * opening to the whole cover as it grows, so it lands on the cover as it is (else the card image). The page starts fading in a little before the ghost lands
- * (`useProjectTransition`: the rest of the gallery is a `.stagger-item`, last). Never
+ * out. The card image is the whole cover cropped in CSS (`VProjectThumbnail`): the ghost shows it, already
+ * loaded, framed like the card, and opens it to the whole cover as it grows, so the framing changes along
+ * with the move and lands on the cover as it is. The sharp cover fades in over it as soon as it is loaded,
+ * same framing. The page starts fading in a little before the ghost lands (`useProjectTransition`: the rest
+ * of the gallery is a `.stagger-item`, last). Never
  * with `prefers-reduced-motion` (the middleware drops the transition then), nor on a first load.
  */
 const props = defineProps<{
@@ -43,17 +45,11 @@ const coverItem = useTemplateRef('coverItem')
 const ghost = useTemplateRef('ghost')
 const ghostImage = useTemplateRef('ghostImage')
 
-/** The ghost image, in % of the ghost: the whole cover with the card crop filling the ghost, or the card image. */
-function getGhostImageBox(region?: ImageRegion) {
-    if (!region) return { top: '0%', left: '0%', width: '100%', height: '100%' }
-    return {
-        top: `${-region.y / region.height * 100}%`,
-        left: `${-region.x / region.width * 100}%`,
-        width: `${100 / region.width}%`,
-        height: `${100 / region.height}%`,
-    }
-}
-const ghostImageStyle = getGhostImageBox(flip?.cover?.region)
+/** The ghost image box, in % of the ghost: the card crop at first, the whole cover at the end. */
+const ghostImageStyle = getRegionBox(flip?.region)
+/** The cover as the page loads it, sharper than the card image: shown over it once loaded. */
+const sharpSrc = ref<string>()
+const isSharpLoaded = ref(false)
 
 // Wait for the cover to show before the ghost fades out, not longer than this
 const COVER_LOAD_TIMEOUT = 1000
@@ -80,6 +76,10 @@ onMounted(async () => {
 
     const ghostElement = ghost.value
     const coverElement = coverItem.value
+    const coverImage = coverElement.querySelector('img')
+    coverImage?.decode().then(() => {
+        sharpSrc.value = coverImage.currentSrc
+    }, () => {})
 
     // After the router scrolled to the top: the cover rect is final
     await nextTick()
@@ -91,14 +91,13 @@ onMounted(async () => {
     const timing = { duration: MOVE_DURATION, easing: MOVE_EASING, fill: 'forwards' } as const
     try {
         // The frame grows to the cover rect while the image in it opens from the card crop to the whole cover
-        ghostImage.value.animate([ghostImageStyle, getGhostImageBox()], timing)
+        ghostImage.value.animate([ghostImageStyle, getRegionBox()], timing)
         await ghostElement.animate([
             { top: `${top}px`, left: `${left}px`, width: `${width}px`, height: `${height}px` },
             { top: `${to.top}px`, left: `${to.left}px`, width: `${to.width}px`, height: `${to.height}px` },
         ], timing).finished
 
         // The cover, loaded and fully opaque under the ghost, then the ghost fades out: no dip in between
-        const coverImage = coverElement.querySelector('img')
         await Promise.race([coverImage?.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, COVER_LOAD_TIMEOUT))])
         isCoverHidden.value = false
         await ghostElement.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CROSSFADE_DURATION, fill: 'forwards' }).finished
@@ -159,13 +158,23 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
                 :class="$style.ghost"
                 :style="{ top: `${flip.rect.top}px`, left: `${flip.rect.left}px`, width: `${flip.rect.width}px`, height: `${flip.rect.height}px` }"
             >
-                <img
+                <span
                     ref="ghostImage"
-                    :src="flip.cover?.src ?? flip.src"
-                    alt=""
                     :class="$style['ghost-image']"
                     :style="ghostImageStyle"
                 >
+                    <img
+                        :src="flip.src"
+                        alt=""
+                    >
+                    <img
+                        v-if="sharpSrc"
+                        :src="sharpSrc"
+                        alt=""
+                        :class="isSharpLoaded && $style['ghost-sharp--loaded']"
+                        @load="isSharpLoaded = true"
+                    >
+                </span>
             </div>
         </li>
     </ul>
@@ -211,12 +220,31 @@ $gap: 12px;
     pointer-events: none;
 }
 
-// Its box is set in % of the ghost (see `getGhostImageBox`). `cover` keeps the ratio while the ghost and the
-// image don't grow at the same pace.
+// Its box is set in % of the ghost (`getRegionBox`): the card crop, then the whole cover. `cover` keeps the
+// ratio of the images while the ghost and their box don't grow at the same pace.
 .ghost-image {
     position: absolute;
-    max-width: none;
-    object-fit: cover;
+
+    img {
+        position: absolute;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        inset: 0;
+        object-fit: cover;
+    }
+
+    img + img {
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+}
+
+.ghost-sharp--loaded {
+    // Above `.ghost-image img + img`
+    .ghost-image & {
+        opacity: 1;
+    }
 }
 
 .media {

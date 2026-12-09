@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { getProjectView } from '~~/shared/project'
 import { getLandingCards } from '~/utils/motion/landing'
 import { getSpreadOffsets } from '~/utils/motion/spread'
 import type { SequenceProject } from '~/utils/project-sequence'
@@ -49,7 +48,6 @@ interface Landing {
     card?: DOMRect
 }
 
-const thumbnails = computed(() => props.projects.map(project => getProjectView(project).thumbnail))
 const landings = shallowRef<Landing[]>(props.projects.map((project, index) => ({ key: project.id, index })))
 
 function getElements() {
@@ -102,7 +100,7 @@ onMounted(async () => {
     // The overlay's own box, not the window: a classic scrollbar takes its width off the fixed overlay and
     // the strip, and the thumbnails would land off their cards by half of it
     const view = root.value.getBoundingClientRect()
-    const cards = Array.from(props.target?.querySelectorAll<HTMLElement>('li[data-index] img') ?? [], (image) => {
+    const cards = Array.from(props.target?.querySelectorAll<HTMLElement>('li[data-index] [data-project-thumbnail]') ?? [], (image) => {
         const rect = image.getBoundingClientRect()
         return { index: Number(image.closest<HTMLElement>('li')?.dataset.index), left: rect.left, width: rect.width, rect }
     })
@@ -161,13 +159,12 @@ onMounted(async () => {
                 :class="$style.item"
                 data-landing
             >
-                <VPrismicImage
-                    v-if="thumbnails[landing.index]"
-                    :field="thumbnails[landing.index]!"
+                <!-- Same image and sizes as the cards: one download, the same crop -->
+                <VProjectThumbnail
+                    :project="projects[landing.index]!"
                     :class="$style.image"
                     :sizes="IMAGE_SIZES"
                     loading="eager"
-                    alt=""
                 />
             </li>
         </ul>
@@ -204,9 +201,7 @@ $thumb-height: 56px;
 }
 
 .image {
-    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
 }
 </style>

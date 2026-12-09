@@ -31,6 +31,17 @@ export function getImageSizes(sizes: Partial<Record<ImageScreen, string>>) {
     }).join(' ')
 }
 
+/**
+ * `sizes` of an image shown `factor` times larger than its box (cropped by it): every length multiplied.
+ * @example scaleImageSizes({ xs: '90vw', md: '265px' }, 2) // { xs: '180vw', md: '530px' }
+ */
+export function scaleImageSizes(sizes: Partial<Record<ImageScreen, string>>, factor: number) {
+    return Object.fromEntries(Object.entries(sizes).map(([screen, size]) => [
+        screen,
+        size.replace(/^([\d.]+)(\w+)$/, (_, value: string, unit: string) => `${Math.ceil(Number(value) * factor)}${unit}`),
+    ])) as Partial<Record<ImageScreen, string>>
+}
+
 /** Image `sizes`: per breakpoint, completed by `getImageSizes`, or a NuxtImg `sizes` string kept as is. */
 export type ImageSizes = string | Partial<Record<ImageScreen, string>>
 
