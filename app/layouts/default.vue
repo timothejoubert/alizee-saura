@@ -29,7 +29,7 @@ const strip = useTemplateRef('strip')
         <VProjectStrip
             v-if="sequence.projects.length"
             ref="strip"
-            :class="[$style.strip, mode === 'about' && $style['strip--about']]"
+            :class="[$style.strip, mode === 'about' && $style['strip--about'], loader.isPointerIdle.value && $style['strip--idle']]"
             :projects="sequence.projects"
             :mode="mode"
             :hold="loader.isHolding.value"
@@ -112,6 +112,11 @@ const strip = useTemplateRef('strip')
 
 .strip--about {
     align-self: start;
+}
+
+// Until the pointer moves after the first-visit loader, see `useFirstVisitLoader`
+.strip--idle {
+    pointer-events: none;
 }
 
 .footer {

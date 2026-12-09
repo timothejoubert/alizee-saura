@@ -17,6 +17,12 @@ export function useFirstVisitLoader(hasProjects: () => boolean) {
     const isRunning = ref(false)
     /** The strip stands still from the start of the loader to its end: the thumbnails sit on its cards, also while they fade out. */
     const isHolding = ref(false)
+    /**
+     * The strip ignores the pointer from the start of the loader to the first move after it: a pointer left
+     * on the strip would hover a card as the overlay goes (the browser updates hover without any move),
+     * dimming the other cards and stopping the strip.
+     */
+    const isPointerIdle = ref(false)
 
     if (import.meta.server) {
         const everyVisit = useRuntimeConfig().public.features.loaderEveryVisit === true
@@ -44,6 +50,9 @@ export function useFirstVisitLoader(hasProjects: () => boolean) {
         reveal()
         isHolding.value = false
         isRunning.value = false
+        window.addEventListener('pointermove', () => {
+            isPointerIdle.value = false
+        }, { once: true })
     }
 
     onMounted(() => {
@@ -58,7 +67,8 @@ export function useFirstVisitLoader(hasProjects: () => boolean) {
 
         isHolding.value = true
         isRunning.value = true
+        isPointerIdle.value = true
     })
 
-    return { isRunning, isHolding, reveal, end }
+    return { isRunning, isHolding, isPointerIdle, reveal, end }
 }
