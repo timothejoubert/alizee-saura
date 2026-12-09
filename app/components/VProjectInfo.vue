@@ -61,7 +61,7 @@ $gap: 8px;
 
     display: grid;
     align-items: start;
-    padding: calc(var(--v-header-height, 65px) + $margin) $margin $margin;
+    padding: $margin;
     gap: $gap $margin;
     grid-template-columns: minmax(0, 1fr) auto;
 

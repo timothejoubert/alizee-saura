@@ -22,7 +22,7 @@ const links = computed(() => {
 /**
  * The project page actions, as menu labels: Close (back to the home, the strip recenters on the project left),
  * then Prev / Next. Desktop: a fixed right column, Close at the height of the title, Prev / Next at the bottom.
- * Mobile: Close at the top right, Prev / Next in a bar at the bottom.
+ * Mobile: Close at the top right, in the row of the sticky header, Prev / Next in a bar at the bottom.
  */
 </script>
 
@@ -84,6 +84,7 @@ $touch-target: 44px;
     }
 }
 
+// Mobile: in the row of the sticky header
 .close {
     position: fixed;
     z-index: 11;

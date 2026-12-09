@@ -65,14 +65,13 @@ const strip = useTemplateRef('strip')
     overflow-x: clip;
 }
 
-// A project page: the header stays on screen while the media scroll. On mobile it has its own background, the
-// logo would otherwise sit on the media; on desktop only its side items show, over the empty gutters.
+// A project page: the header sticks to the top, in the flow (the media start below it, not at the top of the
+// screen), above the fixed side columns of the project on desktop, which would cover its links. On mobile it
+// has its own background, the logo would otherwise sit on the media; on desktop only its side items show.
 .header--project {
-    position: fixed;
+    position: sticky;
     z-index: 10;
     top: 0;
-    right: 0;
-    left: 0;
     background-color: var(--theme-color-background);
 
     @include media('>=md') {
