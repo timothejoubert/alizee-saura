@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { VNav } from '#components'
 
-mockNuxtImport('usePrismicFetchDocument', () => async () => ({ data: ref(null) }))
+mockNuxtImport('useSettings', () => async () => ({ label: computed(() => '') }))
 
 async function mountNavAt(path: string) {
     return mountSuspended(VNav, { route: path })

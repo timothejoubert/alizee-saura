@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { getRoutePath, prismicRouteByName, prismicDocumentType } from '~~/shared/prismic-schema'
+import { getRoutePath, prismicRouteByName } from '~~/shared/prismic-schema'
 
-const { data: settings } = await usePrismicFetchDocument(prismicDocumentType.SETTINGS)
+const { label } = await useSettings()
 
 // Set explicitly so the state does not depend on how NuxtLink resolves the localized route
 const route = useRoute()
@@ -12,7 +12,6 @@ const props = defineProps<{
     project?: boolean
 }>()
 
-const label = computed(() => settings.value?.data?.label || '')
 const isChromeDimmed = useChromeDimmed()
 const isDimmed = computed(() => isChromeDimmed.value || props.project)
 </script>
