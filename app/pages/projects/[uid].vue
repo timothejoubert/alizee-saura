@@ -13,12 +13,13 @@ watch(() => route.params.uid, (uid) => {
 
 const view = computed(() => page.document && getProjectView(page.document))
 const project = computed(() => page.document?.data)
+const creativeWorkId = useSchemaOrgProject(view)
 </script>
 
 <template>
     <VPageWrapper
         :page="page"
-        :meta="{ schemaOrgType: 'ItemPage' }"
+        :meta="{ schemaOrgType: 'ItemPage', mainEntityId: creativeWorkId }"
     >
         <template v-if="project && view">
             <VProjectInfo
