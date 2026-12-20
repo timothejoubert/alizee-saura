@@ -6,6 +6,8 @@ import { ensureProtocol } from '~/utils/url'
 import { getSchemaOrgPrimaryImageId } from '~/utils/schema-org'
 import { getPrismicImage, resolvePrismicImage } from '~/utils/prismic/image'
 import { getPrismicMetaSource } from '#shared/prismic-meta'
+import { prismicDocumentType } from '#shared/prismic-schema'
+import { getProjectView } from '#shared/project'
 import { I18N_DEFAULT_LOCALE } from '~~/i18n/i18n'
 
 export interface PrismicMetaOptions {
@@ -23,12 +25,26 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
     const siteUrl = ensureProtocol(site.url)
     const generateImg = useImage()
     const route = useRoute()
+    const { t } = useI18n()
 
     const source = computed(() => doc.value ? getPrismicMetaSource(doc.value) : undefined)
 
     const title = computed(() => source.value?.title ? `${source.value.title} | ${site.name}` : options.fallbackTitle || site.name)
 
-    const description = computed(() => source.value?.description)
+    // Never empty: a project is described by its title and tags, any other page by the site
+    const description = computed(() => {
+        if (source.value?.description) return source.value.description
+
+        const document = doc.value
+        if (document?.type === prismicDocumentType.PROJECT_PAGE) {
+            const { title, tags } = getProjectView(document)
+            return tags.length
+                ? t('project.meta_description_tags', { title, tags: tags.join(', ') })
+                : t('project.meta_description', { title })
+        }
+
+        return t('site.meta_description')
+    })
 
     const image = computed(() => {
         const prismicImage = getPrismicImage(source.value?.image)
