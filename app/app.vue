@@ -17,6 +17,7 @@ const pageTransition = computed(() => transitionPhase.value === 'leaving' || tra
 
 <template>
     <NuxtRouteAnnouncer />
+    <NuxtLoadingIndicator color="var(--theme-color-overlay)" />
     <VSkipLink />
 
     <NuxtLayout>
