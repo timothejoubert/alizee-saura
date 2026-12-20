@@ -91,9 +91,8 @@ $gap: 8px;
 
 .link {
     grid-column: 2;
-
-    // Figma Links component: underlined on hover and focus
     justify-self: start;
+    color: var(--theme-color-on-background);
 
     @include text-link;
 

@@ -58,7 +58,7 @@ export default defineComponent({
 
 <style lang="scss" module>
 .icon {
-    margin-left: 0.2em;
-    vertical-align: -0.1em;
+    margin-left: 6px;
+    vertical-align: -3px;
 }
 </style>
