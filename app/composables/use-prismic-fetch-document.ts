@@ -27,7 +27,9 @@ export function usePrismicFetchDocument<Type extends PrismicDocumentType = Prism
 
         try {
             if (isPreview.value && documentId.value) {
-                return await prismicClient.getByID(documentId.value, prismicFetchOptions)
+                // Every fetch of the preview page sees the documentId: only the one of the previewed type keeps it
+                const previewed = await prismicClient.getByID(documentId.value, prismicFetchOptions)
+                if (previewed.type === prismicDocument) return previewed as ExtractPrismicDocument<Type>
             }
             if (uid && prismicDocument) {
                 // @ts-expect-error - prismicDocument is a generic string, getByUID expects a narrower literal type
