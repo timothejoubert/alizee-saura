@@ -34,6 +34,9 @@ export default defineNuxtConfig({
                 // No crossorigin: Prismic images are fetched as no-cors <img>, a CORS connection wouldn't be reused
                 { rel: 'preconnect', href: 'https://images.prismic.io' },
             ],
+            // Without JS no `load` listener ends VPrismicImage's blur-up. In the body: a <noscript> in the
+            // <head> breaks @nuxt/icon, which inserts its styles before a head node it no longer finds
+            noscript: [{ innerHTML: '<style>img[data-blur-up]{filter:none}</style>', tagPosition: 'bodyClose' }],
         },
     },
     css: ['~~/app/assets/scss/main.scss'],

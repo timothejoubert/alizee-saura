@@ -106,6 +106,18 @@ the video poster and the Open Graph image:
   (imgix's `auto=format` wins over `fm`), keeping `compress`.
 - Merge order: the params Prismic puts in the URL (`rect`, `auto`…), then
   `fit`, `format` and `quality`, then `modifiers`, which have the last word.
+- Blur-up (`blur-up`, default `true`): while the image loads, a 24 px wide
+  imgix copy of it shows as the `<img>` background, blurred with
+  `filter: blur(16px)` (`data-blur-up` attribute); on `load` or `error` the
+  background goes and the filter eases to none in 0.4 s (no transition with
+  `prefers-reduced-motion`). `clip-path: inset(0)` keeps the blur inside the
+  box. An image already loaded at mount (cached, or loaded before hydration)
+  skips it. A `<noscript>` style at the end of the body cancels the filter
+  without JS: in the `<head>` it breaks `@nuxt/icon`. Turned off with
+  `:blur-up="false"` where the image must show sharp at once (the project
+  cover, end of the strip → project transition). The placeholder is a CSS
+  background, so it isn't lazy: every placeholder of a page loads with it
+  (under 1 kB each). With art direction, it comes from the main field.
 
 Rendered element:
 

@@ -133,6 +133,7 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
                 :sizes="IMAGE_SIZES"
                 loading="eager"
                 fetchpriority="high"
+                :blur-up="false"
             />
         </li>
         <li

@@ -17,6 +17,7 @@ import type { PrismicImageOptions, PrismicImageSource, VPrismicImageProps } from
 const props = withDefaults(defineProps<VPrismicImageProps>(), {
     loading: 'lazy',
     fit: 'cover',
+    blurUp: true,
 })
 
 const slots = defineSlots<{
@@ -87,6 +88,41 @@ const sourceList = computed(() => (props.sources || []).flatMap(({ media, field,
     return source ? [{ media, ...source }] : []
 }))
 
+// Wide enough to keep the image's colors and shapes, light enough to weigh under 1 kB
+const PLACEHOLDER_WIDTH = 24
+
+const placeholderUrl = computed(() => {
+    if (!props.blurUp || !resolved.value) return undefined
+
+    const height = getHeightForWidth(PLACEHOLDER_WIDTH, resolved.value.width, resolved.value.height)
+    if (!height) return undefined
+
+    return $img(resolved.value.src, { ...resolved.value.modifiers, width: PLACEHOLDER_WIDTH, height }, { provider: 'imgix' })
+})
+
+// Rendered as loading by the server too, so the image never shows sharp then blurred at hydration
+const isLoading = ref(true)
+let imgElement: HTMLImageElement | undefined
+
+function setImgElement(instance: unknown) {
+    const element = (instance as { $el?: unknown } | null)?.$el
+
+    imgElement = element instanceof HTMLImageElement ? element : undefined
+}
+
+// An image loaded before hydration, or already cached, fired its `load` before any listener
+function checkComplete() {
+    if (imgElement?.complete) isLoading.value = false
+}
+
+onMounted(checkComplete)
+
+watch(() => resolved.value?.src, async () => {
+    isLoading.value = true
+    await nextTick()
+    checkComplete()
+})
+
 const copyrightText = computed(() => props.copyright ?? image.value?.copyright)
 const isPicture = computed(() => !!sourceList.value.length || !!slots.sources)
 const isFigure = computed(() => !!copyrightText.value || !!slots.caption)
@@ -129,9 +165,21 @@ const style = useCssModule()
 // Shared by the three layouts below (img, picture, figure)
 // NuxtImg is a generic component, which h() can't type: cast it
 const Img = () => {
-    const { class: className, ...rest } = imgProps.value as Record<string, unknown>
+    const { class: className, style: inlineStyle, onLoad, onError, ...rest } = imgProps.value as Record<string, unknown>
+    const isBlurred = !!placeholderUrl.value && isLoading.value
 
-    return h(NuxtImg as Component, { ...rest, class: [style.image, className] })
+    return h(NuxtImg as Component, {
+        ...rest,
+        'ref': setImgElement,
+        'class': [style.image, className],
+        // Removed once loaded: a transparent image would keep the blurred copy behind it
+        'style': [inlineStyle, isBlurred && { backgroundImage: `url("${placeholderUrl.value}")` }],
+        // Attribute rather than class: the <noscript> style in nuxt.config.ts targets it
+        'data-blur-up': isBlurred ? '' : undefined,
+        // An error ends the blur too, the image would stay blurred for good otherwise
+        'onLoad': [() => isLoading.value = false, onLoad],
+        'onError': [() => isLoading.value = false, onError],
+    })
 }
 const PictureSources = () => [
     ...sourceList.value.map(source => h('source', { key: source.media, ...source })),
@@ -172,6 +220,19 @@ const PictureSources = () => [
     height: var(--v-prismic-image-height, auto);
     background-color: var(--v-prismic-image-placeholder, transparent);
     object-fit: var(--v-prismic-image-object-fit, initial);
+    // Keeps the blur inside the box: filter applies before clipping
+    clip-path: inset(0);
+
+    &[data-blur-up] {
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        filter: blur(16px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: filter 0.4s ease-out;
+    }
 }
 
 .caption {

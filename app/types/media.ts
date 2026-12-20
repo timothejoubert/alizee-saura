@@ -84,6 +84,11 @@ export interface VPrismicImageProps extends PrismicMediaBaseProps<PrismicImageFi
     sources?: PrismicImageSource[]
     /** Overrides the field's copyright; `""` hides it. */
     copyright?: string
+    /**
+     * Default `true`: a tiny blurred copy of the image shows while it loads, then the image comes into
+     * focus. `false` where the image must show sharp at once (the end of a transition from another image).
+     */
+    blurUp?: boolean
 }
 
 export interface PrismicVideoTrack {
