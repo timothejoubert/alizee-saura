@@ -219,9 +219,10 @@ const PictureSources = () => [
     max-width: 100%;
     height: var(--v-prismic-image-height, auto);
     background-color: var(--v-prismic-image-placeholder, transparent);
-    object-fit: var(--v-prismic-image-object-fit, initial);
+
     // Keeps the blur inside the box: filter applies before clipping
     clip-path: inset(0);
+    object-fit: var(--v-prismic-image-object-fit, initial);
 
     &[data-blur-up] {
         background-position: center;
