@@ -58,3 +58,24 @@ type ImageOptionKey = typeof IMAGE_OPTION_KEYS[number]
 export function pickImageOptions<Options extends Partial<Record<ImageOptionKey, unknown>>>(options: Options) {
     return Object.fromEntries(IMAGE_OPTION_KEYS.map(key => [key, options[key]])) as Pick<Options, ImageOptionKey>
 }
+
+/**
+ * `srcset` (width descriptors) without the candidates wider than `maxWidth`, the widest the image can be
+ * served without upscaling: imgix upscales, so a larger candidate is a heavier file of the same pixels.
+ * When candidates are dropped, one at `maxWidth` takes their place (`getSrc` builds its URL), so the
+ * largest screens still get the whole image. A density (`x`) srcset is returned as is.
+ */
+export function limitSrcset(srcset: string, maxWidth: number, getSrc: (width: number) => string) {
+    const candidates = srcset.split(/,\s+/).map((candidate) => {
+        const [src = '', descriptor = ''] = candidate.trim().split(/\s+/)
+
+        return { src, width: descriptor.endsWith('w') ? Number.parseInt(descriptor) : Number.NaN }
+    })
+    if (!maxWidth || candidates.some(({ width }) => Number.isNaN(width))) return srcset
+
+    const kept = candidates.filter(({ width }) => width <= maxWidth)
+    if (kept.length === candidates.length) return srcset
+    if (kept.at(-1)?.width !== maxWidth) kept.push({ src: getSrc(maxWidth), width: maxWidth })
+
+    return kept.map(({ src, width }) => `${src} ${width}w`).join(', ')
+}

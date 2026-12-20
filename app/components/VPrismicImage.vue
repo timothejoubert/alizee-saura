@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import type { Component } from 'vue'
 import { NuxtImg } from '#components'
-import { pickImageOptions, toImageSizes } from '~/utils/media/image'
-import { getPrismicImage, resolvePrismicImage } from '~/utils/prismic/image'
+import { getHeightForWidth } from '~/utils/media/aspect-ratio'
+import { limitSrcset, pickImageOptions, toImageSizes } from '~/utils/media/image'
+import { getMaxImageWidth, getPrismicImage, resolvePrismicImage, type PrismicImage, type ResolvedPrismicImage } from '~/utils/prismic/image'
 import type { PrismicImageOptions, PrismicImageSource, VPrismicImageProps } from '~/types/media'
 
 /**
@@ -31,6 +32,30 @@ const $img = useImage()
 const image = computed(() => getPrismicImage(props.field))
 const resolved = computed(() => image.value && resolvePrismicImage(image.value, props))
 
+/** `srcset` and `sizes` of a resolved image, without the candidates wider than its source (see limitSrcset). */
+function getSrcset(image: PrismicImage, resolved: ResolvedPrismicImage, options: Pick<PrismicImageOptions, 'sizes' | 'densities' | 'preset'>) {
+    const { src } = resolved
+    // NuxtImg applies the default quality itself; $img.getSizes and $img don't
+    const modifiers = { ...resolved.modifiers, quality: resolved.modifiers.quality ?? $img.options.quality }
+    const { srcset, sizes } = $img.getSizes(src, {
+        sizes: toImageSizes(options.sizes),
+        densities: options.densities,
+        preset: options.preset,
+        provider: 'imgix',
+        modifiers,
+    })
+    const maxWidth = getMaxImageWidth(image, resolved)
+    if (!maxWidth) return { srcset, sizes }
+
+    const getSrc = (width: number) => $img(src, {
+        ...modifiers,
+        width,
+        height: getHeightForWidth(width, resolved.width, resolved.height),
+    }, { provider: 'imgix' })
+
+    return { srcset: limitSrcset(srcset, maxWidth, getSrc), sizes }
+}
+
 function getInheritedOptions(options: PrismicImageOptions): PrismicImageOptions {
     return {
         ...pickImageOptions(props),
@@ -50,16 +75,10 @@ function getSource(field: unknown, options: Omit<PrismicImageSource, 'media' | '
     const { view: _view, ...rest } = options
     const merged = getInheritedOptions(rest)
     // Width and height aren't inherited: each view or field keeps its own ratio unless given one
-    const { src, width, height, modifiers } = resolvePrismicImage(source, { ...merged, width: rest.width, height: rest.height })
-    const { srcset, sizes } = $img.getSizes(src, {
-        sizes: toImageSizes(merged.sizes),
-        densities: merged.densities,
-        preset: merged.preset,
-        provider: 'imgix',
-        modifiers,
-    })
+    const resolvedSource = resolvePrismicImage(source, { ...merged, width: rest.width, height: rest.height })
+    const { srcset, sizes } = getSrcset(source, resolvedSource, merged)
 
-    return { srcset, sizes, width, height }
+    return { srcset, sizes, width: resolvedSource.width, height: resolvedSource.height }
 }
 
 const sourceList = computed(() => (props.sources || []).flatMap(({ media, field, ...options }) => {
@@ -96,6 +115,9 @@ const imgProps = computed(() => {
         quality: resolved.value.modifiers.quality,
         provider: 'imgix' as const,
         modifiers: resolved.value.modifiers,
+        // Overrides NuxtImg's own srcset (its attributes come last). No `placeholder` prop is used here:
+        // NuxtImg would leave the srcset out until the placeholder loads, this one never.
+        srcset: getSrcset(image.value, resolved.value, props).srcset,
         ...imgAttrs,
         // The outermost element takes class and style
         ...(isPicture.value || isFigure.value ? {} : rootAttrs.value),

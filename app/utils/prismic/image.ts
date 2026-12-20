@@ -128,3 +128,13 @@ export function resolvePrismicImage(image: PrismicImage, options: PrismicImageRe
 
     return { src: image.src, width, height, modifiers }
 }
+
+/**
+ * Widest a resolved image can be served without upscaling: the source width, or less when the resolved
+ * ratio crops the source in height. Undefined when the dimensions are unknown.
+ */
+export function getMaxImageWidth(image: PrismicImage, resolved: ResolvedPrismicImage) {
+    if (!image.width || !image.height || !resolved.width || !resolved.height) return undefined
+
+    return Math.floor(Math.min(image.width, image.height * resolved.width / resolved.height))
+}

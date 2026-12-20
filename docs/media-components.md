@@ -99,6 +99,9 @@ the video poster and the Open Graph image:
   ratio; none keeps its size. Size goes through `width`/`height`, never
   `modifiers`.
 - `fit` defaults to `cover` (imgix `fit=crop`).
+- `srcset` (`<img>` and `<source>`) never goes past the source: imgix upscales, so
+  wider candidates are dropped and one at the source width replaces them
+  (`limitSrcset`, `getMaxImageWidth`). The default `quality` is applied too.
 - `format` sets `fm` and drops `format` from Prismic's `auto=compress,format`
   (imgix's `auto=format` wins over `fm`), keeping `compress`.
 - Merge order: the params Prismic puts in the URL (`rect`, `auto`…), then

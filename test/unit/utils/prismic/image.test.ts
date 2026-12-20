@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getImgixSource, resolvePrismicImage, type PrismicImage } from '~/utils/prismic/image'
+import { getImgixSource, getMaxImageWidth, resolvePrismicImage, type PrismicImage } from '~/utils/prismic/image'
 
 // A 2400 × 1200 (2 / 1) Prismic image, with the params Prismic puts in its URLs
 const image: PrismicImage = {
@@ -123,5 +123,25 @@ describe('resolvePrismicImage', () => {
 
             expect(Object.values(modifiers)).not.toContain(undefined)
         })
+    })
+})
+
+describe('getMaxImageWidth', () => {
+    it('is the source width at its own ratio', () => {
+        expect(getMaxImageWidth(image, resolvePrismicImage(image))).toBe(2400)
+    })
+
+    it('is narrower when a taller ratio crops the source in width', () => {
+        // 1 / 1 out of 2400 × 1200: 1200 px high at most, so 1200 px wide
+        expect(getMaxImageWidth(image, resolvePrismicImage(image, { width: 500, height: 500 }))).toBe(1200)
+    })
+
+    it('is the source width when a wider ratio crops it in height', () => {
+        expect(getMaxImageWidth(image, resolvePrismicImage(image, { width: 400, height: 100 }))).toBe(2400)
+    })
+
+    it('is undefined without dimensions', () => {
+        const unknown = { ...image, width: undefined, height: undefined }
+        expect(getMaxImageWidth(unknown, resolvePrismicImage(unknown))).toBeUndefined()
     })
 })
