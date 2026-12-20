@@ -11,8 +11,10 @@
 :where([contenteditable]:not([contenteditable="false"])) {
     -webkit-line-break: after-white-space;
     overflow-wrap: break-word;
+    /* stylelint-disable property-no-deprecated -- the reset unsets them: contenteditable needs them back */
     -moz-user-modify: read-write;
     -webkit-user-modify: read-write;
+    /* stylelint-enable property-no-deprecated */
     user-select: auto;
 }
 

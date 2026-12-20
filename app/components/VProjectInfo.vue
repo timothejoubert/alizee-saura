@@ -90,9 +90,9 @@ $gap: 8px;
 }
 
 .link {
+    color: var(--theme-color-on-background);
     grid-column: 2;
     justify-self: start;
-    color: var(--theme-color-on-background);
 
     @include text-link;
 
