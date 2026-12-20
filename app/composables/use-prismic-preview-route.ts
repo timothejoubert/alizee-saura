@@ -13,7 +13,8 @@ export function usePrismicPreviewRoute() {
         // Preview page redirect to targeted page with queries
         const hasQueries = !!documentId.value && !!token.value && !!websitePreviewId.value
 
-        return route.path.includes(`${previewPath}`) || hasQueries
+        // The preview page itself, not any path containing its name (`/projets/preview-app`)
+        return route.path.replace(/\/$/, '') === previewPath || hasQueries
     })
 
     return { isPreview, documentId, token, websitePreviewId }
