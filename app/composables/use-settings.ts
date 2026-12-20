@@ -9,7 +9,7 @@ import { prismicDocumentType } from '~~/shared/prismic-schema'
 export async function useSettings() {
     const { client, fetchOptions } = usePrismicRequest()
 
-    const { data } = await useAsyncData('settings', () => client.getSingle(prismicDocumentType.SETTINGS, fetchOptions), {
+    const { data } = await useAsyncData('settings', () => client.getSingle(prismicDocumentType.SETTINGS, fetchOptions.value), {
         getCachedData: getCachedPayload,
         dedupe: 'defer',
         deep: false,

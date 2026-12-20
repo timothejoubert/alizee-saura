@@ -16,10 +16,10 @@ export function useProjectSequence() {
 
     const { data } = useAsyncData<HomePageDocument>(key, async () => {
         if (previewId) {
-            const previewed = await prismicClient.getByID(previewId, fetchOptions)
+            const previewed = await prismicClient.getByID(previewId, fetchOptions.value)
             if (previewed.type === prismicDocumentType.HOME_PAGE) return previewed as HomePageDocument
         }
-        return await prismicClient.getSingle(prismicDocumentType.HOME_PAGE, fetchOptions)
+        return await prismicClient.getSingle(prismicDocumentType.HOME_PAGE, fetchOptions.value)
     }, {
         getCachedData: getCachedPayload,
         dedupe: 'defer',

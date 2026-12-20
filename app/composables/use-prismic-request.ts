@@ -8,13 +8,14 @@ export function getCachedPayload(key: string, nuxtApp: NuxtApp) {
     return nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key]
 }
 
-/** What every Prismic fetch of the site shares: the client and its locale and broken link options. */
+/** What every Prismic fetch shares: the client and its locale and broken link options. */
 export function usePrismicRequest() {
     const client = usePrismic().client
     const { fetchLocaleOption } = useLocale()
 
     return {
         client,
-        fetchOptions: { ...fetchLocaleOption.value, brokenRoute: PRISMIC_BROKEN_ROUTE },
+        // Computed: follows a locale switch
+        fetchOptions: computed(() => ({ ...fetchLocaleOption.value, brokenRoute: PRISMIC_BROKEN_ROUTE })),
     }
 }

@@ -14,7 +14,7 @@ export function usePrismicFetchDocumentListing(
 
     // Route resolution comes from the client config (nuxt.config.ts `prismic.clientConfig.routes`).
     const fetchOptions = computed(() => ({
-        ...requestOptions,
+        ...requestOptions.value,
         ...toValue(options),
     }))
 
