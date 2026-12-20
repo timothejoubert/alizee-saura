@@ -1,7 +1,7 @@
 <script lang="ts">
 import { h, type PropType } from 'vue'
 import type { NuxtLinkProps } from '#app/components/nuxt-link'
-import { NuxtLink } from '#components'
+import { NuxtLink, VIcon } from '#components'
 import { type PossibleRouteReference, useLinkResolver } from '~/composables/use-link-resolver'
 
 export const vPrismicLinkProps = {
@@ -17,6 +17,7 @@ export default defineComponent({
     setup(props, { attrs, slots }) {
         const { isRelative, isExternal, url } = useLinkResolver(props.to)
         const { t } = useI18n()
+        const $style = useCssModule()
 
         const attributes = computed(() => {
             const result: Record<string, unknown> = { ...attrs, ...props.nuxtLinkProps }
@@ -46,9 +47,18 @@ export default defineComponent({
 
             return h(NuxtLink, attributes.value, () => [
                 slots.default ? slots.default() : (typeof props.label === 'string' && props.label) || '',
+                // No whitespace before the icon, so it never wraps alone onto the next line
+                opensNewWindow.value && h(VIcon, { name: 'icon:ArrowMDUpRight', class: $style.icon }),
                 opensNewWindow.value && h('span', { class: 'visually-hidden' }, ` (${t('link.new_window')})`),
             ])
         }
     },
 })
 </script>
+
+<style lang="scss" module>
+.icon {
+    margin-left: 0.2em;
+    vertical-align: -0.1em;
+}
+</style>
