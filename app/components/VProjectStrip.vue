@@ -89,12 +89,13 @@ function onFocusIn(event: FocusEvent) {
             :inert-items="mode === 'about'"
         >
             <template #item="{ item, active, clone, index }">
+                <!-- Priority only when shown: hidden on a project page, an eager card is still fetched, against the cover -->
                 <VProjectCard
                     :class="$style.card"
                     :project="item"
                     :active="active"
                     :clone="clone"
-                    :priority="index === 0 && !clone"
+                    :priority="index === 0 && !clone && (mode === 'home' || mode === 'about')"
                     @pointerenter="onPointerEnter"
                     @pointerleave="isCardHovered = false"
                     @focusin="onFocusIn"
