@@ -15,6 +15,9 @@ the conventions in `../home/docs/`.
   the starter.
 - Debugging Prismic, rendering, deploy or a11y: check
   `../home/docs/learnings.md` first; add an entry there when a fix cost time.
+- Baseline target: Widely available. A newer feature needs a fallback or
+  progressive enhancement (see "Platform first" in
+  `../home/docs/front-conventions.md`).
 
 ## Site specifics
 
