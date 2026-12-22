@@ -341,6 +341,7 @@ async function toggleBackground() {
     cursor: pointer;
     font-size: 20px;
     place-self: center;
+    z-index: 2;
 
     &[aria-disabled='true'] {
         cursor: progress;
