@@ -4,6 +4,7 @@ import { VProjectGallery } from '#components'
 
 const emptyImage = { url: null, alt: null, copyright: null, dimensions: { width: null, height: null }, id: null, edit: { x: 0, y: 0, zoom: 1, background: 'transparent' } }
 const emptyEmbed = {}
+const image = { ...emptyImage, id: 'poster', url: 'https://images.prismic.io/repo/poster.jpg?auto=compress,format', dimensions: { width: 1000, height: 1000 } }
 const vimeo = { embed_url: 'https://vimeo.com/123456789', type: 'video', provider_name: 'Vimeo', html: '<iframe></iframe>', width: 1920, height: 800, title: 'Film' }
 
 describe('VProjectGallery', () => {
@@ -27,5 +28,16 @@ describe('VProjectGallery', () => {
 
         expect(wrapper.find('button').attributes('aria-label') || wrapper.find('button').text()).toContain('Film')
         expect(wrapper.find('iframe').exists()).toBe(false)
+    })
+
+    it('shows the image as the thumbnail of the video, in a box at the video ratio', async () => {
+        const wrapper = await mountSuspended(VProjectGallery, {
+            props: { items: [{ image, video: vimeo }] as never },
+        })
+
+        expect(wrapper.findAll('li')).toHaveLength(1)
+        expect(wrapper.find('button').exists()).toBe(true)
+        expect(wrapper.find('img').attributes('src')).toContain('poster.jpg')
+        expect(wrapper.find('li > div').attributes('style')).toContain('1920 / 800')
     })
 })

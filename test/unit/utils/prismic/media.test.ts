@@ -29,7 +29,7 @@ describe('getVideoBoxRatio', () => {
     const youtube = parsePrismicVideoMedia(embed)
     const vimeo = parsePrismicVideoMedia({ embed_url: 'https://vimeo.com/76979871', html: '<iframe></iframe>', width: 640, height: 360 })
     const short = parsePrismicVideoMedia({ embed_url: 'https://www.youtube.com/shorts/1myVmc3mNtU', html: '<iframe></iframe>', width: 200, height: 150 })
-    const youtubeSized = parsePrismicVideoMedia({ ...embed, width: 200, height: 150 })
+    const youtubeSized = parsePrismicVideoMedia({ ...embed, width: 200, height: 113 })
 
     it('takes width + height first', () => {
         expect(getVideoBoxRatio(vimeo, { width: 4, height: 3 }, { width: 1, height: 1 })).toBe('4 / 3')
@@ -39,8 +39,12 @@ describe('getVideoBoxRatio', () => {
         expect(getVideoBoxRatio(vimeo, {})).toBe('640 / 360')
     })
 
-    it('never takes YouTube\'s oEmbed dimensions (its thumbnail\'s)', () => {
-        expect(getVideoBoxRatio(youtubeSized, {}, { width: 16, height: 9 })).toBe('16 / 9')
+    it('takes a YouTube embed\'s dimensions over the poster\'s', () => {
+        expect(getVideoBoxRatio(youtubeSized, {}, { width: 4, height: 5 })).toBe('200 / 113')
+    })
+
+    it('takes the poster\'s dimensions when the embed has none', () => {
+        expect(getVideoBoxRatio(youtube, {}, { width: 4, height: 5 })).toBe('4 / 5')
     })
 
     it('is 9 / 16 for a YouTube Short', () => {

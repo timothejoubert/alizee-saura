@@ -44,8 +44,8 @@ describe('getVideoBoxRatio', () => {
         expect(ratioOf(embedField('https://vimeo.com/123456789', { width: 1920, height: 800 }))).toBe('1920 / 800')
     })
 
-    it('ignores the oEmbed dimensions of YouTube, which are its thumbnail\'s', () => {
-        expect(ratioOf(embedField('https://www.youtube.com/watch?v=dQw4w9WgXcQ', { width: 200, height: 150 }))).toBeUndefined()
+    it('uses the oEmbed width and height of a YouTube video', () => {
+        expect(ratioOf(embedField('https://www.youtube.com/watch?v=dQw4w9WgXcQ', { width: 200, height: 113 }))).toBe('200 / 113')
     })
 
     it('is vertical for a YouTube Short', () => {

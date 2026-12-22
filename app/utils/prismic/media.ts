@@ -34,9 +34,9 @@ interface Dimensions {
 /**
  * CSS ratio of a video box, set at server render and never changed afterwards (no layout shift). First known of:
  * - the `width` + `height` props;
- * - the video's, when known in advance: the embed's dimensions (provider html, Vimeo; YouTube's oEmbed ones
- *   are its thumbnail's, 200 × 150), 9 / 16 for a YouTube Short;
- * - the poster image's (YouTube's own thumbnail is a 4 / 3 image with baked-in bars: never used);
+ * - the video's, when known in advance: 9 / 16 for a YouTube Short (its oEmbed dimensions can be 200 × 150),
+ *   else the embed's dimensions (YouTube: 200 × 113 for a 16 / 9 video, its `thumbnail_*` ones are always 4 / 3);
+ * - the poster image's;
  * - else undefined: the CSS default, 16 / 9.
  */
 export function getVideoBoxRatio(media: PrismicVideoMedia | undefined, size: Dimensions, poster?: Dimensions) {
@@ -44,8 +44,7 @@ export function getVideoBoxRatio(media: PrismicVideoMedia | undefined, size: Dim
     if (propRatio) return propRatio
 
     const embed = media?.kind === 'embed' ? media.embed : undefined
-    if (embed?.html || embed?.source?.platform === 'vimeo') return getAspectRatio(embed.width, embed.height)
     if (embed?.source?.vertical) return '9 / 16'
 
-    return getAspectRatio(poster?.width, poster?.height)
+    return getAspectRatio(embed?.width, embed?.height) || getAspectRatio(poster?.width, poster?.height)
 }

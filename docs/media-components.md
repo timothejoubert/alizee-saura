@@ -20,10 +20,10 @@ tracked in https://github.com/timothejoubert/prismic-nuxt-4-starter/issues/1.
 
   Default ratio: the field's dimensions for an image. For a video, the box
   ratio is set at server render and never changes afterwards (no layout
-  shift), first known of: the video's when known in advance (embed dimensions
-  for the other-provider html and Vimeo, 9 / 16 for a YouTube Short), the
-  `poster` image's, else 16 / 9. YouTube's oEmbed dimensions (200 × 150) and
-  its own thumbnail (4 / 3 with baked-in bars) are never used. A video of
+  shift), first known of: the video's when known in advance (9 / 16 for a
+  YouTube Short, else the embed dimensions), the `poster` image's, else 16 / 9.
+  A `poster` of another ratio is cropped to the box. The dimensions of YouTube's
+  own thumbnail (4 / 3 with baked-in bars) are never used. A video of
   another ratio plays whole inside the box (skin `contain`, bars); a
   background video fills it (`cover`); a file's first-frame thumbnail is
   shown whole (`contain`).

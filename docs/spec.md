@@ -149,7 +149,8 @@ legal notice, the availability status and her contact links.
   (optional link) with a free `link_label`; `cover` (image, required) with
   a responsive view `thumbnail` at 3:2 that Alizée crops herself; `gallery`
   (repeatable group): each item is either an `image` or a `video` (embed
-  field, Vimeo or YouTube); SEO fields (meta title, description), share
+  field, Vimeo or YouTube), the `image` being the video's thumbnail when
+  both are filled; SEO fields (meta title, description), share
   image falling back to the cover.
 - **`home_page`** (singleton): `projects`, a repeatable group of content
   relationships to `project_page`. Its order is the single source for the

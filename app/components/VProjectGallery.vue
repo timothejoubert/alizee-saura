@@ -108,13 +108,13 @@ onMounted(async () => {
     end()
 })
 
-// One media per item, its video when it has one, else its image. An item with neither renders no row:
-// an empty row would still take its gap. An image that is the cover asset is skipped: the cover already
-// opens the column, and editors tend to add it to the gallery too.
+// One media per item: its video when it has one, with its image as the thumbnail, else its image. An item
+// with neither renders no row: an empty row would still take its gap. An image that is the cover asset is
+// skipped: the cover already opens the column, and editors tend to add it to the gallery too.
 const medias = computed(() => props.items
-    .map(item => item.video?.embed_url ? item.video : item.image)
-    .filter(field => parsePrismicMedia(field))
-    .filter(field => !props.cover?.id || !('id' in field) || field.id !== props.cover.id))
+    .map(({ video, image }) => video?.embed_url ? { field: video, poster: image } : { field: image })
+    .filter(({ field }) => parsePrismicMedia(field))
+    .filter(({ field }) => !props.cover?.id || !('id' in field) || field.id !== props.cover.id))
 
 // The column is 40.9vw from 768px (see --v-project-column-width) and the viewport minus margins below
 const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
@@ -137,7 +137,7 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
             />
         </li>
         <li
-            v-for="(field, index) in medias"
+            v-for="({ field, poster }, index) in medias"
             :key="index"
             class="stagger-item"
             :style="{ '--stagger': 5 }"
@@ -148,6 +148,7 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
                 :class="$style.media"
                 :sizes="IMAGE_SIZES"
                 loading="lazy"
+                :video-props="{ poster }"
             />
         </li>
         <li
