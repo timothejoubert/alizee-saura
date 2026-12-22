@@ -333,16 +333,23 @@ async function toggleBackground() {
 
 .play {
     display: flex;
-    padding: 12px;
+    padding: 8px;
     border: none;
     border-radius: 50%;
-    background-color: var(--theme-color-background, #fff);
+    color: var(--theme-color-background);
+    background-color: var(--theme-color-on-background);
     cursor: pointer;
     font-size: 20px;
     place-self: center;
 
     &[aria-disabled='true'] {
         cursor: progress;
+    }
+
+    &::before {
+        position: absolute;
+        content: '';
+        inset: 0;
     }
 }
 
