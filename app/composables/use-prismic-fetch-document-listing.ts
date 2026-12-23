@@ -21,13 +21,7 @@ export function usePrismicFetchDocumentListing(
     const key = `documents-${prismicDocument}-${generateHashFromObject(fetchOptions.value)}`
 
     return useAsyncData(key, () => prismicClient.getAllByType(prismicDocument, fetchOptions.value), {
-        // Only reuse cached data for the component's initial fetch, not for `watch`-triggered
-        // refetches: otherwise changing `fetchOptions` (e.g. a sort ordering) would re-serve the
-        // stale cached list instead of actually refetching.
-        getCachedData: (key, nuxtApp, ctx) => {
-            if (ctx.cause !== 'initial') return undefined
-            return getCachedPayload(key, nuxtApp)
-        },
+        getCachedData: getCachedPayload,
         deep: false,
         watch: [fetchOptions],
     })
