@@ -169,8 +169,14 @@ Autoplay, muted, loop, `playsinline` and a pause button. It starts even with
 `prefers-reduced-motion`: the pause button is the RGAA 13.8 control, and a
 decorative loop is part of the design.
 
+- It plays only while visible in the viewport and pauses when it leaves it.
+  A visitor's pause is kept when they scroll back.
+- The toggle sits at the bottom right, like the facade's play button. On a
+  device with hover it shows on hover or keyboard focus only; on touch it
+  stays visible.
+
 - Video file: plain native `<video>`, no Video.js (no controls to show).
-- YouTube / Vimeo: Video.js loaded when the player nears the viewport, still
+- YouTube / Vimeo: Video.js loaded when the player enters the viewport, still
   through nocookie / `dnt`. Accepted trade-off: the provider is contacted on
   display, without a click.
 

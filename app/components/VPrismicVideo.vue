@@ -14,7 +14,8 @@ import type { VPrismicVideoProps } from '~/types/media'
  * Default: a server-rendered thumbnail and a play button; Video.js (or the provider html) only loads on
  * click. Before it, only the embed thumbnail image comes from the provider (a `poster` avoids it).
  * `background`: decorative muted loop with a pause button (RGAA 13.8), started even with reduced motion.
- * A file plays in a plain `<video>`; YouTube and Vimeo load when the player nears the viewport.
+ * It plays only while visible in the viewport. A file plays in a plain `<video>`; YouTube and Vimeo load
+ * when the player enters the viewport.
  */
 const props = withDefaults(defineProps<VPrismicVideoProps>(), {
     loading: 'lazy',
@@ -94,32 +95,41 @@ async function play() {
 }
 
 // Background: the pause button is the RGAA 13.8 control, so reduced motion doesn't block autoplay
-async function startBackgroundEmbed() {
-    if (isActive.value || isLoading.value) return
-    isLoading.value = true
-    if (platform.value) await loadVideojsEmbedMedia(platform.value)
-    isActive.value = true
-    isLoading.value = false
+const isVisible = ref(false)
+// Paused with the button: scrolling back to the video doesn't restart it
+let isPausedByUser = false
+
+async function startBackground() {
+    if (platform.value && !isActive.value) {
+        if (isLoading.value) return
+        isLoading.value = true
+        await loadVideojsEmbedMedia(platform.value)
+        isActive.value = true
+        isLoading.value = false
+        // The embed starts by itself (`autoplay`)
+        return
+    }
+
+    backgroundMedia.value?.play()?.catch(() => {})
 }
 
-onMounted(() => {
-    if (isBackground.value && video.value) backgroundMedia.value?.play().catch(() => {})
+// Plays only while on screen; YouTube / Vimeo aren't contacted before
+useIntersectionObserver(() => isBackground.value ? root.value : null, (entries) => {
+    isVisible.value = !!entries.at(-1)?.isIntersecting
+    if (!isVisible.value) backgroundMedia.value?.pause()
+    else if (!isPausedByUser) startBackground()
 })
 
-// YouTube / Vimeo background: load the provider once the player nears the viewport
-const observed = computed(() => isBackground.value && platform.value ? root.value : null)
-const { stop: stopObserver } = useIntersectionObserver(observed, ([entry]) => {
-    if (!entry?.isIntersecting) return
-    stopObserver()
-    startBackgroundEmbed()
-}, { rootMargin: '200px' })
+function onBackgroundPlay() {
+    isPaused.value = false
+    // An embed that finished loading after the visitor scrolled past it
+    if (!isVisible.value) backgroundMedia.value?.pause()
+}
 
-async function toggleBackground() {
-    // Clicked before the player neared the viewport: load the embed now
-    if (platform.value && !isActive.value) return startBackgroundEmbed()
-
-    if (backgroundMedia.value?.paused) backgroundMedia.value.play().catch(() => {})
-    else backgroundMedia.value?.pause()
+function toggleBackground() {
+    isPausedByUser = !isPaused.value
+    if (isPausedByUser) backgroundMedia.value?.pause()
+    else startBackground()
 }
 </script>
 
@@ -174,7 +184,7 @@ async function toggleBackground() {
                 playsinline
                 preload="metadata"
                 aria-hidden="true"
-                @play="isPaused = false"
+                @play="onBackgroundPlay"
                 @pause="isPaused = true"
             >
                 <source
@@ -192,7 +202,7 @@ async function toggleBackground() {
                 loop
                 playsinline
                 aria-hidden="true"
-                @play="isPaused = false"
+                @play="onBackgroundPlay"
                 @pause="isPaused = true"
             />
             <vimeo-video
@@ -205,12 +215,12 @@ async function toggleBackground() {
                 loop
                 playsinline
                 aria-hidden="true"
-                @play="isPaused = false"
+                @play="onBackgroundPlay"
                 @pause="isPaused = true"
             />
             <button
                 type="button"
-                :class="$style.toggle"
+                :class="[$style.button, $style.toggle]"
                 :aria-busy="isLoading || undefined"
                 @click="toggleBackground"
             >
@@ -222,7 +232,7 @@ async function toggleBackground() {
         <button
             v-else-if="!isActive"
             type="button"
-            :class="$style.play"
+            :class="[$style.button, $style.play]"
             :aria-disabled="isLoading || undefined"
             :aria-busy="isLoading || undefined"
             @click="play"
@@ -297,7 +307,7 @@ async function toggleBackground() {
     background-color: var(--v-prismic-video-background, #000);
 
     // One cell the size of the box: a thumbnail of another ratio must not stretch the row (it would
-    // offset the centered play button), it is cropped by object-fit instead
+    // offset the play button), it is cropped by object-fit instead
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 
     // Thumbnail, media and buttons stack in the same cell
@@ -331,22 +341,31 @@ async function toggleBackground() {
     }
 }
 
-.play {
+// Play button of the thumbnail and pause toggle of the background: same look, same place
+.button {
+    z-index: 2;
     display: flex;
-    padding: 8px;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     border: none;
     border-radius: 50%;
-    color: var(--theme-color-background);
+    margin: 12px;
     background-color: var(--theme-color-on-background);
+    color: var(--theme-color-background);
     cursor: pointer;
     font-size: 20px;
-    place-self: center;
-    z-index: 2;
+    place-self: end;
+}
 
+.play {
     &[aria-disabled='true'] {
         cursor: progress;
     }
 
+    // The whole thumbnail is clickable
     &::before {
         position: absolute;
         content: '';
@@ -354,18 +373,16 @@ async function toggleBackground() {
     }
 }
 
+// Touch screens have no hover: the toggle stays visible there
 .toggle {
-    display: flex;
-    width: 1.5em;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 50%;
-    margin: 12px;
-    aspect-ratio: 1;
-    background-color: var(--theme-color-background, #fff);
-    cursor: pointer;
-    font-size: 16px;
-    place-self: end start;
+    @media (hover: hover) {
+        opacity: 0;
+        transition: opacity 0.2s;
+
+        .root:hover &,
+        &:focus-visible {
+            opacity: 1;
+        }
+    }
 }
 </style>
