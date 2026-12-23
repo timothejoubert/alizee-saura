@@ -54,6 +54,15 @@
                 "placeholder": "Leave empty if the item is an image"
               },
               "type": "Embed"
+            },
+            "autoplay": {
+              "config": {
+                "default_value": false,
+                "label": "Autoplay the video (muted, looped, no player controls)",
+                "placeholder_false": "Off",
+                "placeholder_true": "On"
+              },
+              "type": "Boolean"
             }
           },
           "label": "Gallery"

@@ -211,6 +211,17 @@ export interface ProjectPageDocumentDataGalleryItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/embed
 	 */
 	video: prismic.EmbedField
+	
+	/**
+	 * Autoplay the video (muted, looped, no player controls) field in *Project page → Gallery*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: project_page.gallery[].autoplay
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	autoplay: prismic.BooleanField;
 }
 
 /**

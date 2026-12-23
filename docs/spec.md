@@ -150,7 +150,8 @@ legal notice, the availability status and her contact links.
   a responsive view `thumbnail` at 3:2 that Alizée crops herself; `gallery`
   (repeatable group): each item is either an `image` or a `video` (embed
   field, Vimeo or YouTube), the `image` being the video's thumbnail when
-  both are filled; SEO fields (meta title, description), share
+  both are filled, and `autoplay` (boolean, off by default) playing the
+  video as a muted loop with a pause button; SEO fields (meta title, description), share
   image falling back to the cover.
 - **`home_page`** (singleton): `projects`, a repeatable group of content
   relationships to `project_page`. Its order is the single source for the

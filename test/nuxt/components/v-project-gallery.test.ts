@@ -40,4 +40,16 @@ describe('VProjectGallery', () => {
         expect(wrapper.find('img').attributes('src')).toContain('poster.jpg')
         expect(wrapper.find('li > div').attributes('style')).toContain('1920 / 800')
     })
+    it('plays a video with autoplay as a background loop, with a pause toggle instead of the play button', async () => {
+        const wrapper = await mountSuspended(VProjectGallery, {
+            props: { items: [{ image, video: vimeo, autoplay: true }, { image, video: vimeo, autoplay: false }] as never },
+        })
+
+        const [background, facade] = wrapper.findAllComponents({ name: 'VPrismicVideo' })
+        expect(background?.props('background')).toBe(true)
+        expect(background?.find('button').text()).not.toContain('Film')
+        expect(background?.find('img').attributes('src')).toContain('poster.jpg')
+        expect(facade?.props('background')).toBe(false)
+        expect(facade?.find('button').text()).toContain('Film')
+    })
 })

@@ -112,7 +112,7 @@ onMounted(async () => {
 // with neither renders no row: an empty row would still take its gap. An image that is the cover asset is
 // skipped: the cover already opens the column, and editors tend to add it to the gallery too.
 const medias = computed(() => props.items
-    .map(({ video, image }) => video?.embed_url ? { field: video, poster: image } : { field: image })
+    .map(({ video, image, autoplay }) => video?.embed_url ? { field: video, poster: image, background: autoplay } : { field: image })
     .filter(({ field }) => parsePrismicMedia(field))
     .filter(({ field }) => !props.cover?.id || !('id' in field) || field.id !== props.cover.id))
 
@@ -137,7 +137,7 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
             />
         </li>
         <li
-            v-for="({ field, poster }, index) in medias"
+            v-for="({ field, poster, background }, index) in medias"
             :key="index"
             class="stagger-item"
             :style="{ '--stagger': 5 }"
@@ -148,7 +148,7 @@ const IMAGE_SIZES = { xs: '100vw', md: '41vw' }
                 :class="$style.media"
                 :sizes="IMAGE_SIZES"
                 loading="lazy"
-                :video-props="{ poster }"
+                :video-props="{ poster, background }"
             />
         </li>
         <li
