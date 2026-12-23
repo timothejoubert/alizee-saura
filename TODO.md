@@ -8,6 +8,7 @@ doesn't belong in a public tracker.
 ## Content (Alizée, in Prismic)
 
 - [ ] Real projects (title, tags, cover cropped in 3:2, gallery, link), ordered in the Home list; delete the test project `project1`.
+- [ ] Project videos: recommend Vimeo over YouTube, above all with `autoplay`. YouTube shows its title, logo and pause icon for 3 to 4 s at each start, with no setting to hide them, and an autoplayed YouTube video sets cookies without a click.
 - [ ] Settings: email, Instagram URL, availability.
 - [ ] About: final bio, legal notice (publisher, SIRET, host Netlify,  embeds without cookies).
 - [ ] SEO fields of the Home and About pages, default share image.
